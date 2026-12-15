@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=2000" />
+    <title>SalesSignal · Buyer Topics · My topics (before)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="brand.css" />
+    <style>
+      /* Artboard: matches the original "before" screen (2000 × 1029). */
+      body { width: 2000px; height: 1029px; overflow: hidden; }
+      .app {
+        --sidebar-w: 84px; --topbar-h: 74px; --subnav-h: 62px;
+        --topbar-pad: 13px; --subnav-pad: 19px;
+        grid-template-columns: var(--sidebar-w) 1fr 80px;
+        grid-template-areas:
+          "top top top"
+          "side subnav rail"
+          "side main rail";
+        min-height: 1029px;
+      }
+
+      .subnav { background: transparent; }
+      .subnav__title { font-size: 20px; margin-right: 0; }
+      .tabs { gap: 28px; margin-left: 30px; }
+      .tab { font-size: 15px; }
+      .tab.is-active::after { left: -9px; right: -9px; bottom: 0; }
+
+      .rail { grid-area: rail; position: relative; background: var(--ss-page); }
+      .rail__btn {
+        position: absolute; top: 18px; left: 50%; translate: -50% 0;
+        width: 34px; height: 34px; border-radius: 50%;
+        display: grid; place-items: center;
+        background: var(--ss-white); border: 1px solid var(--ss-border);
+        color: var(--ss-teal-700);
+      }
+      .rail__btn .icon { width: 20px; height: 20px; }
+      .rail__label {
+        position: absolute; top: 70px; left: 50%;
+        writing-mode: vertical-rl; translate: -50% 0;
+        font-size: 18px; color: var(--ss-black);
+      }
+
+      .main { padding: 2px 18px 0 20px; }
+
+      .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      .stat-card {
+        height: 110px; background: var(--ss-white); border-radius: 8px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      }
+      .stat-card__label { display: flex; align-items: center; gap: 4px; font-size: 18px; color: var(--ss-gray-600); }
+      .stat-card__label .icon { width: 18px; height: 18px; }
+      .stat-card__value { font-size: 25px; font-weight: 500; }
+
+      .topics { margin-top: 20px; background: var(--ss-white); border-radius: 8px 8px 0 0; height: 762px; overflow: hidden; }
+      .subtabs { display: flex; gap: 34px; height: 58px; padding-left: 14px; border-bottom: 1px solid var(--ss-border); }
+      .subtab { position: relative; display: flex; align-items: center; font-size: 15px; color: var(--ss-gray-600); }
+      .subtab.is-active { color: var(--ss-black); font-weight: 500; }
+      .subtab.is-active::after { content: ""; position: absolute; left: -15px; right: -15px; bottom: -1px; height: 3px; background: var(--ss-teal-700); }
+
+      .toolbar { height: 70px; display: flex; align-items: center; padding: 0 15px 0 14px; }
+      .toolbar__count { font-size: 15px; color: var(--ss-gray-700); margin-right: auto; }
+      .btn-disabled {
+        display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px;
+        border-radius: 6px; background: var(--ss-gray-50); color: var(--ss-gray-300); font-size: 15px;
+      }
+      .btn-disabled .icon { width: 20px; height: 20px; }
+      .search {
+        margin-left: 11px; width: 536px; height: 40px; border: 1px solid var(--ss-gray-600); border-radius: 4px;
+        display: flex; align-items: center; justify-content: space-between; padding: 0 6px 0 14px;
+        font-size: 15px; color: var(--ss-gray-600);
+      }
+      .search .icon { width: 22px; height: 22px; color: var(--ss-gray-400); }
+
+      table { width: 100%; border-collapse: collapse; font-size: 15px; }
+      thead th { height: 46px; background: var(--ss-gray-50); font-weight: 600; text-align: left; border-bottom: 1px solid var(--ss-border); }
+      tbody td { height: 42px; border-bottom: 1px solid var(--ss-border); }
+      .c-check { width: 51px; padding-left: 10px; }
+      .c-topic { width: 812px; }
+      .c-num { text-align: right; padding-right: 59px; }
+      thead .c-num { padding-right: 34px; }
+      .sortable { display: inline-flex; align-items: center; gap: 6px; }
+      .sortable .icon { width: 14px; height: 14px; color: var(--ss-gray-600); }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header data-shell="topbar"></header>
+
+      <nav data-shell="sidebar" data-active="topics" aria-label="Main"></nav>
+
+      <div class="subnav">
+        <span class="subnav__title">Buyer Topics</span>
+        <div class="tabs">
+          <span class="tab">Recommendations</span>
+          <span class="tab is-active">My topics</span>
+          <span class="tab">Topic Groups</span>
+        </div>
+      </div>
+
+      <aside class="rail">
+        <span class="rail__btn"><svg class="icon"><use href="icons.svg#chevron-left" /></svg></span>
+        <span class="rail__label">Buyer Topics</span>
+      </aside>
+
+      <main class="main">
+        <div class="stats">
+          <div class="stat-card"><span class="stat-card__label">Topics Assigned</span><span class="stat-card__value">64</span></div>
+          <div class="stat-card"><span class="stat-card__label">Max Topics</span><span class="stat-card__value">250</span></div>
+          <div class="stat-card"><span class="stat-card__label">Changes Remaining <svg class="icon"><use href="icons.svg#info" /></svg></span><span class="stat-card__value">8</span></div>
+        </div>
+
+        <section class="topics">
+          <div class="subtabs">
+            <span class="subtab">My Topics (64/250)</span>
+            <span class="subtab is-active">All Topics (2,418)</span>
+          </div>
+          <div class="toolbar">
+            <span class="toolbar__count">2,418 Topics</span>
+            <span class="btn-disabled"><svg class="icon"><use href="icons.svg#plus" /></svg>Assign to My Topics</span>
+            <span class="search">Search buyer topics <svg class="icon"><use href="icons.svg#search" /></svg></span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th class="c-check"><span class="checkbox"></span></th>
+                <th class="c-topic"><span class="sortable">Topic <svg class="icon"><use href="icons.svg#sort" /></svg></span></th>
+                <th><span class="sortable">Category <svg class="icon"><use href="icons.svg#sort" /></svg></span></th>
+                <th class="c-num">Companies (Past Week)</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+
+    <script src="shell.js"></script>
+    <script>
+      // Fictional demo data: generic topics only, no company or product names.
+      const rows = [
+        ["Account-Based Marketing", "Advertising", "3,214"],
+        ["Accounts Payable Automation", "Finance & Accounting", "287"],
+        ["Affordable Care Act (ACA)", "Compensation & Benefits", "2,580"],
+        ["Age Discrimination", "Diversity & Inclusion", "18,240"],
+        ["Agency Management System", "Business Insurance", "19"],
+        ["Agent Services", "Artificial Intelligence", "276"],
+        ["Agentic AI", "Artificial Intelligence", "24,903"],
+        ["Agile Analytics", "Analytics & Insights", "98"],
+        ["Agile Business Intelligence", "Business Intelligence", "141"],
+        ["Agile Management", "Application Development", "455"],
+        ["Agile Software Development", "Application Development", "1,872"],
+        ["Agile Tools", "Application Development", "3,067"],
+        ["Agile Training", "Application Development", "87"],
+        ["Agricultural Equipment", "Operations", "964"],
+      ];
+      document.getElementById("rows").innerHTML = rows
+        .map(([t, c, n]) => `<tr><td class="c-check"><span class="checkbox"></span></td><td class="c-topic">${t}</td><td>${c}</td><td class="c-num">${n}</td></tr>`)
+        .join("");
+    </script>
+  </body>
+</html>

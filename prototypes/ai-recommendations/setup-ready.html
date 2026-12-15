@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1862" />
+    <title>SalesSignal · Buyer Topics · Recommendations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="brand.css" />
+    <style>
+      /* Artboard: matches the original redesigned screen (1862 × ~1880). */
+      body { width: 1862px; }
+      .app { --sidebar-w: 84px; --topbar-h: 76px; --subnav-h: 68px; min-height: 1883px; }
+
+      .panel {
+        margin: 2px 20px 24px 22px;
+        background: var(--ss-white);
+        border-radius: 8px;
+        padding-top: 20px;
+        padding-bottom: 18px;
+      }
+      .column { width: 1292px; margin-inline: auto; display: flex; flex-direction: column; }
+
+      /* ---------- Banner ---------- */
+      .banner {
+        height: 162px;
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 0 42px 0 30px;
+        background: var(--ss-banner);
+        border-radius: 6px;
+      }
+      .banner__title { display: flex; align-items: center; gap: 8px; font-size: 28px; font-weight: 600; letter-spacing: -0.015em; }
+      .banner__title .icon { width: 25px; height: 25px; color: var(--ss-teal-700); }
+      .banner__body { margin-top: 12px; max-width: 640px; font-size: 18px; line-height: 29px; color: var(--ss-black); }
+      .banner__stats { display: flex; gap: 58px; align-self: flex-start; margin-top: 42px; }
+      .stat { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+      .stat__label { font-size: 19px; }
+      .stat__value { font-size: 26px; font-weight: 600; }
+
+      /* ---------- Cards ---------- */
+      .card { border: 1px solid var(--ss-border); border-radius: 8px; background: var(--ss-white); }
+      .review { margin-top: 32px; padding: 28px 20px 31px; }
+      .review__title { display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 500; }
+      .review__sub { margin-top: 12px; font-size: 16px; color: var(--ss-gray-600); }
+
+      .block { margin-top: 30px; border: 1px solid var(--ss-border); border-radius: 6px; overflow: hidden; }
+      .block + .block { margin-top: 30px; }
+      .block__head { height: 50px; display: flex; align-items: center; gap: 10px; padding-left: 20px; background: var(--ss-gray-50); border-bottom: 1px solid var(--ss-border); font-size: 16px; }
+      .block__head b { font-weight: 500; }
+      .block__head span { color: var(--ss-gray-600); }
+
+      table { width: 100%; border-collapse: collapse; font-size: 16px; }
+      thead th { height: 52px; text-align: left; font-weight: 400; color: var(--ss-gray-600); background: var(--ss-gray-50); border-bottom: 1px solid var(--ss-border); }
+      tbody td { height: 52px; border-bottom: 1px solid var(--ss-border); }
+      tbody tr:last-child td { border-bottom: 0; }
+      .c-name { width: 242px; padding-left: 20px; font-weight: 600; }
+      .c-count { width: 104px; }
+      .c-topics .chips { display: flex; gap: 10px; }
+      .c-approve { width: 60px; text-align: center; }
+      .c-dismiss { width: 84px; }
+      .c-approve .icon, .c-dismiss .icon { margin-inline: auto; }
+
+      .clusters { padding: 13px 22px 14px; }
+      .clusters__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+      .cluster { border: 1px solid var(--ss-border); border-radius: 6px; display: flex; flex-direction: column; height: 270px; overflow: hidden; }
+      .cluster__head { display: flex; align-items: center; gap: 10px; padding: 18px 22px 0; }
+      .cluster__head .sparkle { width: 24px; height: 24px; color: var(--ss-teal-700); }
+      .cluster__title { font-size: 19px; font-weight: 500; margin-right: auto; }
+      .cluster__head .approve { margin-right: 26px; }
+      .cluster__offering { padding: 6px 22px 0; font-size: 16px; color: var(--ss-gray-600); }
+      .cluster__chips { display: flex; flex-wrap: wrap; gap: 9px 10px; padding: 18px 12px 0 22px; }
+      .cluster__foot { margin-top: auto; height: 54px; display: flex; align-items: center; padding-left: 26px; background: var(--ss-gray-50); font-size: 16px; }
+      .clusters__more { display: flex; justify-content: center; align-items: center; height: 22px; margin-top: 28px; }
+      .clusters__more .link { gap: 14px; }
+
+      .about { margin-top: 22px; padding: 30px 30px 30px; }
+      .about__title { font-size: 20px; color: var(--ss-gray-600); }
+      .about__grid { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 27px; }
+      .about-card { border: 1px solid var(--ss-border); border-radius: 6px; padding: 30px 30px 28px; height: 234px; display: flex; flex-direction: column; }
+      .about-card__head { display: flex; align-items: center; gap: 12px; }
+      .about-card__head .icon { width: 28px; height: 28px; color: var(--ss-gray-600); }
+      .about-card__head h3 { font-size: 21px; font-weight: 500; }
+      .about-card__head span { font-size: 19px; color: var(--ss-gray-600); }
+      .about-card p { margin-top: 18px; font-size: 16px; line-height: 23px; color: var(--ss-gray-600); }
+      .about-card .link { margin-top: auto; }
+
+      .advanced { margin-top: 22px; height: 66px; display: flex; align-items: center; padding-left: 20px; }
+      .advanced h2 { font-size: 21px; font-weight: 500; margin-right: auto; }
+      .btn-outline { display: inline-flex; align-items: center; gap: 10px; height: 34px; padding: 0 16px; border: 1px solid var(--ss-gray-300); border-radius: 17px; color: var(--ss-teal-700); font-size: 16px; }
+      .btn-outline .icon { width: 20px; height: 20px; }
+      .advanced__toggle { margin-left: 20px; width: 56px; height: 100%; display: grid; place-items: center; border-left: 1px solid var(--ss-border); }
+      .advanced__toggle .icon { width: 28px; height: 28px; color: var(--ss-gray-700); }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header data-shell="topbar"></header>
+
+      <nav data-shell="sidebar" data-active="topics" aria-label="Main"></nav>
+
+      <div class="subnav">
+        <span class="subnav__title">Buyer Topics</span>
+        <div class="tabs">
+          <span class="tab is-active">Recommendations</span>
+          <span class="tab">My topics</span>
+          <span class="tab">Topic Groups</span>
+        </div>
+      </div>
+
+      <main class="main">
+        <div class="panel">
+          <div class="column">
+            <section class="banner">
+              <div>
+                <h1 class="banner__title">You're ready to go</h1>
+                <p class="banner__body">We built these from your company profile and categories. Your teams can start using them today.</p>
+              </div>
+              <div class="banner__stats">
+                <div class="stat"><span class="stat__label">Topics by category</span><span class="stat__value">19</span></div>
+                <div class="stat"><span class="stat__label">Topic groups</span><span class="stat__value">6</span></div>
+              </div>
+            </section>
+
+            <section class="card review">
+              <h2 class="review__title">Recommendation Review <span class="pill">Optional</span></h2>
+              <p class="review__sub">We’ve set these up for you. Review or remove any topics if needed.</p>
+
+              <div class="block">
+                <div class="block__head"><b>19/19 topics assigned</b><span>matched to your categories</span></div>
+                <table>
+                  <thead>
+                    <tr><th class="c-name" style="font-weight: 400">Category</th><th class="c-count">#</th><th>Topics</th><th class="c-approve"></th><th class="c-dismiss"></th></tr>
+                  </thead>
+                  <tbody id="offerings"></tbody>
+                </table>
+              </div>
+
+              <div class="block">
+                <div class="block__head"><b>6/6 topic groups assigned</b><span>matched to your categories</span></div>
+                <div class="clusters">
+                  <div class="clusters__grid" id="groups"></div>
+                  <div class="clusters__more"><span class="link">Show 3 more groups <svg class="icon"><use href="icons.svg#chevron-down" /></svg></span></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card about">
+              <h2 class="about__title">About your buyer topics</h2>
+              <div class="about__grid">
+                <article class="about-card">
+                  <div class="about-card__head"><svg class="icon"><use href="icons.svg#tags" /></svg><h3>My topics</h3><span>13 topics</span></div>
+                  <p>See every topic on your account in one place. Search the full topic library, narrow it down by category, and keep an eye on how each topic is trending.</p>
+                  <span class="link">My topics <svg class="icon"><use href="icons.svg#chevron-right" /></svg></span>
+                </article>
+                <article class="about-card">
+                  <div class="about-card__head"><svg class="icon"><use href="icons.svg#layers" /></svg><h3>Topic Groups</h3><span>8 groups</span></div>
+                  <p>Groups bundle related topics so buying signals come through stronger. Keep the AI’s suggestions as they are, or make them your own by adding topics, regrouping, or starting a new group.</p>
+                  <span class="link">Topic Groups <svg class="icon"><use href="icons.svg#chevron-right" /></svg></span>
+                </article>
+              </div>
+            </section>
+
+            <section class="card advanced">
+              <h2>Advanced tools</h2>
+              <span class="btn-outline"><svg class="icon"><use href="icons.svg#settings" /></svg>Manage recommendations</span>
+              <span class="advanced__toggle"><svg class="icon"><use href="icons.svg#chevron-down" /></svg></span>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="shell.js"></script>
+    <script>
+      // Fictional demo data: no real customers, products or brands.
+      const offerings = [
+        ["Cloud Platform", ["Cloud security", "AI & machine learning"]],
+        ["CRM Suite", ["Customer management", "Enterprise resources", "+1 more"]],
+        ["Workspace", ["Collaboration tools", "Cloud security solutions", "Digital transformation"]],
+        ["Team Chat", ["Unified communications", "Remote work", "Employee experience"]],
+        ["Data Warehouse", ["Data analytics platforms", "Business intelligence"]],
+        ["Service Desk", ["IT service management", "Help desk software", "+1 more"]],
+        ["Security Suite", ["Zero trust security", "Identity management", "Cybersecurity risk"]],
+      ];
+      const groups = [
+        ["Cloud security", "Cloud Platform", ["Cloud security solutions", "Data analytics", "Remote workforce", "Cybersecurity risk"]],
+        ["Customer experience", "CRM Suite", ["Customer retention", "Sales enablement", "Loyalty programs", "Customer data"]],
+        ["Future of work", "Workspace", ["Collaboration tools", "Hybrid work", "Employee engagement", "Digital workplace"]],
+      ];
+
+      const use = (id, cls) => `<svg class="icon ${cls || ""}" aria-hidden="true"><use href="icons.svg#${id}"/></svg>`;
+
+      // A "+1 more" chip stands in for one hidden topic, so chip count = topic count.
+      document.getElementById("offerings").innerHTML = offerings
+        .map(([name, topics]) => {
+          const n = topics.length;
+          const chips = topics.map((t) => `<span class="chip">${use("check-circle")}${t}${use("x", "chip__x")}</span>`).join("");
+          return `<tr><td class="c-name">${name}</td><td class="c-count">${n} topics</td><td class="c-topics"><div class="chips">${chips}</div></td><td class="c-approve">${use("check-circle", "approve")}</td><td class="c-dismiss">${use("x", "dismiss")}</td></tr>`;
+        })
+        .join("");
+
+      document.getElementById("groups").innerHTML = groups
+        .map(([title, offering, topics]) => {
+          const chips = topics.map((t) => `<span class="chip chip--plain">${t}${use("x", "chip__x")}</span>`).join("");
+          return `<article class="cluster"><div class="cluster__head"><span class="cluster__title">${title}</span>${use("check-circle", "approve")}${use("x", "dismiss")}</div><div class="cluster__offering">Category: ${offering}</div><div class="cluster__chips">${chips}</div><div class="cluster__foot">${topics.length} topics</div></article>`;
+        })
+        .join("");
+    </script>
+  </body>
+</html>

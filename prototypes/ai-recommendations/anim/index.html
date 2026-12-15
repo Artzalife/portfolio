@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Review · Skeleton animations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../brand.css" />
+    <style>
+      /* Dev-only review page: the recorded clips, as the case study will play them. */
+      body { background: var(--ss-white); }
+      main { max-width: 1100px; margin: 0 auto; padding: 48px 24px 96px; display: grid; gap: 56px; }
+      h1 { margin: 0; font-size: 28px; }
+      figure { margin: 0; display: grid; gap: 12px; }
+      video { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--ss-border); }
+      figcaption { font-size: 15px; color: var(--ss-gray-700); }
+      figcaption b { color: var(--ss-black); }
+      .links { font-size: 14px; color: var(--ss-gray-600); }
+      .links a { color: var(--ss-teal-700); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Skeleton animations</h1>
+      <script>
+        const clips = [
+          ["anim-01-columns", "01 Half the columns", "Plays once. Ranks appear, the bottom four columns are cut, actions move onto every row.", "01-columns.html"],
+          ["anim-02-guidance", "02 Contextual guidance", "Loops. Only the banner, topic count and status change between states.", "02-guidance.html"],
+          ["anim-03-removal", "03 Removal without surprises", "Plays once. Dialog choice, the topic leaves both categories, then a toast with Undo.", "03-removal.html"],
+        ];
+        const src = "../../../assets/images/ai-recommendations/";
+        document.write(clips.map(([f, t, d, page]) => `
+          <figure>
+            <video autoplay loop muted playsinline poster="${src}${f}-still.png">
+              <source src="${src}${f}.webm" type="video/webm" />
+              <source src="${src}${f}.mp4" type="video/mp4" />
+            </video>
+            <figcaption><b>${t}.</b> ${d} <span class="links">· <a href="${page}">live page</a></span></figcaption>
+          </figure>`).join(""));
+      </script>
+    </main>
+  </body>
+</html>

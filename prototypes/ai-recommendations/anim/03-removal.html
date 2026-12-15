@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Animation 03 · Removal without surprises</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../brand.css" />
+    <link rel="stylesheet" href="skeleton.css" />
+    <style>
+      /* Timeline (6.5s, plays once):
+         0.3–1.1s cursor moves to a chip's ✕ · 1.2s click · 1.3–1.6s dialog opens ·
+         1.9–2.4s cursor to "Remove from everywhere" · 2.5s click · 2.8–3.3s to Remove · 3.4s click ·
+         3.6–3.9s dialog closes · 4.0–4.5s the topic's chips collapse in both categories ·
+         4.6–5.0s toast slides in · hold.
+         Base styles are the dialog frame, so reduced motion (and the still) show it. */
+      :root { --T: 6.5s; --ease: cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+      .stage { position: relative; }
+      .row-panel { padding: 0; }
+      /* Columns: name | detail | chips | action, space spread evenly */
+      .cat-row { display: grid; grid-template-columns: 1fr 1fr 2.8fr 24px; gap: 32px; align-items: center; height: 64px; padding: 0 22px; border-bottom: 1px solid var(--ss-border); }
+      .cat-row:last-child { border-bottom: 0; }
+      .cat-row > .icon { justify-self: end; color: var(--ss-teal-700); }
+
+      /* The topic being removed: present until 4.0s, then collapses */
+      .chip-sk { max-width: 220px; overflow: hidden; white-space: nowrap; box-sizing: border-box; }
+      .gone { animation: collapse-chip var(--T) var(--ease) both; }
+      @keyframes collapse-chip {
+        0%, 61.5% { max-width: 220px; opacity: 1; padding: 0 10px 0 14px; margin-right: 0; }
+        66% { opacity: 0; }
+        69.2%, 100% { max-width: 0; opacity: 0; padding: 0; margin-right: -8px; }
+      }
+      .target-x { animation: hover-x var(--T) linear both; border-radius: 50%; }
+      @keyframes hover-x { 0%, 15% { background: transparent; } 16.9%, 20% { background: var(--ss-teal-200); } 21%, 100% { background: transparent; } }
+
+      /* Dialog + scrim */
+      .scrim { position: absolute; inset: 0; border-radius: 12px; background: rgb(15 21 20 / 0.32); }
+      .scrim, .dialog { animation: modal var(--T) ease both; }
+      @keyframes modal { 0%, 20% { opacity: 0; visibility: hidden; } 24.6%, 55.4% { opacity: 1; visibility: visible; } 60%, 100% { opacity: 0; visibility: hidden; } }
+
+      .dialog {
+        position: absolute; top: 70px; left: 50%; translate: -50% 0; width: 560px;
+        background: var(--ss-white); border-radius: 12px; padding: 28px;
+        box-shadow: 0 24px 60px rgb(15 21 20 / 0.22);
+      }
+      .dialog h2 { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 600; }
+      .dialog p { margin: 10px 0 22px; font-size: 16px; line-height: 25px; color: var(--ss-gray-700); }
+      .option { display: grid; grid-template-columns: 22px 1fr; gap: 6px 12px; padding: 16px; border: 1px solid var(--ss-border); border-radius: 8px; background: var(--ss-white); }
+      .option + .option { margin-top: 10px; }
+      .radio { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--ss-gray-400); box-sizing: border-box; margin-top: 1px; }
+      .option b { font-size: 16px; font-weight: 500; }
+      .option .chips { grid-column: 2; }
+      /* Option 1 starts selected; the click at 2.5s moves the selection to option 2 */
+      .opt1 { border-color: var(--ss-teal-700); background: var(--ss-teal-50); animation: sel-off var(--T) linear both; }
+      .opt1 .radio { border: 6px solid var(--ss-teal-700); animation: radio-off var(--T) linear both; }
+      .opt2 { animation: sel-on var(--T) linear both; }
+      .opt2 .radio { animation: radio-on var(--T) linear both; }
+      @keyframes sel-off { 0%, 38.4% { border-color: var(--ss-teal-700); background: var(--ss-teal-50); } 38.5%, 100% { border-color: var(--ss-border); background: var(--ss-white); } }
+      @keyframes sel-on { 0%, 38.4% { border-color: var(--ss-border); background: var(--ss-white); } 38.5%, 100% { border-color: var(--ss-teal-700); background: var(--ss-teal-50); } }
+      @keyframes radio-off { 0%, 38.4% { border: 6px solid var(--ss-teal-700); } 38.5%, 100% { border: 2px solid var(--ss-gray-400); } }
+      @keyframes radio-on { 0%, 38.4% { border: 2px solid var(--ss-gray-400); } 38.5%, 100% { border: 6px solid var(--ss-teal-700); } }
+
+      .actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+      .btn { height: 40px; padding: 0 18px; border-radius: 8px; font: 500 15px var(--ss-font); display: inline-flex; align-items: center; }
+      .btn--ghost { border: 1px solid var(--ss-border); }
+      .btn--primary { background: var(--ss-teal-700); color: var(--ss-white); animation: press var(--T) linear both; }
+      @keyframes press { 0%, 52% { background: var(--ss-teal-700); } 52.3%, 54% { background: var(--ss-teal-900); } 54.1%, 100% { background: var(--ss-teal-700); } }
+
+      /* Toast */
+      .toast {
+        position: absolute; left: 50%; bottom: 28px; translate: -50% 0;
+        display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 20px;
+        border-radius: 10px; background: var(--ss-black); color: var(--ss-white); font-size: 16px;
+        box-shadow: 0 12px 32px rgb(15 21 20 / 0.25);
+        opacity: 0; animation: toast var(--T) var(--ease) both;
+      }
+      .toast .bar { background: rgb(255 255 255 / 0.35); }
+      .toast u { margin-left: 18px; text-decoration: none; font-weight: 600; color: var(--ss-teal-200); }
+      @keyframes toast { 0%, 70.8% { opacity: 0; transform: translateY(16px); } 76.9%, 100% { opacity: 1; transform: none; } }
+
+      /* Fake cursor (recordings don't show a real one) */
+      .cursor {
+        position: absolute; left: 0; top: 0; z-index: 10; width: 26px; height: 26px; opacity: 0;
+        filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.3));
+        animation: move var(--T) var(--ease) both;
+      }
+      .cursor svg { width: 100%; height: 100%; animation: click var(--T) linear both; transform-origin: 4px 3px; }
+      @keyframes move {
+        0% { opacity: 0; transform: translate(var(--x0), var(--y0)); }
+        4.6% { opacity: 1; transform: translate(var(--x0), var(--y0)); }
+        16.9%, 29.2% { transform: translate(var(--x1), var(--y1)); }
+        36.9%, 43.1% { transform: translate(var(--x2), var(--y2)); }
+        50.8%, 60% { opacity: 1; transform: translate(var(--x3), var(--y3)); }
+        69.2%, 100% { opacity: 0; transform: translate(calc(var(--x3) + 80px), calc(var(--y3) + 120px)); }
+      }
+      @keyframes click {
+        0%, 18.2%, 19%, 38.2%, 39%, 52%, 52.8%, 100% { scale: 1; }
+        18.5%, 38.5%, 52.3% { scale: 0.82; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="artboard">
+      <div class="stage" id="stage">
+        <section class="panel row-panel" id="rows"></section>
+        <div class="scrim"></div>
+
+        <div class="dialog" role="dialog" aria-label="Remove topic">
+          <h2>Remove <span class="bar bar--dark" style="--bw: 150px"></span><span style="margin-left: -6px">?</span></h2>
+          <p>This won't be recommended again. You can restore it in Manage recommendations.</p>
+          <div class="option opt1">
+            <span class="radio"></span><b>Remove from this category only</b>
+            <span class="chips"><span class="chip-sk" style="--bw: 96px"><span class="bar"></span></span></span>
+          </div>
+          <div class="option opt2" id="opt2">
+            <span class="radio"></span><b>Remove from everywhere</b>
+            <span class="chips"><span class="chip-sk" style="--bw: 96px"><span class="bar"></span></span><span class="chip-sk" style="--bw: 120px"><span class="bar"></span></span></span>
+          </div>
+          <div class="actions"><span class="btn btn--ghost">Cancel</span><span class="btn btn--primary" id="removeBtn">Remove</span></div>
+        </div>
+
+        <div class="toast" role="status"><span class="bar bar--sm" style="--bw: 90px"></span>was removed from everywhere.<u>Undo</u></div>
+
+        <span class="cursor" id="cursor"><svg viewBox="0 0 24 24"><path d="M4 3l15 7.5-6.6 1.8L9.3 19 4 3z" fill="#0f1514" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+      </div>
+    </div>
+    <script>
+      const chip = (w, cls = "") => `<span class="chip-sk ${cls}" style="--bw:${w}px"><span class="bar"></span><svg class="icon ${cls.includes("target") ? "target-x" : ""}"><use href="../icons.svg#x"/></svg></span>`;
+      // The removed topic sits in two categories: row 1 (first chip) and row 3 (second chip).
+      const rows = [
+        [130, [[100, "gone target"], [120]]], [110, [[90]]], [150, [[110], [80, "gone"], [96]]], [100, [[120], [90]]],
+        [140, [[84]]], [120, [[104], [116]]], [96, [[90], [110], [72]]], [134, [[118]]],
+      ];
+      document.getElementById("rows").innerHTML = rows
+        .map(([w, cs], i) => `<div class="cat-row"><span class="bar bar--dark" style="--bw:${w}px"></span><span class="bar bar--light" style="--bw:${[64, 50, 78, 58, 70, 54, 74, 60][i]}%"></span><span class="chips">${cs.map(([cw, cls]) => chip(cw, cls)).join("")}</span><svg class="icon"><use href="../icons.svg#check-circle"/></svg></div>`)
+        .join("");
+
+      // Aim the cursor: the target chip's ✕, then option 2's radio, then the Remove button.
+      const stage = document.getElementById("stage").getBoundingClientRect();
+      const at = (el, dx = 0.5, dy = 0.5) => {
+        const r = el.getBoundingClientRect();
+        return [r.left - stage.left + r.width * dx - 4, r.top - stage.top + r.height * dy - 3];
+      };
+      const pts = [
+        [stage.width * 0.55, stage.height * 0.75],
+        at(document.querySelector(".target-x")),
+        at(document.querySelector("#opt2 .radio")),
+        at(document.getElementById("removeBtn"), 0.45, 0.55),
+      ];
+      const c = document.getElementById("cursor").style;
+      pts.forEach(([x, y], i) => { c.setProperty(`--x${i}`, `${x}px`); c.setProperty(`--y${i}`, `${y}px`); });
+    </script>
+  </body>
+</html>
