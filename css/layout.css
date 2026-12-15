@@ -21,6 +21,12 @@
   padding-block: var(--space-section);
 }
 
+/* Neighbouring sections share one --space-section gap instead of
+   stacking bottom + top padding into a double gap. */
+.section + .section {
+  padding-block-start: 0;
+}
+
 .section__header {
   display: flex;
   flex-direction: column;
@@ -51,6 +57,12 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--cluster-gap, var(--space-inline-default));
+}
+
+/* A cluster can be a real list (e.g. a list of tags) */
+.cluster:is(ul, ol) {
+  padding: 0;
+  list-style: none;
 }
 
 .cluster--loose {

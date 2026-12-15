@@ -1,8 +1,12 @@
 /* ==========================================================================
    THEME SWITCHER — "I'm feelin…" segmented control
+   --switcher-option-count must match the number of radios in the markup.
+   .theme-switcher--floating pins it to the bottom-right as a small dock
+   on wide screens; on phones it stays in the nav menu.
    ========================================================================== */
 
 .theme-switcher {
+  --switcher-option-count: 2;
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
@@ -14,6 +18,9 @@
 }
 
 .theme-switcher__legend {
+  /* Floating takes the legend out of the fieldset border so it sits
+     inline, left of the track, as a normal flex item. */
+  float: inline-start;
   padding: 0;
   font-family: var(--font-body);
   font-size: var(--text-size-small);
@@ -25,7 +32,7 @@
 .theme-switcher__track {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--switcher-option-count), minmax(0, 1fr));
   align-items: stretch;
   padding: var(--switcher-padding);
   background-color: var(--switcher-bg);
@@ -38,7 +45,7 @@
   position: absolute;
   inset-block: var(--switcher-padding);
   inset-inline-start: var(--switcher-padding);
-  width: calc((100% - (var(--switcher-padding) * 2)) / 3);
+  width: calc((100% - (var(--switcher-padding) * 2)) / var(--switcher-option-count));
   border-radius: var(--switcher-radius);
   background-color: var(--switcher-thumb-bg);
   transform: translateX(calc(100% * var(--switcher-thumb-index, 0)));
@@ -96,10 +103,25 @@
   border-radius: var(--switcher-radius);
 }
 
-.theme-switcher__soon {
-  font-size: var(--text-size-small);
-  font-weight: var(--font-weight-body);
-  text-transform: lowercase;
-  color: inherit;
-  opacity: var(--button-disabled-opacity);
+/* ---------- Floating dock (wide screens only) ----------
+   On phones the switcher sits inside the nav menu as a plain control.
+   48em = --layout-breakpoint-stack (see semantic.css). */
+
+@media (width >= 48em) {
+.theme-switcher--floating {
+  position: fixed;
+  inset-block-end: var(--space-gutter);
+  inset-inline-end: var(--space-gutter);
+  z-index: var(--z-nav);
+  gap: var(--space-stack-tight);
+  padding-block: var(--switcher-padding);
+  padding-inline-start: var(--space-stack-default);
+  padding-inline-end: var(--switcher-padding);
+  background: var(--switcher-dock-bg);
+  border: var(--switcher-dock-border);
+  border-radius: var(--switcher-radius);
+  box-shadow: var(--switcher-dock-shadow);
+  backdrop-filter: var(--switcher-dock-backdrop-filter);
+  -webkit-backdrop-filter: var(--switcher-dock-backdrop-filter);
+}
 }

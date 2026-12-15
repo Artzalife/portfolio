@@ -1,20 +1,22 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="classy">
+<html lang="en" data-theme="playful">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Classy — Alissa</title>
     <script>
+      /* Set the theme before CSS paints. Order + default match js/theme.js. */
       (function () {
-        var theme = "classy";
+        var themes = ["playful", "classy"];
+        var theme = themes[0];
         try {
           var stored = localStorage.getItem("portfolio-theme");
-          if (stored === "playful" || stored === "classy") theme = stored;
+          if (themes.indexOf(stored) !== -1) theme = stored;
         } catch (e) {}
         document.documentElement.dataset.theme = theme;
         document.documentElement.style.setProperty(
           "--switcher-thumb-index",
-          theme === "playful" ? "1" : "0"
+          String(themes.indexOf(theme))
         );
       })();
     </script>
@@ -45,7 +47,17 @@
     <header class="container">
       <nav class="site-nav" aria-label="Main">
         <a class="site-nav__brand" href="index.html">Alissa</a>
-        <div class="site-nav__end">
+        <button
+          class="site-nav__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-menu"
+          hidden
+        >
+          <span class="site-nav__toggle-icon" aria-hidden="true"></span>
+          <span class="site-nav__toggle-label">Menu</span>
+        </button>
+        <div class="site-nav__menu" id="site-menu">
           <ul class="site-nav__links">
             <li><a class="site-nav__link" href="index.html#work">Work</a></li>
             <li>
@@ -54,27 +66,19 @@
               >
             </li>
           </ul>
-          <fieldset class="theme-switcher">
+          <fieldset class="theme-switcher theme-switcher--floating">
             <legend class="theme-switcher__legend">I’m feelin…</legend>
             <div class="theme-switcher__track">
               <span class="theme-switcher__thumb" aria-hidden="true"></span>
 
               <label class="theme-switcher__option">
-                <input type="radio" name="theme" value="classy" checked />
-                <span class="theme-switcher__label">Classy</span>
-              </label>
-
-              <label class="theme-switcher__option">
-                <input type="radio" name="theme" value="playful" />
+                <input type="radio" name="theme" value="playful" checked />
                 <span class="theme-switcher__label">Playful</span>
               </label>
 
               <label class="theme-switcher__option">
-                <input type="radio" name="theme" value="cozy" disabled />
-                <span class="theme-switcher__label">
-                  Cozy
-                  <span class="theme-switcher__soon">soon</span>
-                </span>
+                <input type="radio" name="theme" value="classy" />
+                <span class="theme-switcher__label">Classy</span>
               </label>
             </div>
           </fieldset>
@@ -118,6 +122,18 @@
                   <span class="sg-only-playful">display · Nunito Black</span>
                 </p>
                 <p class="text-display">Product design, thoughtfully made.</p>
+              </div>
+
+              <div class="sg-specimen">
+                <p class="sg-specimen__label">
+                  statement · display face at step 4 · for full-sentence
+                  headlines
+                </p>
+                <p class="text-statement">
+                  A sentence-length headline that keeps the display face but
+                  <span class="highlight">stays easy to read</span> over three
+                  or four lines.
+                </p>
               </div>
 
               <div class="sg-specimen">
@@ -450,6 +466,18 @@
                 <span class="tag">Speaking</span>
               </div>
             </div>
+
+            <div class="sg-specimen">
+              <p class="sg-specimen__label">
+                tag list · ul.cluster with li &gt; .tag · use when the tags are
+                a list of things (strengths, skills)
+              </p>
+              <ul class="cluster" aria-label="Strengths">
+                <li class="tag">AI feature design</li>
+                <li class="tag">User research leader</li>
+                <li class="tag">Workshop facilitation</li>
+              </ul>
+            </div>
           </section>
 
           <section class="sg-section" aria-labelledby="card-heading">
@@ -665,9 +693,11 @@
             </div>
             <div class="sg-specimen">
               <p class="sg-specimen__label">
-                site nav · brand left, links + theme switcher right · live at
-                the top of this page. Tab once from the top to see the skip
-                link.
+                site nav · brand left, links right · live at the top of this
+                page. Tab once from the top to see the skip link. On wide
+                screens the theme switcher floats bottom-right
+                (.theme-switcher--floating); below 48em the links and switcher
+                fold behind a Menu toggle that opens in the page flow.
               </p>
             </div>
           </section>
@@ -758,5 +788,6 @@
     </div>
 
     <script src="js/theme.js"></script>
+    <script src="js/nav.js"></script>
   </body>
 </html>

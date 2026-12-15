@@ -149,6 +149,18 @@ i,
   color: var(--color-text-primary);
 }
 
+/* Display face at a smaller size, for headlines that are a full sentence.
+   Looser line height so three or four lines still read comfortably. */
+.text-statement {
+  font-family: var(--font-display);
+  font-size: var(--text-size-statement);
+  font-weight: var(--font-weight-display);
+  letter-spacing: var(--letter-spacing-display);
+  line-height: var(--line-height-heading);
+  color: var(--color-text-primary);
+  text-wrap: balance; /* even line lengths, no lone last word */
+}
+
 .text-body-lg {
   font-family: var(--font-body);
   font-size: var(--text-size-body-lg);
@@ -188,6 +200,11 @@ small {
 
 .text-accent {
   color: var(--color-text-accent);
+}
+
+/* Keep a short term like "0-1s" from breaking at its hyphen */
+.text-nowrap {
+  white-space: nowrap;
 }
 
 /* ---------- Styleguide page shell (token-only spacing) ---------- */

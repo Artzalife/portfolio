@@ -1,10 +1,15 @@
 /**
  * Theme switcher: sets data-theme, persists to localStorage,
  * updates the sliding thumb, and uses View Transitions when available.
+ *
+ * THEMES is in switcher order; the first one is the default.
+ * Keep it in step with the inline <head> script on every page.
  */
 (function () {
   const STORAGE_KEY = "portfolio-theme";
-  const THEMES = ["classy", "playful", "cozy"];
+  const THEMES = ["playful", "classy"];
+  const DEFAULT_THEME = THEMES[0];
+  const TITLES = { playful: "Playful", classy: "Classy" };
 
   function getStoredTheme() {
     try {
@@ -22,21 +27,22 @@
     }
   }
 
-  function themeIndex(theme) {
-    const index = THEMES.indexOf(theme);
-    return index === -1 ? 0 : index;
+  function normalize(theme) {
+    return THEMES.includes(theme) ? theme : DEFAULT_THEME;
   }
 
   function applyTheme(theme, { animate } = { animate: true }) {
-    const next = THEMES.includes(theme) && theme !== "cozy" ? theme : "classy";
+    const next = normalize(theme);
     const root = document.documentElement;
 
     const run = () => {
       root.dataset.theme = next;
-      root.style.setProperty("--switcher-thumb-index", String(themeIndex(next)));
+      root.style.setProperty(
+        "--switcher-thumb-index",
+        String(THEMES.indexOf(next))
+      );
       storeTheme(next);
-      document.title =
-        (next === "playful" ? "Playful" : "Classy") + " — Alissa";
+      document.title = TITLES[next] + " — Alissa";
 
       document
         .querySelectorAll('.theme-switcher input[name="theme"]')
@@ -57,11 +63,7 @@
   }
 
   function init() {
-    const stored = getStoredTheme();
-    const initial =
-      stored && stored !== "cozy" && THEMES.includes(stored) ? stored : "classy";
-
-    applyTheme(initial, { animate: false });
+    applyTheme(getStoredTheme(), { animate: false });
 
     document.querySelectorAll(".theme-switcher").forEach((fieldset) => {
       fieldset.addEventListener("change", (event) => {

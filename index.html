@@ -1,22 +1,26 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="classy">
+<html lang="en" data-theme="playful">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Alissa — Product designer</title>
-    <!-- TODO(Alissa): write the meta description once the hero copy is final -->
-    <meta name="description" content="Product design portfolio of Alissa." />
+    <meta
+      name="description"
+      content="Alissa is a product designer across B2B SaaS startups and enterprise: AI feature design, user research and workshop facilitation."
+    />
     <script>
+      /* Set the theme before CSS paints. Order + default match js/theme.js. */
       (function () {
-        var theme = "classy";
+        var themes = ["playful", "classy"];
+        var theme = themes[0];
         try {
           var stored = localStorage.getItem("portfolio-theme");
-          if (stored === "playful" || stored === "classy") theme = stored;
+          if (themes.indexOf(stored) !== -1) theme = stored;
         } catch (e) {}
         document.documentElement.dataset.theme = theme;
         document.documentElement.style.setProperty(
           "--switcher-thumb-index",
-          theme === "playful" ? "1" : "0"
+          String(themes.indexOf(theme))
         );
       })();
     </script>
@@ -50,31 +54,33 @@
         <a class="site-nav__brand" href="index.html" aria-current="page"
           >Alissa</a
         >
-        <div class="site-nav__end">
+        <button
+          class="site-nav__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-menu"
+          hidden
+        >
+          <span class="site-nav__toggle-icon" aria-hidden="true"></span>
+          <span class="site-nav__toggle-label">Menu</span>
+        </button>
+        <div class="site-nav__menu" id="site-menu">
           <ul class="site-nav__links">
             <li><a class="site-nav__link" href="#work">Work</a></li>
           </ul>
-          <fieldset class="theme-switcher">
+          <fieldset class="theme-switcher theme-switcher--floating">
             <legend class="theme-switcher__legend">I’m feelin…</legend>
             <div class="theme-switcher__track">
               <span class="theme-switcher__thumb" aria-hidden="true"></span>
 
               <label class="theme-switcher__option">
-                <input type="radio" name="theme" value="classy" checked />
-                <span class="theme-switcher__label">Classy</span>
-              </label>
-
-              <label class="theme-switcher__option">
-                <input type="radio" name="theme" value="playful" />
+                <input type="radio" name="theme" value="playful" checked />
                 <span class="theme-switcher__label">Playful</span>
               </label>
 
               <label class="theme-switcher__option">
-                <input type="radio" name="theme" value="cozy" disabled />
-                <span class="theme-switcher__label">
-                  Cozy
-                  <span class="theme-switcher__soon">soon</span>
-                </span>
+                <input type="radio" name="theme" value="classy" />
+                <span class="theme-switcher__label">Classy</span>
               </label>
             </div>
           </fieldset>
@@ -86,24 +92,29 @@
       <!-- ============ Hero ============ -->
       <section class="section container" aria-labelledby="hero-heading">
         <div class="stack stack--loose">
-          <div class="stack">
-            <!-- TODO(Alissa): your title, e.g. "Product designer" -->
-            <p class="eyebrow">[Your title]</p>
-            <!-- TODO(Alissa): your headline. Wrap the key phrase in .highlight -->
-            <h1 id="hero-heading" class="text-display">
-              [Your headline, with the
-              <span class="highlight">key phrase</span> highlighted]
+          <div class="stack stack--tight">
+            <p class="eyebrow">I’m Alissa</p>
+            <h1 id="hero-heading" class="text-statement">
+              An enthusiastic Product Designer who enjoys
+              <span class="highlight">advocating for simplicity</span>
             </h1>
-            <!-- TODO(Alissa): one or two sentences about what you do -->
-            <p class="text-body-lg text-secondary measure">
-              [One or two sentences about who you are, what you design, and
-              who you design it for.]
-            </p>
           </div>
-          <div class="cluster cluster--loose">
-            <a class="button button--primary" href="#work">View work</a>
-            <!-- TODO(Alissa): add your email after "mailto:" -->
-            <a class="button button--secondary" href="mailto:">Get in touch</a>
+
+          <p class="text-body-lg text-secondary measure">
+            With work across both B2B SaaS startups and enterprise, my <span class="text-nowrap">0-1s</span>, AI
+            research workflows, and redesigns have made an impact on the
+            product. My energy, positivity and love for turning insights into
+            workshops make an impact on the team.
+          </p>
+
+          <div class="stack stack--tight">
+            <h2 class="eyebrow" id="strengths-heading">Strengths</h2>
+            <ul class="cluster" aria-labelledby="strengths-heading">
+              <li class="tag">AI feature design</li>
+              <li class="tag">User research leader</li>
+              <li class="tag">Workshop facilitation</li>
+              <li class="tag">Remote culture champion</li>
+            </ul>
           </div>
         </div>
       </section>
@@ -115,8 +126,7 @@
         aria-labelledby="work-heading"
       >
         <div class="section__header">
-          <p class="eyebrow">Selected work</p>
-          <h2 id="work-heading">Case studies</h2>
+          <h2 id="work-heading" class="eyebrow">Selected work</h2>
         </div>
 
         <div class="bento">
@@ -208,5 +218,6 @@
     </main>
 
     <script src="js/theme.js"></script>
+    <script src="js/nav.js"></script>
   </body>
 </html>

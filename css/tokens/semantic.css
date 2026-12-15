@@ -10,6 +10,7 @@
 :root {
   /* ---------- Type size roles ---------- */
   --text-size-display: var(--font-size-step-6);
+  --text-size-statement: var(--font-size-step-4); /* sentence-length display headline */
   --text-size-h1: var(--font-size-step-5);
   --text-size-h2: var(--font-size-step-3);
   --text-size-h3: var(--font-size-step-1);
@@ -59,7 +60,8 @@
   --layout-reading-width: var(--size-container-narrow);
   --layout-columns: 12;
   /* Reference only: custom properties can't be read inside @media, so
-     layout.css and card.css hard-code this value as 48em. Change all three together. */
+     layout.css, card.css, nav.css and theme-switcher.css hard-code this
+     value as 48em. Change them all together. */
   --layout-breakpoint-stack: 48em;
   --layout-gap: var(--space-m);
   --layout-bento-gap: var(--space-s);
