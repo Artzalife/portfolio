@@ -67,6 +67,9 @@ Naming pattern: `--{category}-{role}-{variant}-{state}`
 - Alternate fills with `.card--alt`, which uses `--card-bg-alt`.
 - Decorations (clouds, bubbles, sketches) are `aria-hidden="true"` elements styled with `display: var(--decor-display)` and colors like `--decor-cloud-color`.
 
+## Brand mark
+The AM scribble logo is the nav home link (`.brand-mark`, `aria-label="Alissa, home"` on the link). The artwork is split into five alpha masks in `assets/images/brand/am-mark-{ink-1…4,letters}.png`, and each layer is filled with `--brand-mark-ink-1…4` / `--brand-mark-letters` from the theme files, so the logo recolours with the theme. `am-mark-original.png` is the source. The browser tab icon uses `favicon-{theme}.png`, which bakes in the same colours; `js/theme.js` and the inline `<head>` script swap it. If you change a `--brand-mark-*` token, regenerate the matching favicon.
+
 ## Highlighter
 `.highlight { background: var(--highlight-background); }` wrapped around key phrases. Classy draws a yellow marker swipe; Playful draws a pink block.
 

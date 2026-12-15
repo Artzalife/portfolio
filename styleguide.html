@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Classy — Alissa</title>
+    <link rel="icon" type="image/png" href="assets/images/brand/favicon-playful.png" />
     <script>
       /* Set the theme before CSS paints. Order + default match js/theme.js. */
       (function () {
@@ -14,6 +15,9 @@
           if (themes.indexOf(stored) !== -1) theme = stored;
         } catch (e) {}
         document.documentElement.dataset.theme = theme;
+        document
+          .querySelector('link[rel="icon"]')
+          .setAttribute("href", "assets/images/brand/favicon-" + theme + ".png");
         document.documentElement.style.setProperty(
           "--switcher-thumb-index",
           String(themes.indexOf(theme))
@@ -38,6 +42,7 @@
     <link rel="stylesheet" href="css/components/tag.css" />
     <link rel="stylesheet" href="css/components/divider.css" />
     <link rel="stylesheet" href="css/components/theme-switcher.css" />
+    <link rel="stylesheet" href="css/components/brand-mark.css" />
     <link rel="stylesheet" href="css/components/nav.css" />
   </head>
   <body>
@@ -46,7 +51,15 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="container">
       <nav class="site-nav" aria-label="Main">
-        <a class="site-nav__brand" href="index.html">Alissa</a>
+        <a class="site-nav__brand" href="index.html" aria-label="Alissa, home">
+          <span class="brand-mark" aria-hidden="true">
+            <span class="brand-mark__layer brand-mark__layer--ink-1"></span>
+            <span class="brand-mark__layer brand-mark__layer--ink-2"></span>
+            <span class="brand-mark__layer brand-mark__layer--ink-3"></span>
+            <span class="brand-mark__layer brand-mark__layer--ink-4"></span>
+            <span class="brand-mark__layer brand-mark__layer--letters"></span>
+          </span>
+        </a>
         <button
           class="site-nav__toggle"
           type="button"
@@ -684,6 +697,28 @@
                 </div>
               </div>
 
+            </div>
+          </section>
+
+          <section class="sg-section" aria-labelledby="brand-heading">
+            <div class="sg-section__title">
+              <h2 id="brand-heading" class="text-h2">Brand mark</h2>
+            </div>
+            <div class="sg-specimen">
+              <p class="sg-specimen__label">
+                .brand-mark · five stacked ink masks recoloured by
+                --brand-mark-ink-1…4 and --brand-mark-letters · size from
+                --brand-mark-size · used as the nav home link
+              </p>
+              <div class="sg-row">
+                <span class="brand-mark" aria-hidden="true">
+                  <span class="brand-mark__layer brand-mark__layer--ink-1"></span>
+                  <span class="brand-mark__layer brand-mark__layer--ink-2"></span>
+                  <span class="brand-mark__layer brand-mark__layer--ink-3"></span>
+                  <span class="brand-mark__layer brand-mark__layer--ink-4"></span>
+                  <span class="brand-mark__layer brand-mark__layer--letters"></span>
+                </span>
+              </div>
             </div>
           </section>
 

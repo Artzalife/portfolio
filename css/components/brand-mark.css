@@ -1,0 +1,49 @@
+/* ==========================================================================
+   BRAND MARK — the AM scribble logo, recoloured per theme
+   The original artwork is split into five alpha masks (one per ink, see
+   assets/images/brand/am-mark-*.png). Each layer is a block of theme colour
+   cut to its mask, stacked bottom → top in the original paint order.
+   Colours: --brand-mark-ink-1…4 and --brand-mark-letters in each theme file.
+   ========================================================================== */
+
+.brand-mark {
+  position: relative;
+  display: block;
+  width: var(--brand-mark-size);
+  aspect-ratio: 1;
+  flex-shrink: 0;
+}
+
+.brand-mark__layer {
+  position: absolute;
+  inset: 0;
+  background-color: var(--brand-mark-layer-color);
+  -webkit-mask: var(--brand-mark-layer-mask) center / 100% 100% no-repeat;
+  mask: var(--brand-mark-layer-mask) center / 100% 100% no-repeat;
+  transition: background-color var(--motion-duration-theme) var(--motion-ease-theme);
+}
+
+.brand-mark__layer--ink-1 {
+  --brand-mark-layer-color: var(--brand-mark-ink-1);
+  --brand-mark-layer-mask: url("../../assets/images/brand/am-mark-ink-1.png");
+}
+
+.brand-mark__layer--ink-2 {
+  --brand-mark-layer-color: var(--brand-mark-ink-2);
+  --brand-mark-layer-mask: url("../../assets/images/brand/am-mark-ink-2.png");
+}
+
+.brand-mark__layer--ink-3 {
+  --brand-mark-layer-color: var(--brand-mark-ink-3);
+  --brand-mark-layer-mask: url("../../assets/images/brand/am-mark-ink-3.png");
+}
+
+.brand-mark__layer--ink-4 {
+  --brand-mark-layer-color: var(--brand-mark-ink-4);
+  --brand-mark-layer-mask: url("../../assets/images/brand/am-mark-ink-4.png");
+}
+
+.brand-mark__layer--letters {
+  --brand-mark-layer-color: var(--brand-mark-letters);
+  --brand-mark-layer-mask: url("../../assets/images/brand/am-mark-letters.png");
+}

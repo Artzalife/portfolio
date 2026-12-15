@@ -209,6 +209,15 @@
   --decor-cloud-blur-a: var(--space-s);
   --decor-cloud-blur-b: var(--space-xs);
 
+  /* ======================= COMPONENT: brand mark ======================= */
+  /* One colour per ink of the AM scribble logo (see brand-mark.css).
+     favicon-THEME.png in assets/images/brand bakes in these same values. */
+  --brand-mark-ink-1: var(--sky-400);      /* was cyan */
+  --brand-mark-ink-2: var(--pink-500);     /* was magenta */
+  --brand-mark-ink-3: var(--lavender-300); /* was yellow */
+  --brand-mark-ink-4: var(--blue-800);     /* was black */
+  --brand-mark-letters: var(--neutral-0);
+
   /* ======================= COMPONENT: styleguide theme labels ======================= */
   --sg-only-classy: none;
   --sg-only-playful: inline;

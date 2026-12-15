@@ -44,6 +44,9 @@
       storeTheme(next);
       document.title = TITLES[next] + " — Alissa";
 
+      const icon = document.querySelector('link[rel="icon"]');
+      if (icon) icon.setAttribute("href", `assets/images/brand/favicon-${next}.png`);
+
       document
         .querySelectorAll('.theme-switcher input[name="theme"]')
         .forEach((input) => {

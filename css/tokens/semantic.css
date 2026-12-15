@@ -67,6 +67,9 @@
   --layout-bento-gap: var(--space-s);
   --layout-bento-row-height: minmax(12rem, auto);
 
+  /* ---------- Brand mark (theme-invariant size) ---------- */
+  --brand-mark-size: var(--space-step-48);
+
   /* ---------- Focus (accessibility — same treatment everywhere) ---------- */
   --focus-ring-width: var(--border-width-3);
   --focus-ring-offset: 3px;
