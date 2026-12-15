@@ -1,0 +1,49 @@
+/* Skeleton UI for the case study animations.
+   Grey bars stand in for real content; only chosen words stay readable.
+   Colors come from the SalesSignal brand (brand.css). */
+
+body { background: var(--ss-page); }
+.artboard { width: var(--w, 1200px); padding: 48px; box-sizing: border-box; }
+
+/* Bars */
+.bar { display: block; height: 12px; border-radius: 6px; background: var(--ss-gray-200); width: var(--bw, 60%); }
+.bar--dark { background: var(--ss-gray-400); height: 14px; }
+.bar--head { background: var(--ss-gray-300); height: 10px; }
+.bar--sm { height: 10px; }
+.bar--light { background: var(--ss-gray-100); }
+
+/* Surfaces */
+.panel { background: var(--ss-white); border: 1px solid var(--ss-border); border-radius: 12px; }
+.icon { width: 22px; height: 22px; flex: none; }
+
+/* Table */
+.sk-table { width: 100%; border-collapse: collapse; }
+.sk-table th, .sk-table td { padding: 0 20px; height: 56px; border-bottom: 1px solid var(--ss-border); text-align: left; }
+.sk-table th { height: 48px; background: var(--ss-gray-50); }
+.sk-table tr:last-child td { border-bottom: 0; }
+.sk-actions { width: 104px; }
+.sk-actions > span { display: flex; gap: 18px; align-items: center; }
+.assign { color: var(--ss-gray-400); }
+.assign.is-on { color: var(--ss-teal-700); }
+.remove { color: var(--ss-gray-600); width: 20px; height: 20px; }
+
+/* Chips */
+.chips { display: flex; gap: 8px; }
+.chip-sk { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px 0 14px; border-radius: 999px; background: var(--ss-teal-100); }
+.chip-sk .bar { background: var(--ss-teal-200); width: var(--bw, 90px); height: 10px; }
+.chip-sk .icon { width: 14px; height: 14px; color: var(--ss-teal-900); }
+
+/* Status bar */
+.status { display: flex; align-items: center; gap: 14px; }
+.status-pill { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 6px; background: var(--ss-teal-100); color: var(--ss-teal-900); font-size: 14px; font-weight: 500; }
+
+/* Callouts (annotation layer, not product UI) */
+.callout {
+  position: absolute; display: inline-flex; align-items: center; gap: 8px;
+  height: 36px; padding: 0 14px; border-radius: 999px;
+  background: var(--ss-teal-900); color: var(--ss-white);
+  font-size: 15px; font-weight: 500; white-space: nowrap;
+}
+.callout::after { content: ""; position: absolute; top: 50%; height: 2px; width: var(--line, 48px); background: var(--ss-teal-900); }
+.callout--left::after { right: 100%; }
+.callout--right::after { left: 100%; }

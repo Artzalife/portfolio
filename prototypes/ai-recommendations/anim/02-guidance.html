@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Animation 02 · Contextual guidance (still)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../brand.css" />
+    <link rel="stylesheet" href="skeleton.css" />
+    <style>
+      .artboard { --w: 1200px; display: grid; grid-template-columns: 140px 1fr; gap: 40px; }
+
+      /* Timeline (11s loop, 2.75s per state): First setup → Partial → Complete → Error.
+         Only the banner, the topic count and the status pill change; nothing else moves.
+         Base styles are state 1, so reduced motion (and the still) show it. */
+      .swap { display: grid; }
+      .swap > * { grid-area: 1 / 1; }
+      .s2, .s3, .s4 { opacity: 0; }
+      .s123 { animation: st123 11s linear infinite; }
+      @keyframes st123 { 0%, 72% { opacity: 1; } 75%, 97% { opacity: 0; } 100% { opacity: 1; } }
+      .s1 { animation: st1 11s linear infinite; }
+      .s2 { animation: st2 11s linear infinite; }
+      .not2 { animation: not2 11s linear infinite; }
+      @keyframes not2 { 0%, 22% { opacity: 1; } 25%, 47% { opacity: 0; } 50%, 100% { opacity: 1; } }
+      /* Assign check: filled, except rows 2 and 4 show the outline during Partial */
+      .act { justify-self: end; display: grid; }
+      .act > .icon { grid-area: 1 / 1; }
+      .act > .outline { color: var(--ss-teal-700); }
+      .s3 { animation: st3 11s linear infinite; }
+      .s4 { animation: st4 11s linear infinite; }
+      @keyframes st1 { 0%, 22% { opacity: 1; } 25%, 97% { opacity: 0; } 100% { opacity: 1; } }
+      @keyframes st2 { 0%, 22% { opacity: 0; } 25%, 47% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      @keyframes st3 { 0%, 47% { opacity: 0; } 50%, 72% { opacity: 1; } 75%, 100% { opacity: 0; } }
+      @keyframes st4 { 0%, 72% { opacity: 0; } 75%, 97% { opacity: 1; } 100% { opacity: 0; } }
+
+      /* Trigger list: a highlight steps down the list in time with the states */
+      .triggers { position: relative; align-self: start; display: grid; gap: 6px; padding-top: 8px; }
+      .trigger { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; font-size: 16px; color: var(--ss-gray-600); }
+      .trigger::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: 0.6; }
+      .trigger:nth-of-type(1) { color: var(--ss-teal-900); animation: on1 11s linear infinite; }
+      .trigger:nth-of-type(2) { animation: on2 11s linear infinite; }
+      .trigger:nth-of-type(3) { animation: on3 11s linear infinite; }
+      .trigger:nth-of-type(4) { animation: on4 11s linear infinite; }
+      @keyframes on1 { 0%, 22% { color: var(--ss-teal-900); font-weight: 500; } 25%, 97% { color: var(--ss-gray-600); } 100% { color: var(--ss-teal-900); font-weight: 500; } }
+      @keyframes on2 { 0%, 22% { color: var(--ss-gray-600); } 25%, 47% { color: var(--ss-teal-900); font-weight: 500; } 50%, 100% { color: var(--ss-gray-600); } }
+      @keyframes on3 { 0%, 47% { color: var(--ss-gray-600); } 50%, 72% { color: var(--ss-teal-900); font-weight: 500; } 75%, 100% { color: var(--ss-gray-600); } }
+      @keyframes on4 { 0%, 72% { color: var(--ss-gray-600); } 75%, 97% { color: var(--ss-teal-900); font-weight: 500; } 100% { color: var(--ss-gray-600); } }
+      .hl { position: absolute; left: 0; top: 8px; animation: step 11s cubic-bezier(0.2, 0.7, 0.2, 1) infinite; }
+      .hl { right: 0; height: 44px; border-radius: 8px; background: var(--ss-white); box-shadow: 0 0 0 1px var(--ss-border); }
+      @keyframes step {
+        0%, 22% { transform: translateY(0); }
+        25%, 47% { transform: translateY(50px); }
+        50%, 72% { transform: translateY(100px); }
+        75%, 97% { transform: translateY(150px); }
+        100% { transform: translateY(0); }
+      }
+
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+
+      .page { position: relative; display: grid; gap: 20px; }
+
+      .banner { display: flex; align-items: center; gap: 32px; padding: 30px 32px; border-radius: 12px; background: var(--ss-banner); }
+      .banner__text { flex: 1; }
+      .banner__stat { display: grid; justify-items: center; min-width: 64px; gap: 6px; padding-right: 24px; }
+      .banner__stat span { font-size: 16px; color: var(--ss-gray-700); }
+      .banner__stat .swap { justify-items: center; }
+      .banner__stat b { font-size: 26px; font-weight: 600; color: var(--ss-black); }
+      .banner h1 { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.015em; }
+      .banner p { margin: 10px 0 0; max-width: 560px; font-size: 16px; line-height: 26px; }
+
+      .block { padding: 22px 24px; display: grid; gap: 18px; }
+      .rec-rows { display: grid; gap: 0; border: 1px solid var(--ss-border); border-radius: 8px; overflow: hidden; }
+      /* Columns: name | detail | chips | action, space spread evenly */
+      .rec-row { display: grid; grid-template-columns: 1fr 1fr 2.8fr 24px; gap: 24px; align-items: center; height: 52px; padding: 0 18px; border-bottom: 1px solid var(--ss-border); }
+      .rec-row:last-child { border-bottom: 0; }
+      .rec-row .icon { justify-self: end; color: var(--ss-teal-700); }
+
+      .about h3, .advanced h3 { margin: 0; font-size: 18px; font-weight: 500; display: flex; align-items: center; gap: 10px; }
+      .about-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .about-card { border: 1px solid var(--ss-border); border-radius: 8px; padding: 18px; display: grid; gap: 10px; }
+
+      .advanced { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; }
+
+      /* Status tag colors (match the product): Optional blue, Partial orange, Complete green, Error red */
+      .status .swap > * { justify-self: start; }
+
+      /* Error state: the message takes over the table area (same size, so nothing moves) */
+      .empty-error { display: grid; justify-items: center; align-content: center; gap: 6px; text-align: center; }
+      .empty-error__icon {
+        width: 52px; height: 52px; margin-bottom: 10px; border-radius: 50%;
+        display: grid; place-items: center;
+        background: var(--ss-white); box-shadow: 0 0 0 8px var(--ss-tag-red-bg), 0 6px 18px rgb(180 35 24 / 0.12);
+        font-size: 30px; font-weight: 700; line-height: 1; color: var(--ss-tag-red-fg);
+      }
+      .empty-error h3 { margin: 0; font-size: 18px; font-weight: 600; }
+      .empty-error p { margin: 0 0 4px; font-size: 15px; color: var(--ss-gray-600); }
+      .empty-error .link { font-size: 15px; font-weight: 500; }
+      .tag-blue { background: var(--ss-tag-blue-bg); color: var(--ss-tag-blue-fg); }
+      .tag-orange { background: var(--ss-tag-orange-bg); color: var(--ss-tag-orange-fg); }
+      .tag-green { background: var(--ss-tag-green-bg); color: var(--ss-tag-green-fg); }
+      .tag-red { background: var(--ss-tag-red-bg); color: var(--ss-tag-red-fg); }
+    </style>
+  </head>
+  <body>
+    <!-- Reduced motion shows state 1 (First setup). -->
+    <div class="artboard">
+      <nav class="triggers" aria-label="States">
+        <i class="hl"></i>
+        <span class="trigger">First setup</span>
+        <span class="trigger">Multi-player</span>
+        <span class="trigger">Complete</span>
+        <span class="trigger">Error</span>
+      </nav>
+
+      <div class="page">
+        <section class="banner">
+          <div class="banner__text swap">
+              <div class="s1"><h1>You're ready to go</h1><p>We built these from your company profile and categories. Your teams can start using them today.</p></div>
+              <div class="s2"><h1>Your weekly recommendations</h1><p>Some categories still need a team. Assign the rest when you're ready.</p></div>
+              <div class="s3"><h1>Everything's up to date</h1><p>All recommendations are assigned. We'll let you know when new ones arrive.</p></div>
+              <div class="s4"><h1>Something went wrong on our end</h1><p>We've logged the issue. If it keeps happening, contact Support.</p></div>
+          </div>
+          <div class="banner__stat"><span>Topics</span><div class="swap"><b class="s1">19</b><b class="s2">12</b><b class="s3">19</b><b class="s4">&mdash;</b></div></div>
+        </section>
+
+        <section class="panel block">
+          <div class="status"><span class="bar bar--dark" style="--bw: 220px"></span><span class="swap"><span class="status-pill tag-blue s1">Optional review</span><span class="status-pill tag-orange s2">Partially assigned</span><span class="status-pill tag-green s3">Up to date</span><span class="status-pill tag-red s4">Needs attention</span></span></div>
+          <div class="swap">
+            <div class="rec-rows s123" id="rows"></div>
+            <div class="empty-error s4">
+              <span class="empty-error__icon" aria-hidden="true">!</span>
+              <h3>We couldn't build your recommendations</h3>
+              <span class="bar bar--sm" style="--bw: 340px; margin: 6px 0 8px"></span>
+              <span class="link">Contact support</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel block about">
+          <h3>About</h3>
+          <div class="about-cards">
+            <div class="about-card"><span class="bar" style="--bw: 40%"></span><span class="bar bar--sm bar--light" style="--bw: 92%"></span><span class="bar bar--sm bar--light" style="--bw: 70%"></span></div>
+            <div class="about-card"><span class="bar" style="--bw: 46%"></span><span class="bar bar--sm bar--light" style="--bw: 88%"></span><span class="bar bar--sm bar--light" style="--bw: 64%"></span></div>
+          </div>
+        </section>
+
+        <section class="panel advanced"><h3>Advanced</h3><span class="bar bar--sm" style="--bw: 180px"></span></section>
+
+      </div>
+    </div>
+    <script>
+      const chips = (ws) => ws.map((w) => `<span class="chip-sk" style="--bw:${w}px"><span class="bar"></span><svg class="icon"><use href="../icons.svg#x"/></svg></span>`).join("");
+      const rows = [[[90, 120]], [[110, 80, 70]], [[100]], [[80, 110]]];
+      document.getElementById("rows").innerHTML = rows
+        .map(([ws], i) => `<div class="rec-row"><span class="bar" style="--bw:${[120, 100, 130, 90][i]}px"></span><span class="bar bar--light" style="--bw:${[70, 55, 80, 62][i]}%"></span><span class="chips">${chips(ws)}</span>${i % 2 ? `<span class="act"><svg class="icon not2"><use href="../icons.svg#check-circle"/></svg><svg class="icon outline s2"><use href="../icons.svg#check-circle-outline"/></svg></span>` : `<svg class="icon"><use href="../icons.svg#check-circle"/></svg>`}</div>`)
+        .join("");
+    </script>
+  </body>
+</html>

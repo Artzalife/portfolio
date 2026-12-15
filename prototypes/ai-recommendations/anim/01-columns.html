@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Animation 01 · Half the columns</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../brand.css" />
+    <link rel="stylesheet" href="skeleton.css" />
+    <style>
+      /* Timeline (6s, plays once):
+         0.4–1.0s ranks 1–4 pop in (cut columns get no number) · 1.9–2.5s an X is drawn through the bottom 4 and they dim ·
+         2.7–3.5s those columns collapse · 3.7–4.6s actions slide out of the ⋯ menu · hold.
+         Base styles are the FINAL frame, so reduced motion (and the still) show it. */
+      :root { --ease: cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+      .head { display: flex; align-items: center; justify-content: space-between; padding: 22px 20px; }
+      .grid {
+        display: grid; align-items: center;
+        grid-template-columns: minmax(0, 2.2fr) minmax(0, 0fr) minmax(0, 1.3fr) minmax(0, 0fr) minmax(0, 1.2fr) minmax(0, 0fr) minmax(0, 1.3fr) minmax(0, 0fr) 112px;
+        animation: collapse 0.8s var(--ease) 2.7s both;
+        border-bottom: 1px solid var(--ss-border);
+      }
+      .grid:last-child { border-bottom: 0; }
+      .grid > * { min-width: 0; overflow: hidden; padding-left: 20px; }
+      .grid--head { height: 64px; background: var(--ss-gray-50); }
+      .grid--row { height: 56px; }
+      @keyframes collapse {
+        from { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.1fr) minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 0.9fr) 112px; }
+      }
+
+      /* Header cell: rank badge + label bar */
+      .hcell { position: relative; display: flex; align-items: center; gap: 10px; height: 100%; }
+      .rank {
+        flex: none; width: 24px; height: 24px; border-radius: 50%;
+        display: grid; place-items: center;
+        background: var(--ss-blue-600); color: var(--ss-white);
+        font-size: 13px; font-weight: 600;
+        animation: pop 0.35s var(--ease) both;
+        animation-delay: calc(0.4s + var(--r) * 0.14s);
+      }
+      @keyframes pop { from { opacity: 0; transform: scale(0.4); } }
+
+      /* Low-ranked columns: struck, dimmed, then gone */
+      .xmark {
+        position: absolute; left: 12px; top: 14px; width: calc(100% - 20px); height: 36px;
+        overflow: visible; color: var(--ss-tag-red-fg);
+        animation: x-in 0.4s var(--ease) both; animation-delay: calc(1.9s + var(--k) * 0.1s);
+      }
+      .xmark path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+      @keyframes x-in { from { opacity: 0; transform: scale(0.6); } }
+      .cut { opacity: 0; animation: dim 0.9s linear 2.35s both; }
+      @keyframes dim { 0% { opacity: 1; } 35% { opacity: 0.5; } 100% { opacity: 0; } }
+
+      /* Actions: ⋯ menu gives way to assign + remove on every row */
+      .acts { position: relative; height: 100%; display: flex; align-items: center; }
+      .acts .more { position: absolute; left: 44px; color: var(--ss-gray-600); opacity: 0; animation: fade-out 0.3s ease 3.7s both; }
+      @keyframes fade-out { from { opacity: 1; } }
+      .acts .pair { display: flex; gap: 18px; align-items: center; animation: slide-in 0.45s var(--ease) both; animation-delay: calc(3.85s + var(--i) * 0.08s); }
+      @keyframes slide-in { from { opacity: 0; transform: translateX(28px); } }
+
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+    </style>
+  </head>
+  <body>
+    <div class="artboard">
+      <section class="panel">
+        <div class="head"><span class="bar bar--dark" style="--bw: 200px"></span><span class="bar bar--sm" style="--bw: 120px"></span></div>
+        <div id="table"></div>
+      </section>
+    </div>
+    <script>
+      const icon = (id, cls = "") => `<svg class="icon ${cls}" aria-hidden="true"><use href="../icons.svg#${id}"/></svg>`;
+      // Rank per column (1 = most useful). Ranks 5–8 get cut.
+      const ranks = [1, 5, 2, 7, 3, 8, 4, 6];
+      const headW = [70, 80, 90, 64, 60, 72, 80, 66];
+      const rows = [
+        [62, 50, 48, 40, 30, 46, 40, 36, false], [48, 40, 56, 52, 26, 34, 34, 44, false],
+        [70, 56, 40, 30, 34, 50, 44, 40, false], [54, 36, 52, 44, 22, 40, 38, 30, false],
+        [44, 48, 60, 36, 30, 30, 30, 50, false], [66, 42, 44, 50, 28, 44, 42, 34, false],
+      ];
+      const cut = (c) => (ranks[c] > 4 ? " cut" : "");
+      const head = `<div class="grid grid--head">${ranks
+        .map((r, c) => `<div class="hcell${cut(c)}">${r <= 4 ? `<span class="rank" style="--r:${r - 1}">${r}</span>` : ""}<span class="bar bar--head" style="--bw:${headW[c]}px"></span>${ranks[c] > 4 ? `<svg class="xmark" style="--k:${ranks[c] - 5}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L100 100M100 0L0 100"/></svg>` : ""}</div>`)
+        .join("")}<div></div></div>`;
+      const body = rows
+        .map((cells, i) => {
+          const on = cells[8];
+          const tds = cells.slice(0, 8).map((w, c) => `<div class="${cut(c).trim()}"><span class="bar${c ? " bar--light" : ""}" style="--bw:${w + (c ? 20 : 0)}%"></span></div>`).join("");
+          return `<div class="grid grid--row">${tds}<div class="acts" style="--i:${i}">${icon("more-h", "more")}<span class="pair">${icon(on ? "check-circle" : "check-circle-outline", "assign" + (on ? " is-on" : ""))}${icon("x", "remove")}</span></div></div>`;
+        })
+        .join("");
+      document.getElementById("table").innerHTML = head + body;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,204 @@
+/* ==========================================================================
+   SalesSignal: fictional B2B sales app used to reskin the redacted case study.
+   Black and white with dark and light teal accents. Layout mirrors the original
+   screens 1:1; only brand, color, font and data change.
+   This is NOT part of the portfolio design system (css/tokens): it's the
+   look of a pretend product shown inside the case study.
+   ========================================================================== */
+
+:root {
+  /* Teal accents */
+  --ss-teal-900: #0a4a45;
+  --ss-teal-700: #0e6b63;   /* primary: links, checks, active states (7.0:1 on white) */
+  --ss-teal-500: #17a394;
+  --ss-teal-200: #bfe6de;
+  --ss-teal-100: #e2f4f0;
+  --ss-teal-50:  #f1faf8;
+
+  /* Neutrals */
+  --ss-black: #0f1514;
+  --ss-gray-700: #3d4544;
+  --ss-gray-600: #5d6665;   /* secondary text (5.9:1 on white) */
+  --ss-gray-400: #9aa3a2;
+  --ss-gray-300: #c9cfce;
+  --ss-gray-200: #e3e7e6;
+  --ss-gray-100: #f2f4f4;
+  --ss-gray-50:  #f7f9f9;
+  --ss-white: #ffffff;
+
+  /* Surfaces */
+  --ss-page: #f3f5f6;
+  --ss-border: var(--ss-gray-200);
+
+  /* Banner: light teal fading to white (was a purple gradient) */
+  /* Accent blue (rank badges) */
+  --ss-blue-600: #2563eb;
+
+  /* Status tags: Optional = blue, Partial / Action required = orange, Error = red, Complete = green */
+  --ss-tag-blue-bg: #e8f0fe;   --ss-tag-blue-fg: #1d4ed8;
+  --ss-tag-orange-bg: #fff0e0; --ss-tag-orange-fg: #b45309;
+  --ss-tag-red-bg: #fde8e8;    --ss-tag-red-fg: #b42318;
+  --ss-tag-green-bg: #e4f5ea;  --ss-tag-green-fg: #18794e;
+
+  --ss-banner: linear-gradient(100deg, #d6f0ea 0%, #e9f7f3 38%, #f6fbfa 72%, #ffffff 100%);
+
+  --ss-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+* { margin: 0; }
+
+body {
+  font-family: var(--ss-font);
+  color: var(--ss-black);
+  background: var(--ss-white);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+.icon { width: 24px; height: 24px; flex: none; display: block; }
+
+/* ---------- App shell ---------- */
+
+.app {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  grid-template-rows: var(--topbar-h) var(--subnav-h) 1fr;
+  grid-template-areas:
+    "top top"
+    "side subnav"
+    "side main";
+  background: var(--ss-page);
+  min-height: 100vh;
+}
+
+.topbar {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  padding-inline: var(--topbar-pad, 16px) 22px;
+  background: var(--ss-white);
+  border-bottom: 1px solid var(--ss-border);
+}
+
+.brand { display: flex; align-items: center; gap: 9px; }
+.brand .icon { width: var(--logo-size, 40px); height: var(--logo-size, 40px); color: var(--ss-teal-700); }
+.brand__name { font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
+.brand__name b { font-weight: 500; color: var(--ss-teal-700); }
+
+.topbar__actions { margin-left: auto; display: flex; align-items: center; gap: 26px; }
+.topbar__actions .icon { color: var(--ss-gray-700); width: 24px; height: 24px; }
+
+/* Global search in the top bar (the original had none) */
+.global-search {
+  margin-left: 64px;
+  width: 520px; height: 42px;
+  display: flex; align-items: center; gap: 10px;
+  padding: 0 10px 0 14px;
+  border: 1px solid var(--ss-border); border-radius: 8px;
+  background: var(--ss-gray-50);
+  font-size: 15px; color: var(--ss-gray-600);
+}
+.global-search .icon { width: 19px; height: 19px; color: var(--ss-gray-600); }
+.global-search kbd {
+  margin-left: auto; padding: 2px 7px;
+  border: 1px solid var(--ss-border); border-radius: 5px; background: var(--ss-white);
+  font: 500 12px/1.4 var(--ss-font); color: var(--ss-gray-600);
+}
+
+.workspace {
+  display: flex; align-items: center; gap: 8px;
+  height: 38px; padding: 0 10px 0 12px;
+  border: 1px solid var(--ss-border); border-radius: 8px;
+  font-size: 15px; font-weight: 500;
+}
+.workspace .icon { width: 16px !important; height: 16px !important; }
+.workspace__dot { width: 10px; height: 10px; border-radius: 3px; background: var(--ss-black); }
+
+.bell { position: relative; display: grid; }
+.bell__dot { position: absolute; top: 0; right: 1px; width: 8px; height: 8px; border-radius: 50%; background: var(--ss-teal-500); border: 2px solid var(--ss-white); }
+
+.avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--ss-teal-900); color: var(--ss-white);
+  font-size: 15px; font-weight: 500;
+}
+
+/* Side nav: icon over a small label (the original was icon-only) */
+.sidebar {
+  grid-area: side;
+  display: flex; flex-direction: column; align-items: stretch;
+  padding: 14px 6px 16px;
+  gap: 4px;
+  background: var(--ss-white);
+  border-right: 1px solid var(--ss-border);
+}
+.nav-item {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  padding: 10px 0 8px;
+  border-radius: 8px;
+  font-size: 11px; font-weight: 500; color: var(--ss-gray-600);
+}
+.nav-item .icon { width: 22px; height: 22px; color: var(--ss-gray-700); }
+.nav-item.is-active { background: var(--ss-teal-100); color: var(--ss-teal-900); }
+.nav-item.is-active .icon { color: var(--ss-teal-700); }
+.sidebar__spacer { flex: 1; }
+
+.subnav {
+  grid-area: subnav;
+  display: flex; align-items: stretch;
+  padding-left: var(--subnav-pad, 20px);
+  background: var(--ss-white);
+}
+.subnav__title { align-self: center; font-size: 22px; font-weight: 500; margin-right: 40px; }
+.tabs { display: flex; gap: 32px; }
+.tab {
+  display: flex; align-items: center;
+  font-size: 16px; color: var(--ss-gray-600);
+  position: relative; padding-inline: 2px;
+}
+.tab.is-active { color: var(--ss-black); font-weight: 500; }
+.tab.is-active::after {
+  content: ""; position: absolute; left: -10px; right: -10px; bottom: 0;
+  height: 3px; background: var(--ss-teal-700);
+}
+
+.main { grid-area: main; min-width: 0; }
+
+/* ---------- Shared pieces ---------- */
+
+.chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  height: 32px; padding: 0 10px;
+  border-radius: 16px;
+  background: var(--ss-teal-100);
+  font-size: 16px; color: var(--ss-black); white-space: nowrap;
+}
+.chip .icon { width: 19px; height: 19px; color: var(--ss-teal-700); }
+.chip .chip__x { width: 17px; height: 17px; color: var(--ss-black); }
+.chip--plain { background: var(--ss-gray-100); }
+
+.approve { width: 26px; height: 26px; color: var(--ss-teal-700); }
+.dismiss { width: 22px; height: 22px; color: var(--ss-gray-700); }
+
+.pill {
+  display: inline-flex; align-items: center; height: 30px; padding: 0 8px;
+  border-radius: 6px; background: var(--ss-tag-blue-bg);
+  font-size: 16px; color: var(--ss-tag-blue-fg);
+}
+
+.link { display: inline-flex; align-items: center; gap: 12px; color: var(--ss-teal-700); font-size: 16px; }
+.link .icon { width: 20px; height: 20px; }
+
+.checkbox {
+  width: 18px; height: 18px; border-radius: 4px;
+  border: 1.5px solid var(--ss-gray-400); background: var(--ss-white);
+  display: inline-block; flex: none;
+}
+.checkbox.is-checked { background: var(--ss-teal-700); border-color: var(--ss-teal-700); }
