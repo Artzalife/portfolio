@@ -196,7 +196,7 @@
   /* One colour per ink of the AM scribble logo (see brand-mark.css).
      favicon-THEME.png in assets/images/brand bakes in these same values. */
   --brand-mark-ink-1: var(--teal-500);     /* was cyan */
-  --brand-mark-ink-2: var(--neutral-400);  /* was magenta */
+  --brand-mark-ink-2: var(--teal-500);     /* was magenta */
   --brand-mark-ink-3: var(--yellow-400);   /* was yellow */
   --brand-mark-ink-4: var(--neutral-900);  /* was black */
   --brand-mark-letters: var(--neutral-0);
