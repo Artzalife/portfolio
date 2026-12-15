@@ -89,6 +89,7 @@
 
 .bento {
   gap: var(--layout-bento-gap);
+  column-gap: var(--layout-bento-column-gap);
   grid-auto-rows: var(--layout-bento-row-height);
 }
 

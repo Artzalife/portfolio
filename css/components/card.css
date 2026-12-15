@@ -210,10 +210,28 @@
   align-self: stretch;
 }
 
-.card--case-a .device-mockup {
-  width: 100%;
-  height: 100%;
-  min-height: var(--space-step-120);
+/* Fit variant: the whole image, never cropped, with the same inset on every
+   side. The box takes the image's own shape, so the padding stays even at
+   any width. Use with a tightly cropped image (no frame baked in). */
+.card__media--fit,
+.card--case-a > .card__media--fit {
+  aspect-ratio: auto;
+  align-self: center;
+  padding: var(--card-media-inset);
+  background-color: var(--card-media-fit-bg);
+  border-radius: var(--card-media-fit-radius);
+}
+
+.card__media--fit > .card__image {
+  height: auto;
+  object-fit: contain;
+}
+
+/* Placeholder: an empty bg-thumb frame where a screen will go.
+   Keeps each variant's shape (aspect ratio, radius, flush edges). */
+.card__media--placeholder {
+  background-color: var(--color-bg-thumb);
+  border-radius: var(--card-media-fit-radius);
 }
 
 .card.card--subtle-a {

@@ -26,6 +26,7 @@
   --color-bg-surface-raised: var(--neutral-0);
   --color-bg-tint-1: var(--sky-100);
   --color-bg-tint-2: var(--lavender-100);
+  --color-bg-thumb: var(--slate-200); /* frame behind product screenshots */
   --color-bg-inverse: var(--blue-700);
 
   /* Text — navy + pink, high contrast on airy surfaces */
@@ -111,7 +112,7 @@
   /* ======================= COMPONENT: card / bento ======================= */
   /* Glass soap bubbles — soft fill + iridescent edge (not hard borders). */
   --card-bg: rgb(255 255 255 / 0.7);
-  --card-bg-alt: rgb(230 243 253 / 0.75);
+  --card-bg-alt: var(--card-bg); /* same glass as the main card */
   --card-border-width: 0;
   --card-border-color: transparent;
   --card-divider: none;
@@ -132,16 +133,9 @@
   --card-edge-width: 1.5px;
   --card-media-radius: var(--radius-image);
   --card-media-inset: var(--space-m);
-  --mockup-bezel-bg: var(--blue-800);
-  --mockup-screen-bg: linear-gradient(
-    160deg,
-    var(--sky-100) 0%,
-    var(--lavender-100) 45%,
-    var(--blue-100) 100%
-  );
-  --mockup-screen-accent: var(--blue-200);
-  --mockup-stand-bg: var(--blue-700);
-  --mockup-radius: var(--radius-12);
+  /* Fit thumbnail frame: grey, rounded in both themes */
+  --card-media-fit-bg: var(--color-bg-thumb);
+  --card-media-fit-radius: var(--radius-20);
 
   /* ======================= COMPONENT: button ======================= */
   --button-radius: var(--radius-control);

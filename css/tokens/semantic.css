@@ -51,7 +51,7 @@
   /* ---------- Card media layout (theme-invariant) ---------- */
   --card-media-aspect-case: 4 / 3;
   --card-media-aspect-subtle: 16 / 9;
-  /* Case A / subtle A: content | media (text left, mockup right) */
+  /* Case A / subtle A: content | media (text left, media right) */
   --card-case-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   --card-subtle-columns: minmax(0, 1fr) minmax(0, 0.42fr);
 
@@ -65,6 +65,7 @@
   --layout-breakpoint-stack: 48em;
   --layout-gap: var(--space-m);
   --layout-bento-gap: var(--space-s);
+  --layout-bento-column-gap: var(--space-l); /* 32 — between side-by-side cards */
   --layout-bento-row-height: minmax(12rem, auto);
 
   /* ---------- Brand mark (theme-invariant size) ---------- */

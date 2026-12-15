@@ -38,7 +38,6 @@
     <link rel="stylesheet" href="css/layout.css" />
     <link rel="stylesheet" href="css/components/button.css" />
     <link rel="stylesheet" href="css/components/card.css" />
-    <link rel="stylesheet" href="css/components/device-mockup.css" />
     <link rel="stylesheet" href="css/components/tag.css" />
     <link rel="stylesheet" href="css/components/divider.css" />
     <link rel="stylesheet" href="css/components/theme-switcher.css" />
@@ -340,6 +339,10 @@
                     <span class="sg-color__chip" aria-hidden="true"></span>
                     <span class="sg-space__value">tint-2</span>
                   </div>
+                  <div class="sg-color sg-color--thumb">
+                    <span class="sg-color__chip" aria-hidden="true"></span>
+                    <span class="sg-space__value">bg-thumb</span>
+                  </div>
                   <div class="sg-color sg-color--inverse">
                     <span class="sg-color__chip" aria-hidden="true"></span>
                     <span class="sg-space__value">inverse</span>
@@ -569,22 +572,14 @@
                       >
                     </div>
                   </div>
-                  <div class="card__media">
-                    <div class="device-mockup" aria-hidden="true">
-                      <div class="device-mockup__bezel">
-                        <div class="device-mockup__screen"></div>
-                      </div>
-                      <div class="device-mockup__stand"></div>
-                      <div class="device-mockup__base"></div>
-                    </div>
-                  </div>
+                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
                 </article>
               </div>
 
               <div class="sg-specimen">
                 <p class="sg-specimen__label">
-                  variation A · with a real screenshot · .card__image fills the
-                  media frame, anchored to the top
+                  variation A · with a real screenshot · .card__media--fit shows
+                  the whole image on a bg-thumb frame, even inset on every side
                 </p>
                 <article class="card card--case-a">
                   <div class="card__content">
@@ -597,13 +592,14 @@
                       the media frame.
                     </p>
                   </div>
-                  <div class="card__media">
+                  <!-- card__media--fit: whole image, even inset on every side -->
+                  <div class="card__media card__media--fit">
                     <img
                       class="card__image"
-                      src="assets/images/ai-recommendations/001-hero-card.jpg"
-                      alt="SalesSignal Buyer Topics screen with recommended topics already assigned"
-                      width="1600"
-                      height="1639"
+                      src="assets/images/ai-recommendations/card-guidance.png"
+                      alt="Skeleton of the redesigned setup: a banner, a recommendations table and About and Advanced sections"
+                      width="2208"
+                      height="1506"
                       loading="lazy"
                     />
                   </div>
@@ -628,16 +624,7 @@
                       >
                     </div>
                   </div>
-                  <div class="card__media">
-                    <div
-                      class="device-mockup device-mockup--compact"
-                      aria-hidden="true"
-                    >
-                      <div class="device-mockup__bezel">
-                        <div class="device-mockup__screen"></div>
-                      </div>
-                    </div>
-                  </div>
+                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
                 </article>
               </div>
 
@@ -645,17 +632,9 @@
                 <p class="sg-specimen__label">
                   variation B · case study · vertical flush media-top
                 </p>
-                <div class="sg-row">
+                <div class="sg-row sg-row--cards">
                   <article class="card card--case-b">
-                    <div class="card__media">
-                      <div class="device-mockup" aria-hidden="true">
-                        <div class="device-mockup__bezel">
-                          <div class="device-mockup__screen"></div>
-                        </div>
-                        <div class="device-mockup__stand"></div>
-                        <div class="device-mockup__base"></div>
-                      </div>
-                    </div>
+                    <div class="card__media card__media--placeholder" aria-hidden="true"></div>
                     <div class="card__content">
                       <p class="eyebrow">Oracle Fusion</p>
                       <h3 class="card__title card__title--lg">
@@ -674,15 +653,7 @@
                     </div>
                   </article>
                   <article class="card card--case-b card--alt">
-                    <div class="card__media">
-                      <div class="device-mockup" aria-hidden="true">
-                        <div class="device-mockup__bezel">
-                          <div class="device-mockup__screen"></div>
-                        </div>
-                        <div class="device-mockup__stand"></div>
-                        <div class="device-mockup__base"></div>
-                      </div>
-                    </div>
+                    <div class="card__media card__media--placeholder" aria-hidden="true"></div>
                     <div class="card__content">
                       <p class="eyebrow">MFA thesis</p>
                       <h3 class="card__title card__title--lg">Older w/ Co.</h3>

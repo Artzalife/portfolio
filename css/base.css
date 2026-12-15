@@ -266,6 +266,11 @@ small {
   gap: var(--space-inline-default);
 }
 
+/* Side-by-side cards: same spacing as the bento on the homepage */
+.sg-row--cards {
+  column-gap: var(--layout-bento-column-gap);
+}
+
 .sg-row > .card {
   flex: 1 1 var(--space-step-120);
   min-width: min(100%, var(--space-step-120));
@@ -396,6 +401,9 @@ small {
 
 .sg-color--tint-2 {
   --sg-color: var(--color-bg-tint-2);
+}
+.sg-color--thumb {
+  --sg-color: var(--color-bg-thumb);
 }
 
 .sg-color--inverse {

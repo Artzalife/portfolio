@@ -59,6 +59,11 @@
   --sky-300: #a9d8f7;
   --sky-400: #7cc2f0;
 
+  /* ---------- Color: slate (blueish grey; one hue, lighter steps) ---------- */
+  --slate-50:  #f7f8fa;
+  --slate-100: #edeff5;
+  --slate-200: #d7dce9;
+
   /* ---------- Color: soft iridescence (card edge / tints) ---------- */
   --lavender-100: #ece8fd;
   --lavender-300: #cbbff7;
