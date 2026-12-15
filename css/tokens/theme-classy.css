@@ -5,10 +5,10 @@
 
    RULE: every token defined here MUST also be defined in theme-playful.css
    (and later theme-cozy.css). Same names, different values.
-   :root is included so Classy is the default with no attribute set.
+   Playful is the default theme (see theme-playful.css); Classy applies only
+   when data-theme="classy" is set.
    ========================================================================== */
 
-:root,
 [data-theme="classy"] {
   color-scheme: light;
 
@@ -167,12 +167,17 @@
   --switcher-border: var(--border-width-1) solid var(--color-border-strong);
   --switcher-radius: var(--radius-pill);
   --switcher-padding: var(--space-3xs);
-  --switcher-option-padding-block: var(--space-2xs);
-  --switcher-option-padding-inline: var(--space-s);
+  --switcher-option-padding-block: var(--space-3xs);
+  --switcher-option-padding-inline: var(--space-xs);
   --switcher-label-color: var(--color-text-secondary);
   --switcher-option-text: var(--color-text-secondary);
   --switcher-option-text-active: var(--color-text-inverse);
   --switcher-thumb-bg: var(--color-bg-inverse);
+  /* Floating dock (bottom-right pill that holds the switcher) */
+  --switcher-dock-bg: var(--color-bg-surface);
+  --switcher-dock-border: var(--border-width-1) solid var(--color-border-subtle);
+  --switcher-dock-shadow: var(--shadow-soft-sm);
+  --switcher-dock-backdrop-filter: none;
 
   /* ======================= COMPONENT: decorations ======================= */
   /* Bubbles, squiggles, sketches — hidden in Classy */
@@ -186,6 +191,15 @@
   --decor-cloud-height-b: var(--space-l);
   --decor-cloud-blur-a: var(--space-s);
   --decor-cloud-blur-b: var(--space-xs);
+
+  /* ======================= COMPONENT: brand mark ======================= */
+  /* One colour per ink of the AM scribble logo (see brand-mark.css).
+     favicon-THEME.png in assets/images/brand bakes in these same values. */
+  --brand-mark-ink-1: var(--teal-500);     /* was cyan */
+  --brand-mark-ink-2: var(--neutral-400);  /* was magenta */
+  --brand-mark-ink-3: var(--yellow-400);   /* was yellow */
+  --brand-mark-ink-4: var(--neutral-900);  /* was black */
+  --brand-mark-letters: var(--neutral-0);
 
   /* ======================= COMPONENT: styleguide theme labels ======================= */
   --sg-only-classy: inline;

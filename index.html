@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="playful">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alissa — Product designer</title>
+    <meta
+      name="description"
+      content="Alissa is a product designer across B2B SaaS startups and enterprise: AI feature design, user research and workshop facilitation."
+    />
+    <link rel="icon" type="image/png" href="assets/images/brand/favicon-playful.png" />
+    <script>
+      /* Set the theme before CSS paints. Order + default match js/theme.js. */
+      (function () {
+        var themes = ["playful", "classy"];
+        var theme = themes[0];
+        try {
+          var stored = localStorage.getItem("portfolio-theme");
+          if (themes.indexOf(stored) !== -1) theme = stored;
+        } catch (e) {}
+        document.documentElement.dataset.theme = theme;
+        document
+          .querySelector('link[rel="icon"]')
+          .setAttribute("href", "assets/images/brand/favicon-" + theme + ".png");
+        document.documentElement.style.setProperty(
+          "--switcher-thumb-index",
+          String(themes.indexOf(theme))
+        );
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/tokens/primitives.css" />
+    <link rel="stylesheet" href="css/tokens/semantic.css" />
+    <link rel="stylesheet" href="css/tokens/theme-classy.css" />
+    <link rel="stylesheet" href="css/tokens/theme-playful.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components/button.css" />
+    <link rel="stylesheet" href="css/components/card.css" />
+    <link rel="stylesheet" href="css/components/device-mockup.css" />
+    <link rel="stylesheet" href="css/components/tag.css" />
+    <link rel="stylesheet" href="css/components/theme-switcher.css" />
+    <link rel="stylesheet" href="css/components/brand-mark.css" />
+    <link rel="stylesheet" href="css/components/nav.css" />
+  </head>
+  <body>
+    <span class="decor-cloud decor-cloud--a" aria-hidden="true"></span>
+    <span class="decor-cloud decor-cloud--b" aria-hidden="true"></span>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="container">
+      <nav class="site-nav" aria-label="Main">
+        <a class="site-nav__brand" href="index.html" aria-current="page" aria-label="Alissa, home">
+          <span class="brand-mark" aria-hidden="true">
+            <span class="brand-mark__layer brand-mark__layer--ink-1"></span>
+            <span class="brand-mark__layer brand-mark__layer--ink-2"></span>
+            <span class="brand-mark__layer brand-mark__layer--ink-3"></span>
+            <span class="brand-mark__layer brand-mark__layer--ink-4"></span>
+            <span class="brand-mark__layer brand-mark__layer--letters"></span>
+          </span>
+        </a>
+        <button
+          class="site-nav__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-menu"
+          hidden
+        >
+          <span class="site-nav__toggle-icon" aria-hidden="true"></span>
+          <span class="site-nav__toggle-label">Menu</span>
+        </button>
+        <div class="site-nav__menu" id="site-menu">
+          <ul class="site-nav__links">
+            <li><a class="site-nav__link" href="#work">Work</a></li>
+          </ul>
+          <fieldset class="theme-switcher theme-switcher--floating">
+            <legend class="theme-switcher__legend">I’m feelin…</legend>
+            <div class="theme-switcher__track">
+              <span class="theme-switcher__thumb" aria-hidden="true"></span>
+
+              <label class="theme-switcher__option">
+                <input type="radio" name="theme" value="playful" checked />
+                <span class="theme-switcher__label">Playful</span>
+              </label>
+
+              <label class="theme-switcher__option">
+                <input type="radio" name="theme" value="classy" />
+                <span class="theme-switcher__label">Classy</span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- ============ Hero ============ -->
+      <section class="section container" aria-labelledby="hero-heading">
+        <div class="stack stack--loose">
+          <div class="stack stack--tight">
+            <p class="eyebrow">I’m Alissa</p>
+            <h1 id="hero-heading" class="text-statement">
+              An enthusiastic Product Designer who enjoys
+              <span class="highlight">advocating for simplicity</span>
+            </h1>
+          </div>
+
+          <p class="text-body-lg text-secondary measure">
+            With work across both B2B SaaS startups and enterprise, my <span class="text-nowrap">0-1s</span>, AI
+            research workflows, and redesigns have made an impact on the
+            product. My energy, positivity and love for turning insights into
+            workshops make an impact on the team.
+          </p>
+
+          <div class="stack stack--tight">
+            <h2 class="eyebrow" id="strengths-heading">Strengths</h2>
+            <ul class="cluster" aria-labelledby="strengths-heading">
+              <li class="tag">AI feature design</li>
+              <li class="tag">User research leader</li>
+              <li class="tag">Workshop facilitation</li>
+              <li class="tag">Remote culture champion</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Case studies ============ -->
+      <section
+        id="work"
+        class="section container"
+        aria-labelledby="work-heading"
+      >
+        <div class="section__header">
+          <h2 id="work-heading" class="eyebrow">Selected work</h2>
+        </div>
+
+        <div class="bento">
+          <!-- SalesSignal — real assets; TODO(Alissa): check the copy and link -->
+          <article class="card card--case-a col-span-12">
+            <div class="card__content">
+              <p class="card__meta">01 / Product UX · AI</p>
+              <h3 class="card__title card__title--lg">
+                Setting up Buyer Topics with AI recommendations
+              </h3>
+              <p class="card__body">
+                Replaced a manual topic search with recommendations built from
+                the company’s profile, so sales teams start with 19 topics
+                ready to use and only review, keep or remove what they want.
+              </p>
+              <div class="card__tags">
+                <span class="tag">Product design</span>
+                <span class="tag">AI UX</span>
+                <span class="tag">Prototyping</span>
+              </div>
+              <div class="card__actions">
+                <a class="button button--link" href="#">View case study →</a>
+              </div>
+            </div>
+            <div class="card__media">
+              <img
+                class="card__image"
+                src="assets/images/ai-recommendations/001-hero-card.jpg"
+                alt="SalesSignal Buyer Topics screen: a “You’re ready to go” banner above 19 recommended topics and 6 topic groups, each ready to keep or remove."
+                width="1600"
+                height="1639"
+              />
+            </div>
+          </article>
+
+          <!-- Placeholder — copy from the styleguide; TODO(Alissa): real copy, image, link -->
+          <article class="card card--case-b col-span-6">
+            <div class="card__media">
+              <div class="device-mockup" aria-hidden="true">
+                <div class="device-mockup__bezel">
+                  <div class="device-mockup__screen"></div>
+                </div>
+                <div class="device-mockup__stand"></div>
+                <div class="device-mockup__base"></div>
+              </div>
+            </div>
+            <div class="card__content">
+              <p class="eyebrow">Oracle Fusion</p>
+              <h3 class="card__title card__title--lg">
+                Agentic app prototyping
+              </h3>
+              <p class="card__role">Design engineering</p>
+              <p class="card__body">
+                Prototyped agentic flows across enterprise surfaces with a
+                shared component kit.
+              </p>
+              <div class="card__actions">
+                <a class="button button--link" href="#">Learn more →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Placeholder — copy from the styleguide; TODO(Alissa): real copy, image, link -->
+          <article class="card card--case-b card--alt col-span-6">
+            <div class="card__media">
+              <div class="device-mockup" aria-hidden="true">
+                <div class="device-mockup__bezel">
+                  <div class="device-mockup__screen"></div>
+                </div>
+                <div class="device-mockup__stand"></div>
+                <div class="device-mockup__base"></div>
+              </div>
+            </div>
+            <div class="card__content">
+              <p class="eyebrow">MFA thesis</p>
+              <h3 class="card__title card__title--lg">Older w/ Co.</h3>
+              <p class="card__role">Product design</p>
+              <p class="card__body">
+                Explored aging, care, and companionship through speculative
+                product design.
+              </p>
+              <div class="card__actions">
+                <a class="button button--link" href="#">Learn more →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/theme.js"></script>
+    <script src="js/nav.js"></script>
+  </body>
+</html>

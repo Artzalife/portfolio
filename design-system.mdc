@@ -19,13 +19,14 @@ styleguide.html               every component, rendered in every theme
 css/
   tokens/primitives.css       tier 1 — raw values
   tokens/semantic.css         tier 2 — theme-invariant roles (type sizes, spacing, layout)
-  tokens/theme-classy.css     tier 2 + 3 — default theme
-  tokens/theme-playful.css    tier 2 + 3
+  tokens/theme-classy.css     tier 2 + 3
+  tokens/theme-playful.css    tier 2 + 3 — default theme
   base.css                    reset, element defaults, typography
   layout.css                  container, stack, cluster, 12-col grid, bento
   components/                 one file per component (button.css, card.css, ...)
 js/
   theme.js                    theme switcher
+  nav.js                      phone Menu toggle for the site nav
 ```
 Load CSS in this order: primitives → semantic → theme-classy → theme-playful → base → layout → components.
 
@@ -66,6 +67,9 @@ Naming pattern: `--{category}-{role}-{variant}-{state}`
 - Alternate fills with `.card--alt`, which uses `--card-bg-alt`.
 - Decorations (clouds, bubbles, sketches) are `aria-hidden="true"` elements styled with `display: var(--decor-display)` and colors like `--decor-cloud-color`.
 
+## Brand mark
+The AM scribble logo is the nav home link (`.brand-mark`, `aria-label="Alissa, home"` on the link). The artwork is split into five alpha masks in `assets/images/brand/am-mark-{ink-1…4,letters}.png`, and each layer is filled with `--brand-mark-ink-1…4` / `--brand-mark-letters` from the theme files, so the logo recolours with the theme. `am-mark-original.png` is the source. The browser tab icon uses `favicon-{theme}.png`, which bakes in the same colours; `js/theme.js` and the inline `<head>` script swap it. If you change a `--brand-mark-*` token, regenerate the matching favicon.
+
 ## Highlighter
 `.highlight { background: var(--highlight-background); }` wrapped around key phrases. Classy draws a yellow marker swipe; Playful draws a pink block.
 
@@ -79,14 +83,17 @@ Naming pattern: `--{category}-{role}-{variant}-{state}`
 - **Tinted cards later:** if `.eyebrow` sits on a tinted card (`--card-bg`, `--color-bg-tint-*`, etc.), **darken the eyebrow token one step** so contrast stays ≥ 4.5:1 — e.g. Classy → `teal-700`, Playful → `pink-700` (add a surface-specific component token if needed; do not leave `*-600` on tint).
 
 ## Theme switcher spec
-- Markup: a `<fieldset class="theme-switcher">` with a `<legend>` reading "I'm feelin…", and three radio inputs with labels: Classy, Playful, Cozy. Cozy is `disabled` with a small "soon" tag.
-- Visually a segmented pill in the top-right of the nav. The legend sits inline to the left, so it reads "I'm feelin… [Classy | Playful | Cozy]".
+- Markup: a `<fieldset class="theme-switcher theme-switcher--floating">` with a `<legend>` reading "I'm feelin…", and two radio inputs in this order: Playful, Classy. There is exactly one switcher per page. It lives inside the nav's `.site-nav__menu`, after the links.
+- **Wide screens (≥ 48em):** a small floating pill fixed to the bottom-right corner (`--switcher-dock-*` tokens), so the nav has room for more links. The legend sits inline to the left, so it reads "I'm feelin… [Playful | Classy]".
+- **Phones (< 48em):** the links and the switcher fold behind a Menu toggle (`.site-nav__toggle`, `js/nav.js`). The menu opens in the page flow and pushes content down; nothing floats over the page. The toggle ships `hidden`, so without JS the menu just stays open.
+- `--switcher-option-count` in `theme-switcher.css` must match the number of radios.
 - A sliding thumb (`--switcher-thumb-bg`) moves under the active option using `--motion-duration-theme` and `--motion-ease-theme`.
 - On change, `js/theme.js`:
   1. sets `document.documentElement.dataset.theme`
   2. saves the choice to `localStorage` (wrapped in try/catch)
   3. wraps the change in `document.startViewTransition()` when supported, otherwise switches instantly
-- An inline `<script>` in `<head>`, before the CSS, reads `localStorage` and sets `data-theme` so there's no flash of the wrong theme. Default is `classy`.
+- An inline `<script>` in `<head>`, before the CSS, reads `localStorage` and sets `data-theme` so there's no flash of the wrong theme. Default is `playful`, the first theme in the switcher. The theme order lives in `js/theme.js` and in that inline script; keep them in step.
+- Playful is also the CSS default: `theme-playful.css` uses `:root:not([data-theme="classy"]), [data-theme="playful"]`, and `theme-classy.css` uses `[data-theme="classy"]` only.
 - Respect `prefers-reduced-motion` (already zeroed in `semantic.css`).
 
 ## Components to build (in this order)
@@ -114,4 +121,4 @@ Naming pattern: `--{category}-{role}-{variant}-{state}`
 - After any change, check the page in both themes.
 
 ## Adding the Cozy theme later
-Duplicate `theme-playful.css` as `theme-cozy.css` with the selector `[data-theme="cozy"]` and `color-scheme: dark`. Add any new primitives (charcoal, soft grey, warm glow) to `primitives.css`. Change values only, never names. Then enable the Cozy radio.
+Duplicate `theme-playful.css` as `theme-cozy.css` with the selector `[data-theme="cozy"]` and `color-scheme: dark`. Add any new primitives (charcoal, soft grey, warm glow) to `primitives.css`. Change values only, never names. Then add a Cozy radio to the switcher, add `cozy` to the theme list in `js/theme.js` and the inline `<head>` script, and raise `--switcher-option-count` to 3. Make the `:root:not(...)` default selector in `theme-playful.css` exclude `cozy` too.

@@ -1,0 +1,139 @@
+/* ==========================================================================
+   NAV — site header: brand left, links + theme switcher right
+   ========================================================================== */
+
+.skip-link {
+  position: absolute;
+  inset-block-start: var(--space-stack-tight);
+  inset-inline-start: var(--space-stack-tight);
+  z-index: var(--z-nav);
+  padding-block: var(--button-padding-block);
+  padding-inline: var(--button-padding-inline);
+  border-radius: var(--button-radius);
+  background-color: var(--color-action-primary-bg);
+  color: var(--color-action-primary-text);
+  font-weight: var(--font-weight-strong);
+  text-decoration: none;
+  transform: translateY(calc(-100% - var(--space-stack-loose)));
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-stack-default);
+  padding-block: var(--space-stack-default);
+  border-block-end: var(--divider-width) var(--divider-style) var(--divider-color);
+}
+
+.site-nav__brand {
+  display: block;
+  border-radius: var(--radius-scale-pill); /* round focus ring around the mark */
+  font-family: var(--font-display);
+  font-size: var(--text-size-h3);
+  font-weight: var(--font-weight-display);
+  letter-spacing: var(--letter-spacing-display);
+  line-height: var(--line-height-heading);
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+/* Links + theme switcher. Inline on wide screens; on phones it folds
+   behind the Menu toggle and opens in the page flow (pushes content down,
+   never covers it). */
+.site-nav__menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-stack-loose);
+}
+
+/* Shown only on phones, and only once js/nav.js removes [hidden] —
+   without JS the menu simply stays open. */
+.site-nav__toggle {
+  display: none;
+  align-items: center;
+  gap: var(--space-stack-tight);
+  padding-block: var(--space-stack-tight);
+  font-family: var(--font-body);
+  font-size: var(--text-size-small);
+  font-weight: var(--font-weight-strong);
+  color: var(--color-text-link);
+}
+
+.site-nav__toggle:hover {
+  color: var(--color-text-link-hover);
+}
+
+.site-nav__toggle-icon {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-step-4);
+  width: var(--space-step-16);
+}
+
+.site-nav__toggle-icon::before,
+.site-nav__toggle-icon::after {
+  content: "";
+  height: var(--border-width-2);
+  background-color: currentColor;
+  border-radius: var(--radius-scale-pill);
+  transition: transform var(--motion-duration-hover) var(--motion-ease-hover);
+}
+
+/* 48em = --layout-breakpoint-stack (see semantic.css). */
+@media (width < 48em) {
+  .site-nav__toggle:not([hidden]) {
+    display: inline-flex;
+  }
+
+  .site-nav:has(.site-nav__toggle:not([hidden])) .site-nav__menu {
+    display: none;
+  }
+
+  .site-nav:has(.site-nav__toggle[aria-expanded="true"]) .site-nav__menu {
+    display: flex;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-stack-default);
+    padding-block: var(--space-stack-default);
+  }
+
+  .site-nav__toggle[aria-expanded="true"] .site-nav__toggle-icon::before {
+    transform: translateY(calc(var(--space-step-4) / 2 + var(--border-width-1))) rotate(45deg);
+  }
+
+  .site-nav__toggle[aria-expanded="true"] .site-nav__toggle-icon::after {
+    transform: translateY(calc(var(--space-step-4) / -2 - var(--border-width-1))) rotate(-45deg);
+  }
+}
+
+.site-nav__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-stack-default);
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav__link {
+  font-family: var(--font-body);
+  font-size: var(--text-size-small);
+  font-weight: var(--font-weight-strong);
+  color: var(--color-text-link);
+  text-decoration: none;
+}
+
+.site-nav__link:hover,
+.site-nav__link[aria-current="page"] {
+  color: var(--color-text-link-hover);
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline-color);
+}

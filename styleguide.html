@@ -1,20 +1,26 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="classy">
+<html lang="en" data-theme="playful">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Classy — Alissa</title>
+    <link rel="icon" type="image/png" href="assets/images/brand/favicon-playful.png" />
     <script>
+      /* Set the theme before CSS paints. Order + default match js/theme.js. */
       (function () {
-        var theme = "classy";
+        var themes = ["playful", "classy"];
+        var theme = themes[0];
         try {
           var stored = localStorage.getItem("portfolio-theme");
-          if (stored === "playful" || stored === "classy") theme = stored;
+          if (themes.indexOf(stored) !== -1) theme = stored;
         } catch (e) {}
         document.documentElement.dataset.theme = theme;
+        document
+          .querySelector('link[rel="icon"]')
+          .setAttribute("href", "assets/images/brand/favicon-" + theme + ".png");
         document.documentElement.style.setProperty(
           "--switcher-thumb-index",
-          theme === "playful" ? "1" : "0"
+          String(themes.indexOf(theme))
         );
       })();
     </script>
@@ -29,19 +35,72 @@
     <link rel="stylesheet" href="css/tokens/theme-classy.css" />
     <link rel="stylesheet" href="css/tokens/theme-playful.css" />
     <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
     <link rel="stylesheet" href="css/components/button.css" />
     <link rel="stylesheet" href="css/components/card.css" />
     <link rel="stylesheet" href="css/components/device-mockup.css" />
     <link rel="stylesheet" href="css/components/tag.css" />
     <link rel="stylesheet" href="css/components/divider.css" />
     <link rel="stylesheet" href="css/components/theme-switcher.css" />
+    <link rel="stylesheet" href="css/components/brand-mark.css" />
+    <link rel="stylesheet" href="css/components/nav.css" />
   </head>
   <body>
     <span class="decor-cloud decor-cloud--a" aria-hidden="true"></span>
     <span class="decor-cloud decor-cloud--b" aria-hidden="true"></span>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="container">
+      <nav class="site-nav" aria-label="Main">
+        <a class="site-nav__brand" href="index.html" aria-label="Alissa, home">
+          <span class="brand-mark" aria-hidden="true">
+            <span class="brand-mark__layer brand-mark__layer--ink-1"></span>
+            <span class="brand-mark__layer brand-mark__layer--ink-2"></span>
+            <span class="brand-mark__layer brand-mark__layer--ink-3"></span>
+            <span class="brand-mark__layer brand-mark__layer--ink-4"></span>
+            <span class="brand-mark__layer brand-mark__layer--letters"></span>
+          </span>
+        </a>
+        <button
+          class="site-nav__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-menu"
+          hidden
+        >
+          <span class="site-nav__toggle-icon" aria-hidden="true"></span>
+          <span class="site-nav__toggle-label">Menu</span>
+        </button>
+        <div class="site-nav__menu" id="site-menu">
+          <ul class="site-nav__links">
+            <li><a class="site-nav__link" href="index.html#work">Work</a></li>
+            <li>
+              <a class="site-nav__link" href="styleguide.html" aria-current="page"
+                >Styleguide</a
+              >
+            </li>
+          </ul>
+          <fieldset class="theme-switcher theme-switcher--floating">
+            <legend class="theme-switcher__legend">I’m feelin…</legend>
+            <div class="theme-switcher__track">
+              <span class="theme-switcher__thumb" aria-hidden="true"></span>
+
+              <label class="theme-switcher__option">
+                <input type="radio" name="theme" value="playful" checked />
+                <span class="theme-switcher__label">Playful</span>
+              </label>
+
+              <label class="theme-switcher__option">
+                <input type="radio" name="theme" value="classy" />
+                <span class="theme-switcher__label">Classy</span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+      </nav>
+    </header>
     <div class="sg-page">
       <div class="sg-container">
-        <header class="sg-header">
+        <div class="sg-header">
           <div class="sg-header__intro">
             <p class="eyebrow">Design system</p>
             <h1 class="text-h1">
@@ -61,34 +120,9 @@
               >
             </p>
           </div>
+        </div>
 
-          <fieldset class="theme-switcher">
-            <legend class="theme-switcher__legend">I’m feelin…</legend>
-            <div class="theme-switcher__track">
-              <span class="theme-switcher__thumb" aria-hidden="true"></span>
-
-              <label class="theme-switcher__option">
-                <input type="radio" name="theme" value="classy" checked />
-                <span class="theme-switcher__label">Classy</span>
-              </label>
-
-              <label class="theme-switcher__option">
-                <input type="radio" name="theme" value="playful" />
-                <span class="theme-switcher__label">Playful</span>
-              </label>
-
-              <label class="theme-switcher__option">
-                <input type="radio" name="theme" value="cozy" disabled />
-                <span class="theme-switcher__label">
-                  Cozy
-                  <span class="theme-switcher__soon">soon</span>
-                </span>
-              </label>
-            </div>
-          </fieldset>
-        </header>
-
-        <main>
+        <main id="main">
           <section class="sg-section" aria-labelledby="type-heading">
             <div class="sg-section__title">
               <h2 id="type-heading" class="text-h2">Typography</h2>
@@ -101,6 +135,18 @@
                   <span class="sg-only-playful">display · Nunito Black</span>
                 </p>
                 <p class="text-display">Product design, thoughtfully made.</p>
+              </div>
+
+              <div class="sg-specimen">
+                <p class="sg-specimen__label">
+                  statement · display face at step 4 · for full-sentence
+                  headlines
+                </p>
+                <p class="text-statement">
+                  A sentence-length headline that keeps the display face but
+                  <span class="highlight">stays easy to read</span> over three
+                  or four lines.
+                </p>
               </div>
 
               <div class="sg-specimen">
@@ -433,6 +479,18 @@
                 <span class="tag">Speaking</span>
               </div>
             </div>
+
+            <div class="sg-specimen">
+              <p class="sg-specimen__label">
+                tag list · ul.cluster with li &gt; .tag · use when the tags are
+                a list of things (strengths, skills)
+              </p>
+              <ul class="cluster" aria-label="Strengths">
+                <li class="tag">AI feature design</li>
+                <li class="tag">User research leader</li>
+                <li class="tag">Workshop facilitation</li>
+              </ul>
+            </div>
           </section>
 
           <section class="sg-section" aria-labelledby="card-heading">
@@ -515,6 +573,35 @@
                       <div class="device-mockup__stand"></div>
                       <div class="device-mockup__base"></div>
                     </div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="sg-specimen">
+                <p class="sg-specimen__label">
+                  variation A · with a real screenshot · .card__image fills the
+                  media frame, anchored to the top
+                </p>
+                <article class="card card--case-a">
+                  <div class="card__content">
+                    <p class="card__meta">01 / Product UX · AI</p>
+                    <h3 class="card__title card__title--lg">
+                      AI recommendations for Buyer Topics
+                    </h3>
+                    <p class="card__body">
+                      Example copy. The screenshot shows how the image sits in
+                      the media frame.
+                    </p>
+                  </div>
+                  <div class="card__media">
+                    <img
+                      class="card__image"
+                      src="assets/images/ai-recommendations/001-hero-card.jpg"
+                      alt="SalesSignal Buyer Topics screen with recommended topics already assigned"
+                      width="1600"
+                      height="1639"
+                      loading="lazy"
+                    />
                   </div>
                 </article>
               </div>
@@ -613,6 +700,77 @@
             </div>
           </section>
 
+          <section class="sg-section" aria-labelledby="brand-heading">
+            <div class="sg-section__title">
+              <h2 id="brand-heading" class="text-h2">Brand mark</h2>
+            </div>
+            <div class="sg-specimen">
+              <p class="sg-specimen__label">
+                .brand-mark · five stacked ink masks recoloured by
+                --brand-mark-ink-1…4 and --brand-mark-letters · size from
+                --brand-mark-size · used as the nav home link
+              </p>
+              <div class="sg-row">
+                <span class="brand-mark" aria-hidden="true">
+                  <span class="brand-mark__layer brand-mark__layer--ink-1"></span>
+                  <span class="brand-mark__layer brand-mark__layer--ink-2"></span>
+                  <span class="brand-mark__layer brand-mark__layer--ink-3"></span>
+                  <span class="brand-mark__layer brand-mark__layer--ink-4"></span>
+                  <span class="brand-mark__layer brand-mark__layer--letters"></span>
+                </span>
+              </div>
+            </div>
+          </section>
+
+          <section class="sg-section" aria-labelledby="nav-heading">
+            <div class="sg-section__title">
+              <h2 id="nav-heading" class="text-h2">Nav</h2>
+            </div>
+            <div class="sg-specimen">
+              <p class="sg-specimen__label">
+                site nav · brand left, links right · live at the top of this
+                page. Tab once from the top to see the skip link. On wide
+                screens the theme switcher floats bottom-right
+                (.theme-switcher--floating); below 48em the links and switcher
+                fold behind a Menu toggle that opens in the page flow.
+              </p>
+            </div>
+          </section>
+
+          <section class="sg-section" aria-labelledby="layout-heading">
+            <div class="sg-section__title">
+              <h2 id="layout-heading" class="text-h2">Bento grid</h2>
+            </div>
+            <div class="sg-specimen">
+              <p class="sg-specimen__label">
+                12 columns · .col-span-12 / 8 / 6 / 4 / 3 · same shape in
+                every theme · every item goes full width below 48em
+              </p>
+              <div class="bento">
+                <article class="card col-span-8">
+                  <p class="eyebrow">span 8</p>
+                  <h3 class="card__title">Lead item</h3>
+                </article>
+                <article class="card card--alt col-span-4">
+                  <p class="eyebrow">span 4</p>
+                  <h3 class="card__title">Side item</h3>
+                </article>
+                <article class="card col-span-6">
+                  <p class="eyebrow">span 6</p>
+                  <h3 class="card__title">Half</h3>
+                </article>
+                <article class="card card--alt col-span-6">
+                  <p class="eyebrow">span 6</p>
+                  <h3 class="card__title">Half</h3>
+                </article>
+                <article class="card col-span-12">
+                  <p class="eyebrow">span 12</p>
+                  <h3 class="card__title">Full row</h3>
+                </article>
+              </div>
+            </div>
+          </section>
+
           <section class="sg-section" aria-labelledby="button-heading">
             <div class="sg-section__title">
               <h2 id="button-heading" class="text-h2">Buttons</h2>
@@ -665,5 +823,6 @@
     </div>
 
     <script src="js/theme.js"></script>
+    <script src="js/nav.js"></script>
   </body>
 </html>
