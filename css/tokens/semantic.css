@@ -58,6 +58,9 @@
   --layout-max-width: var(--size-container-default);
   --layout-reading-width: var(--size-container-narrow);
   --layout-columns: 12;
+  /* Reference only: custom properties can't be read inside @media, so
+     layout.css and card.css hard-code this value as 48em. Change all three together. */
+  --layout-breakpoint-stack: 48em;
   --layout-gap: var(--space-m);
   --layout-bento-gap: var(--space-s);
   --layout-bento-row-height: minmax(12rem, auto);

@@ -1,0 +1,73 @@
+/* ==========================================================================
+   NAV — site header: brand left, links + theme switcher right
+   ========================================================================== */
+
+.skip-link {
+  position: absolute;
+  inset-block-start: var(--space-stack-tight);
+  inset-inline-start: var(--space-stack-tight);
+  z-index: var(--z-nav);
+  padding-block: var(--button-padding-block);
+  padding-inline: var(--button-padding-inline);
+  border-radius: var(--button-radius);
+  background-color: var(--color-action-primary-bg);
+  color: var(--color-action-primary-text);
+  font-weight: var(--font-weight-strong);
+  text-decoration: none;
+  transform: translateY(calc(-100% - var(--space-stack-loose)));
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-stack-default);
+  padding-block: var(--space-stack-default);
+  border-block-end: var(--divider-width) var(--divider-style) var(--divider-color);
+}
+
+.site-nav__brand {
+  font-family: var(--font-display);
+  font-size: var(--text-size-h3);
+  font-weight: var(--font-weight-display);
+  letter-spacing: var(--letter-spacing-display);
+  line-height: var(--line-height-heading);
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.site-nav__end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-stack-loose);
+}
+
+.site-nav__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-stack-default);
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav__link {
+  font-family: var(--font-body);
+  font-size: var(--text-size-small);
+  font-weight: var(--font-weight-strong);
+  color: var(--color-text-link);
+  text-decoration: none;
+}
+
+.site-nav__link:hover,
+.site-nav__link[aria-current="page"] {
+  color: var(--color-text-link-hover);
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline-color);
+}

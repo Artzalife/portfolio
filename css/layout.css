@@ -1,0 +1,112 @@
+/* ==========================================================================
+   LAYOUT — container, section, stack, cluster, measure, 12-col grid, bento
+   Theme-invariant: nothing here may change per theme (design-system.mdc rule 4).
+   Tokens only. The one exception is the breakpoint inside @media, because
+   custom properties cannot be used in media queries. Keep it in step with
+   the comment on --layout-columns in semantic.css.
+   ========================================================================== */
+
+/* ---------- Container ---------- */
+
+.container {
+  width: 100%;
+  max-width: calc(var(--layout-max-width) + (var(--space-gutter) * 2));
+  margin-inline: auto;
+  padding-inline: var(--space-gutter);
+}
+
+/* ---------- Page sections ---------- */
+
+.section {
+  padding-block: var(--space-section);
+}
+
+.section__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-tight);
+  margin-block-end: var(--space-stack-loose);
+}
+
+/* ---------- Stack (vertical rhythm) ---------- */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap, var(--space-stack-default));
+}
+
+.stack--tight {
+  --stack-gap: var(--space-stack-tight);
+}
+
+.stack--loose {
+  --stack-gap: var(--space-stack-loose);
+}
+
+/* ---------- Cluster (inline groups that wrap) ---------- */
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cluster-gap, var(--space-inline-default));
+}
+
+.cluster--loose {
+  --cluster-gap: var(--space-stack-default);
+}
+
+/* ---------- Measure (comfortable reading width) ---------- */
+
+.measure {
+  max-width: var(--layout-reading-width);
+}
+
+/* ---------- 12-column grid + bento ---------- */
+
+.grid,
+.bento {
+  display: grid;
+  grid-template-columns: repeat(var(--layout-columns), minmax(0, 1fr));
+}
+
+.grid {
+  gap: var(--layout-gap);
+}
+
+.bento {
+  gap: var(--layout-bento-gap);
+  grid-auto-rows: var(--layout-bento-row-height);
+}
+
+.col-span-3 {
+  grid-column: span 3;
+}
+
+.col-span-4 {
+  grid-column: span 4;
+}
+
+.col-span-6 {
+  grid-column: span 6;
+}
+
+.col-span-8 {
+  grid-column: span 8;
+}
+
+.col-span-12 {
+  grid-column: 1 / -1;
+}
+
+/* Narrow screens: every grid item takes the full row.
+   48em = --layout-breakpoint-stack (see semantic.css). */
+@media (width < 48em) {
+  .col-span-3,
+  .col-span-4,
+  .col-span-6,
+  .col-span-8 {
+    grid-column: 1 / -1;
+  }
+}

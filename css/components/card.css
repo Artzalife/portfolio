@@ -115,6 +115,14 @@
   min-width: 0;
 }
 
+/* Real screenshot inside card media: fills the frame, anchored to the top */
+.card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
 /* Three type styles on case cards: (1) title/display (2) body (3) meta/chips/CTA */
 .card__meta {
   font-family: var(--font-body);
@@ -237,6 +245,17 @@
   font-size: var(--text-size-h3);
   font-weight: var(--font-weight-display);
   line-height: var(--line-height-body);
+}
+
+/* Narrow screens: case A stacks, media above content.
+   48em = --layout-breakpoint-stack (see semantic.css). */
+@media (width < 48em) {
+  .card.card--case-a {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "media"
+      "content";
+  }
 }
 
 /* ---------- Variation B — vertical flush media-top ---------- */
