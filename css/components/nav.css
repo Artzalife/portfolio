@@ -139,7 +139,7 @@
 }
 
 /* Current page: accent text only — pink in Playful, teal in Classy */
-.site-nav__link[aria-current="page"] {
+.site-nav__link[aria-current]:not([aria-current="false"]) {
   color: var(--color-text-accent);
   text-decoration: none;
 }

@@ -105,10 +105,20 @@ The AM scribble logo is the nav home link (`.brand-mark`, `aria-label="Alissa, h
 6. Divider (rule + decorative shape)
 7. Card: case study thumbnail — A (horizontal text left / media right), B (vertical flush media-top)
 8. Card: subtle thumbnail (article / speaking) — A subtle (horizontal, paired with case A)
-9. Case study header: title, role, timeline, company, type
-10. Quote: subtle and loud
-11. Callout: subtle and loud
+9. Case study header (`case-header.css`): breadcrumb, display title + lede (span 7), `.facts` table on hairline rows (span 5) — modelled on the "Building design at AutoNation" reference
+10. Quote (`quote.css`): statement-size pull quote from the quote tokens
+11. Callout (`callout.css`): subtle and loud, from the callout tokens
 12. Bento grid layout
+
+## Article components (case study pages)
+- `.article` (layout.css): 12-col grid, `.article__nav` (span 3) + `.article__body` (span 9); `.article__section` spaced by `--space-article-section`. Text stays in `.measure`; editorial rows use `.bento` spans (5 + 7, 6 + 6) with `.self-center`.
+- `.section-nav` (section-nav.css): sticky; links reuse `.site-nav__link`; `js/article.js` sets `aria-current="location"`. Hidden below 48em.
+- `.figure` (figure.css): the card's `.card__media--fit` frame + `.figure__caption`; `.card__media--placeholder` inside a figure is 16 / 9.
+- Animations: `<video class="card__image" data-autoplay muted loop playsinline poster="…still.png">` inside the fit frame; `js/article.js` plays them only while on screen and never with reduced motion.
+- Stat cards: `.card.card--static` + `.card__stat` (no hover lift).
+- `.tool-list` (tool-list.css): logo tile in bg-thumb, name, use.
+- `.list` (base.css): bulleted list in body text.
+- Below 48em every grid (`.grid`, `.bento`, `.article`, `.case-header`) is one column: 11 column gaps would be wider than a phone.
 
 ## Workflow: homepage ↔ design system
 - Build every component in `styleguide.html` first, shown in both themes, before using it on `index.html`.

@@ -147,6 +147,16 @@ i,
   letter-spacing: var(--letter-spacing-display);
   line-height: var(--line-height-display);
   color: var(--color-text-primary);
+  text-wrap: balance; /* even line lengths for long titles */
+}
+
+/* Narrow screens: a long word at display size can be wider than the screen,
+   so let it hyphenate. 48em = --layout-breakpoint-stack (semantic.css). */
+@media (width < 48em) {
+  .text-display {
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
 }
 
 /* Display face at a smaller size, for headlines that are a full sentence.
@@ -200,6 +210,22 @@ small {
 
 .text-accent {
   color: var(--color-text-accent);
+}
+
+/* Readable bulleted list in body text */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-tight);
+  margin: 0;
+  padding-inline-start: var(--space-step-24);
+}
+
+.list > li {
+  font-family: var(--font-body);
+  font-size: var(--text-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-text-primary);
 }
 
 /* Keep a short term like "0-1s" from breaking at its hyphen */

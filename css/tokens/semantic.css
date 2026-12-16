@@ -26,6 +26,7 @@
   --space-section: var(--space-4xl);       /* 120 — between page sections */
   --space-inline-default: var(--space-xs); /* 12 — between inline items */
   --space-gutter: var(--space-m);          /* 24 — page side padding */
+  --space-article-section: var(--space-3xl); /* 80 — between sections of a case study */
 
   /* ---------- Space scale steps (8pt — for specimens / direct use) ---------- */
   --space-step-4: var(--space-3xs);
@@ -60,7 +61,8 @@
   --layout-reading-width: var(--size-container-narrow);
   --layout-columns: 12;
   /* Reference only: custom properties can't be read inside @media, so
-     layout.css, card.css, nav.css and theme-switcher.css hard-code this
+     layout.css, card.css, nav.css, theme-switcher.css, base.css, case-header.css,
+     section-nav.css and tool-list.css hard-code this
      value as 48em. Change them all together. */
   --layout-breakpoint-stack: 48em;
   --layout-gap: var(--space-m);

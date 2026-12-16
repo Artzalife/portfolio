@@ -1,0 +1,43 @@
+/* ==========================================================================
+   CALLOUT — a short boxed note. Subtle (side note) and loud (proof point).
+   From the callout tokens in the theme files.
+   ========================================================================== */
+
+.callout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-tight);
+  padding-block: var(--space-stack-default);
+  padding-inline: var(--space-step-24);
+  background-color: var(--callout-subtle-bg);
+  border: var(--callout-subtle-border);
+  border-radius: var(--radius-image);
+}
+
+.callout__title {
+  font-family: var(--font-eyebrow);
+  font-size: var(--text-size-eyebrow);
+  font-weight: var(--font-weight-eyebrow);
+  letter-spacing: var(--letter-spacing-eyebrow);
+  text-transform: var(--text-transform-eyebrow);
+  line-height: var(--line-height-heading);
+  color: var(--color-text-eyebrow);
+}
+
+.callout__body {
+  margin: 0;
+  color: var(--color-text-primary);
+}
+
+.callout--loud {
+  background-color: var(--callout-loud-bg);
+  border: none;
+}
+
+.callout--loud .callout__title {
+  color: var(--callout-loud-accent);
+}
+
+.callout--loud .callout__body {
+  color: var(--callout-loud-text);
+}

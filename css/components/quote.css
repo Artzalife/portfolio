@@ -1,0 +1,39 @@
+/* ==========================================================================
+   QUOTE — a pull quote at statement size
+   Playful: display face, big accent quote marks, no rule.
+   Classy: italic display face with a rule on the leading edge.
+   All from the quote tokens in the theme files.
+   ========================================================================== */
+
+.quote {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-default);
+  margin: 0;
+  padding-inline-start: var(--space-step-24);
+  border-inline-start: var(--quote-rule);
+}
+
+.quote__text {
+  margin: 0;
+  font-family: var(--quote-font);
+  font-size: var(--text-size-statement);
+  font-style: var(--quote-font-style);
+  font-weight: var(--font-weight-display);
+  letter-spacing: var(--letter-spacing-display);
+  line-height: var(--line-height-heading);
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+.quote__mark {
+  color: var(--quote-mark-color);
+}
+
+.quote__cite {
+  font-family: var(--font-body);
+  font-size: var(--text-size-small);
+  font-style: normal;
+  line-height: var(--line-height-body);
+  color: var(--color-text-secondary);
+}

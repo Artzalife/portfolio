@@ -9,7 +9,6 @@
   const STORAGE_KEY = "portfolio-theme";
   const THEMES = ["playful", "classy"];
   const DEFAULT_THEME = THEMES[0];
-  const TITLES = { playful: "Playful", classy: "Classy" };
 
   function getStoredTheme() {
     try {
@@ -42,7 +41,6 @@
         String(THEMES.indexOf(next))
       );
       storeTheme(next);
-      document.title = TITLES[next] + " — Alissa";
 
       const icon = document.querySelector('link[rel="icon"]');
       if (icon) icon.setAttribute("href", `assets/images/brand/favicon-${next}.png`);

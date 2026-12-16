@@ -34,6 +34,22 @@
   transform: translateY(var(--motion-hover-lift));
 }
 
+/* Static cards (not links) don't lift on hover */
+.card--static:hover {
+  box-shadow: var(--card-shadow);
+  transform: none;
+}
+
+/* Stat: a big result at the top of a card, display face at h2 size */
+.card__stat {
+  font-family: var(--font-display);
+  font-size: var(--text-size-h2);
+  font-weight: var(--font-weight-display);
+  letter-spacing: var(--letter-spacing-display);
+  line-height: var(--line-height-heading);
+  color: var(--color-text-primary);
+}
+
 /* Iridescent edge ring — zero width / none fill in Classy (invisible).
    Keep out of grid flow so case-a two-column placement stays stable. */
 .card::after {

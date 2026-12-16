@@ -1,0 +1,104 @@
+/* ==========================================================================
+   CASE STUDY HEADER — breadcrumb, big title + lede, facts table
+   Left: the story. Right: the facts, one per row on hairline rules.
+   Tokens only. Shape is theme-invariant; type and colour follow the theme.
+   ========================================================================== */
+
+.case-header {
+  display: grid;
+  grid-template-columns: repeat(var(--layout-columns), minmax(0, 1fr));
+  column-gap: var(--layout-bento-column-gap);
+  row-gap: var(--space-stack-loose);
+  align-items: end;
+}
+
+.case-header__intro {
+  grid-column: span 7;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-loose);
+}
+
+.case-header__facts {
+  grid-column: span 5;
+}
+
+/* ---------- Breadcrumb: eyebrow type, secondary colour ---------- */
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-stack-tight);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-eyebrow);
+  font-size: var(--text-size-eyebrow);
+  font-weight: var(--font-weight-eyebrow);
+  letter-spacing: var(--letter-spacing-eyebrow);
+  text-transform: var(--text-transform-eyebrow);
+  line-height: var(--line-height-heading);
+  color: var(--color-text-secondary);
+}
+
+.breadcrumb li + li::before {
+  content: "/";
+  margin-inline-end: var(--space-stack-tight);
+}
+
+.breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: var(--color-text-link-hover);
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline-color);
+}
+
+/* ---------- Facts table: label | value on hairline rows ---------- */
+
+.facts {
+  margin: 0;
+  border-block-start: var(--border-width-1) solid var(--color-border-subtle);
+}
+
+.facts__row {
+  display: grid;
+  grid-template-columns: var(--space-step-120) minmax(0, 1fr);
+  column-gap: var(--space-stack-default);
+  align-items: baseline;
+  padding-block: var(--space-stack-default);
+  border-block-end: var(--border-width-1) solid var(--color-border-subtle);
+}
+
+.facts__label {
+  font-family: var(--font-eyebrow);
+  font-size: var(--text-size-eyebrow);
+  font-weight: var(--font-weight-eyebrow);
+  letter-spacing: var(--letter-spacing-eyebrow);
+  text-transform: var(--text-transform-eyebrow);
+  line-height: var(--line-height-heading);
+  color: var(--color-text-secondary);
+}
+
+.facts__value {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-text-primary);
+}
+
+/* Stack on narrow screens. 48em = --layout-breakpoint-stack (semantic.css). */
+@media (width < 48em) {
+  .case-header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-header__intro,
+  .case-header__facts {
+    grid-column: 1 / -1;
+  }
+}

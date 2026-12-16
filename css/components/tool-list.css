@@ -1,0 +1,54 @@
+/* ==========================================================================
+   TOOL LIST — logo + tool name + what it was used for
+   The logo sits in a small bg-thumb tile (same frame as thumbnails), so a
+   missing logo is just an empty tile.
+   ========================================================================== */
+
+.tool-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-stack-loose) var(--layout-bento-column-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool {
+  display: grid;
+  grid-template-columns: var(--space-step-48) minmax(0, 1fr);
+  column-gap: var(--space-stack-default);
+  align-items: center;
+}
+
+.tool__logo {
+  width: var(--space-step-48);
+  aspect-ratio: 1;
+  object-fit: contain;
+  padding: var(--space-step-8);
+  background-color: var(--color-bg-thumb);
+  border-radius: var(--card-media-fit-radius);
+}
+
+.tool__name {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: var(--text-size-body);
+  font-weight: var(--font-weight-heading);
+  line-height: var(--line-height-heading);
+  color: var(--color-text-primary);
+}
+
+.tool__use {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--text-size-small);
+  line-height: var(--line-height-body);
+  color: var(--color-text-secondary);
+}
+
+/* One column on narrow screens. 48em = --layout-breakpoint-stack. */
+@media (width < 48em) {
+  .tool-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

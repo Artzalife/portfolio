@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="playful">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Recommendations — Alissa</title>
+    <meta
+      name="description"
+      content="Case study: replacing a manual enterprise admin onboarding setup with AI recommendations. Lead UX Designer, shipped."
+    />
+    <link rel="icon" type="image/png" href="assets/images/brand/favicon-playful.png" />
+    <script>
+      /* Set the theme before CSS paints. Order + default match js/theme.js. */
+      (function () {
+        var themes = ["playful", "classy"];
+        var theme = themes[0];
+        try {
+          var stored = localStorage.getItem("portfolio-theme");
+          if (themes.indexOf(stored) !== -1) theme = stored;
+        } catch (e) {}
+        document.documentElement.dataset.theme = theme;
+        document
+          .querySelector('link[rel="icon"]')
+          .setAttribute("href", "assets/images/brand/favicon-" + theme + ".png");
+        document.documentElement.style.setProperty(
+          "--switcher-thumb-index",
+          String(themes.indexOf(theme))
+        );
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/tokens/primitives.css" />
+    <link rel="stylesheet" href="css/tokens/semantic.css" />
+    <link rel="stylesheet" href="css/tokens/theme-classy.css" />
+    <link rel="stylesheet" href="css/tokens/theme-playful.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components/button.css" />
+    <link rel="stylesheet" href="css/components/card.css" />
+    <link rel="stylesheet" href="css/components/tag.css" />
+    <link rel="stylesheet" href="css/components/theme-switcher.css" />
+    <link rel="stylesheet" href="css/components/brand-mark.css" />
+    <link rel="stylesheet" href="css/components/nav.css" />
+    <link rel="stylesheet" href="css/components/divider.css" />
+    <link rel="stylesheet" href="css/components/case-header.css" />
+    <link rel="stylesheet" href="css/components/section-nav.css" />
+    <link rel="stylesheet" href="css/components/figure.css" />
+    <link rel="stylesheet" href="css/components/quote.css" />
+    <link rel="stylesheet" href="css/components/callout.css" />
+    <link rel="stylesheet" href="css/components/tool-list.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="container">
+      <nav class="site-nav" aria-label="Main">
+        <a class="site-nav__brand" href="index.html" aria-label="Alissa, home">
+          <span class="brand-mark" aria-hidden="true">
+            <span class="brand-mark__layer brand-mark__layer--ink-1"></span>
+            <span class="brand-mark__layer brand-mark__layer--ink-2"></span>
+            <span class="brand-mark__layer brand-mark__layer--ink-3"></span>
+            <span class="brand-mark__layer brand-mark__layer--ink-4"></span>
+            <span class="brand-mark__layer brand-mark__layer--letters"></span>
+          </span>
+        </a>
+        <button
+          class="site-nav__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-menu"
+          hidden
+        >
+          <span class="site-nav__toggle-icon" aria-hidden="true"></span>
+          <span class="site-nav__toggle-label">Menu</span>
+        </button>
+        <div class="site-nav__menu" id="site-menu">
+          <ul class="site-nav__links">
+            <li>
+              <a class="site-nav__link" href="index.html" aria-current="true"
+                >Work</a
+              >
+            </li>
+            <!-- TODO(Alissa): these pages don't exist yet -->
+            <li><a class="site-nav__link" href="build.html">Build</a></li>
+            <li><a class="site-nav__link" href="about.html">About</a></li>
+            <li><a class="site-nav__link" href="contact.html">Contact</a></li>
+          </ul>
+          <fieldset class="theme-switcher theme-switcher--floating">
+            <legend class="theme-switcher__legend">I’m feelin…</legend>
+            <div class="theme-switcher__track">
+              <span class="theme-switcher__thumb" aria-hidden="true"></span>
+
+              <label class="theme-switcher__option">
+                <input type="radio" name="theme" value="playful" checked />
+                <span class="theme-switcher__label">Playful</span>
+              </label>
+
+              <label class="theme-switcher__option">
+                <input type="radio" name="theme" value="classy" />
+                <span class="theme-switcher__label">Classy</span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="section container">
+        <header class="case-header">
+          <div class="case-header__intro">
+            <ol class="breadcrumb" aria-label="Breadcrumb">
+              <li><a href="index.html#work">Work</a></li>
+              <li aria-current="page">AI Recommendations</li>
+            </ol>
+            <h1 class="text-display">
+              Replacing a manual admin onboarding setup with AI recommendations
+            </h1>
+            <p class="text-body-lg text-secondary measure">
+              I led the 0→1 redesign of an admin setup experience, turning a
+              manual, days-long configuration into AI-automated onboarding.
+            </p>
+          </div>
+          <dl class="facts case-header__facts">
+            <div class="facts__row">
+              <dt class="facts__label">Role</dt>
+              <dd class="facts__value">Lead UX Designer</dd>
+            </div>
+            <div class="facts__row">
+              <dt class="facts__label">Team</dt>
+              <dd class="facts__value">PM + 5 Engineers</dd>
+            </div>
+            <div class="facts__row">
+              <dt class="facts__label">Timeline</dt>
+              <dd class="facts__value">2 months, Spring 2026</dd>
+            </div>
+            <div class="facts__row">
+              <dt class="facts__label">Product</dt>
+              <dd class="facts__value">Enterprise B2B Admin</dd>
+            </div>
+            <div class="facts__row">
+              <dt class="facts__label">Status</dt>
+              <dd class="facts__value">Shipped</dd>
+            </div>
+            <div class="facts__row">
+              <dt class="facts__label">Scope</dt>
+              <dd class="facts__value">
+                <ul class="cluster" aria-label="Scope">
+                  <li class="tag">AI recommendations</li>
+                  <li class="tag">Enterprise onboarding</li>
+                  <li class="tag">Systems design</li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
+        </header>
+      </section>
+
+      <div class="container">
+        <figure class="figure">
+          <div class="card__media card__media--fit">
+            <img
+              class="card__image"
+              src="assets/images/ai-recommendations/001-hero.png"
+              alt="The redesigned setup screen: a “You’re ready to go” banner above recommended topics and topic groups, each ready to keep or remove."
+              width="3724"
+              height="3816"
+            />
+          </div>
+          <figcaption class="figure__caption">
+            The company name and confidential details have been left out. The
+            UI was recreated with a fictional brand.
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="section container">
+        <div class="article">
+          <aside class="article__nav">
+            <nav class="section-nav" aria-label="Case study sections">
+              <ul class="section-nav__list">
+                <li><a class="site-nav__link" href="#results">Results</a></li>
+                <li><a class="site-nav__link" href="#tools">Tools</a></li>
+                <li><a class="site-nav__link" href="#problem">The problem</a></li>
+                <li><a class="site-nav__link" href="#shift">The shift</a></li>
+                <li><a class="site-nav__link" href="#simplifying">01 Simplifying the table</a></li>
+                <li><a class="site-nav__link" href="#guidance">02 Contextual guidance</a></li>
+                <li><a class="site-nav__link" href="#removal">03 One topic, many places</a></li>
+                <li><a class="site-nav__link" href="#final">Final design</a></li>
+                <li><a class="site-nav__link" href="#reflection">Reflection</a></li>
+              </ul>
+            </nav>
+          </aside>
+
+          <div class="article__body">
+            <!-- Results -->
+            <section class="article__section" id="results" aria-labelledby="results-heading">
+              <div class="stack stack--tight">
+                <p class="eyebrow">Results</p>
+                <h2 id="results-heading" class="text-h2 measure">
+                  Onboarding setup that used to take days became instant.
+                </h2>
+              </div>
+              <div class="bento">
+                <div class="card card--static col-span-4">
+                  <p class="card__stat">Days → minutes</p>
+                  <p class="card__body">to get set up</p>
+                </div>
+                <div class="card card--static col-span-4">
+                  <p class="card__stat">Day one</p>
+                  <p class="card__body">
+                    AI recommendations are ready before the admin does anything
+                  </p>
+                </div>
+                <div class="card card--static col-span-4">
+                  <p class="card__stat">Self-serve</p>
+                  <p class="card__body">
+                    setup no longer depends on Customer Success walking each
+                    account through it
+                  </p>
+                </div>
+              </div>
+              <p class="measure">
+                It made onboarding faster for the company’s largest customers,
+                and it was the company’s first AI-powered setup experience. I
+                left before post-launch data was available.
+              </p>
+            </section>
+
+            <!-- Tools -->
+            <section class="article__section" id="tools" aria-labelledby="tools-heading">
+              <h2 id="tools-heading" class="eyebrow">Tools</h2>
+              <!-- TODO(Alissa): tool logos (002, 003, 004, 013) go in each .tool__logo as an <img class="tool__logo"> -->
+              <ul class="tool-list">
+                <li class="tool">
+                  <span class="tool__logo" aria-hidden="true"></span>
+                  <span><span class="tool__name">Claude</span><span class="tool__use">Systems thinking, orchestration, edge cases</span></span>
+                </li>
+                <li class="tool">
+                  <span class="tool__logo" aria-hidden="true"></span>
+                  <span><span class="tool__name">Stitch by Google</span><span class="tool__use">Early design exploration</span></span>
+                </li>
+                <li class="tool">
+                  <span class="tool__logo" aria-hidden="true"></span>
+                  <span><span class="tool__name">Claude Code</span><span class="tool__use">Prototyping, state testing, data logic</span></span>
+                </li>
+                <li class="tool">
+                  <span class="tool__logo" aria-hidden="true"></span>
+                  <span><span class="tool__name">Figma</span><span class="tool__use">High fidelity design, handoff, design system contributions</span></span>
+                </li>
+              </ul>
+            </section>
+
+            <!-- The problem -->
+            <section class="article__section" id="problem" aria-labelledby="problem-heading">
+              <div class="stack stack--tight">
+                <p class="eyebrow">The problem</p>
+                <h2 id="problem-heading" class="text-h2 measure">
+                  Admins were handed thousands of topics and told to choose.
+                </h2>
+              </div>
+              <div class="bento">
+                <div class="stack col-span-5 self-center">
+                  <p>An important feature had a manual onboarding setup with no guidance.</p>
+                  <p><strong>Months of shadowing enterprise admins showed:</strong></p>
+                  <ul class="list">
+                    <li><strong>No starting point:</strong> admins didn’t know which topics mattered</li>
+                    <li><strong>Hand-holding:</strong> Customer Success walked every account through it</li>
+                    <li><strong>Unused value:</strong> customers underused their allotted topics</li>
+                  </ul>
+                </div>
+                <figure class="figure col-span-7">
+                  <div class="card__media card__media--fit">
+                    <img
+                      class="card__image"
+                      src="assets/images/ai-recommendations/005-before-manual-search.png"
+                      alt="The old setup: a flat table of 2,418 topics with a search box and checkboxes, and no guidance on what to choose."
+                      width="4000"
+                      height="2060"
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption class="figure__caption">
+                    <strong>Before</strong> (demo account): thousands of topics
+                    in a flat list, with no guidance on what to choose.
+                  </figcaption>
+                </figure>
+              </div>
+              <figure class="quote">
+                <blockquote class="quote__text">
+                  <span class="quote__mark">“</span>I don’t even know where to
+                  start… there’s so many topics and I don’t know which ones
+                  actually matter for my business.<span class="quote__mark">”</span>
+                </blockquote>
+                <figcaption class="quote__cite">— Admin, onboarding study</figcaption>
+              </figure>
+              <div class="stack stack--tight measure">
+                <h3 class="text-h3">Key constraints</h3>
+                <ul class="list">
+                  <li>Scalable onboarding for enterprise admins</li>
+                  <li>Design for complex, multi-state recommendation flows</li>
+                </ul>
+              </div>
+            </section>
+
+            <!-- The shift -->
+            <section class="article__section" id="shift" aria-labelledby="shift-heading">
+              <div class="stack stack--tight">
+                <p class="eyebrow">The shift</p>
+                <h2 id="shift-heading" class="text-h2 measure">
+                  The PM wanted to add columns and filters to our existing
+                  table, I pushed for a simpler design.
+                </h2>
+              </div>
+              <div class="stack measure">
+                <p>
+                  During systems mapping, I discovered what the problem with the
+                  bloated table was. Two types of content with different
+                  subjects were squeezed into one table.
+                </p>
+                <p><strong>First design proposal:</strong> each subject in its own table</p>
+                <p>
+                  <strong>Reasoning:</strong> The subject of the table makes the
+                  reason for the setup easy to understand. Things easier to
+                  understand are easier to trust.
+                </p>
+                <p>
+                  <strong>Tradeoff:</strong> This increased development scope,
+                  but separate tables cut scanning effort, which matters at
+                  enterprise scale.
+                </p>
+                <p>
+                  <strong>How I made the case:</strong> I had to win over the PM
+                  and the lead engineer. I used data from the original study and
+                  my interviews with Onboarding Managers, and kept pointing to
+                  how many users complained the table was hard to use. The OMs’
+                  reaction is what changed their minds.
+                </p>
+                <p>
+                  <strong>Buy-in:</strong> Some developers were unhappy about the
+                  extra scope, but the lead engineer agreed it was a much better
+                  design and helped advocate for it.
+                </p>
+              </div>
+              <!-- TODO(Alissa): 006-one-table-vs-two.png -->
+              <figure class="figure">
+                <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+                <figcaption class="figure__caption">One table vs. two.</figcaption>
+              </figure>
+              <aside class="callout measure">
+                <p class="callout__title">Validated</p>
+                <p class="callout__body">
+                  Validated by concept testing with internal Onboarding Managers.
+                </p>
+              </aside>
+            </section>
+
+            <!-- 01 -->
+            <section class="article__section" id="simplifying" aria-labelledby="simplifying-heading">
+              <div class="stack stack--tight">
+                <p class="eyebrow">01 Simplifying the table interactions</p>
+                <h2 id="simplifying-heading" class="text-h2 measure">New design = half the columns</h2>
+              </div>
+              <div class="bento">
+                <div class="stack col-span-5 self-center">
+                  <p>
+                    <strong>Hypothesis:</strong> Very few columns in the old
+                    recommendation interface actually helped anyone make a
+                    decision.
+                  </p>
+                  <p>
+                    <strong>User research task:</strong> I interviewed internal
+                    Onboarding Managers and had them rank the columns by
+                    importance.
+                  </p>
+                  <ul class="list">
+                    <li>Lower-value data added noise without improving decision-making</li>
+                    <li>Only the high-ranking columns made it into the new design.</li>
+                  </ul>
+                  <p><strong>Result:</strong> Cut the table from 8 columns to 4.</p>
+                  <p>
+                    <strong>Other improvement:</strong> Moved actions (assign,
+                    remove) out of a 3 dots menu
+                  </p>
+                </div>
+                <figure class="figure col-span-7 self-center">
+                  <div class="card__media card__media--fit">
+                    <video
+                      class="card__image"
+                      data-autoplay
+                      muted
+                      loop
+                      playsinline
+                      preload="metadata"
+                      poster="assets/images/ai-recommendations/anim-01-columns-still.png"
+                      width="2400"
+                      height="1112"
+                      aria-label="An 8-column table: the experts' ranking crosses out the bottom four columns, they collapse, and the assign and remove actions move out of the menu onto every row."
+                    >
+                      <source src="assets/images/ai-recommendations/anim-01-columns.webm" type="video/webm" />
+                      <source src="assets/images/ai-recommendations/anim-01-columns.mp4" type="video/mp4" />
+                    </video>
+                  </div>
+                </figure>
+              </div>
+            </section>
+
+            <!-- 02 -->
+            <section class="article__section" id="guidance" aria-labelledby="guidance-heading">
+              <div class="stack stack--tight">
+                <p class="eyebrow">02 Contextual guidance</p>
+                <h2 id="guidance-heading" class="text-h2 measure">New stacked layout keeps users informed</h2>
+              </div>
+              <div class="bento">
+                <figure class="figure col-span-7 self-center">
+                  <div class="card__media card__media--fit">
+                    <video
+                      class="card__image"
+                      data-autoplay
+                      muted
+                      loop
+                      playsinline
+                      preload="metadata"
+                      poster="assets/images/ai-recommendations/anim-02-guidance-still.png"
+                      width="2400"
+                      height="1698"
+                      aria-label="One stacked layout cycles through first setup, partial, complete and error states. Only the banner and the status bar change."
+                    >
+                      <source src="assets/images/ai-recommendations/anim-02-guidance.webm" type="video/webm" />
+                      <source src="assets/images/ai-recommendations/anim-02-guidance.mp4" type="video/mp4" />
+                    </video>
+                  </div>
+                </figure>
+                <div class="stack col-span-5 self-center">
+                  <p><strong>Problem:</strong> The old feature gave admins a table and no context.</p>
+                  <p><strong>The context I added:</strong></p>
+                  <ul class="list">
+                    <li>
+                      <strong>Banner:</strong> where the recommendations came from
+                      (onboarding, a scheduled refresh, or a change the admin made)
+                    </li>
+                    <li>
+                      <strong>Status Bar:</strong> what the admin needs to do
+                      (optional, review required, partial review)
+                    </li>
+                  </ul>
+                  <p>
+                    <strong>Every state covered:</strong> complete, partial,
+                    loading, failed and no results, so admins always know what’s
+                    ready and what’s coming.
+                  </p>
+                  <p>
+                    <strong>Why stacked, not tabs:</strong> Tabs hide information
+                    on other pages, and users already found the setup hard to use.
+                  </p>
+                  <p>
+                    <strong>Payoff:</strong> The layout stays the same in every
+                    state. Only the banner and status bar change.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <!-- 03 -->
+            <section class="article__section" id="removal" aria-labelledby="removal-heading">
+              <div class="stack stack--tight">
+                <p class="eyebrow">03 A technical hurdle, just before handoff</p>
+                <h2 id="removal-heading" class="text-h2 measure">One topic, many places</h2>
+              </div>
+              <div class="stack measure">
+                <p>
+                  <strong>New requirement:</strong> A topic could belong to more
+                  than one category, so removing it in one place could affect the
+                  others.
+                </p>
+                <p>
+                  <strong>My approach:</strong> Removal has important decisions,
+                  so I gave it a dialog with transparent choices: remove it from
+                  one category, or from everywhere.
+                </p>
+                <p>
+                  <strong>Result:</strong> Clear choices and a confirmation
+                  toast, so removal was designed on purpose, not as an
+                  afterthought.
+                </p>
+              </div>
+              <figure class="figure">
+                <div class="card__media card__media--fit">
+                    <video
+                      class="card__image"
+                      data-autoplay
+                      muted
+                      loop
+                      playsinline
+                      preload="metadata"
+                      poster="assets/images/ai-recommendations/anim-03-removal-still.png"
+                      width="2400"
+                      height="1220"
+                      aria-label="Removing a topic chip opens a dialog: remove it from this category only, or from everywhere. After choosing, a toast confirms it with an Undo."
+                    >
+                      <source src="assets/images/ai-recommendations/anim-03-removal.webm" type="video/webm" />
+                      <source src="assets/images/ai-recommendations/anim-03-removal.mp4" type="video/mp4" />
+                    </video>
+                  </div>
+              </figure>
+            </section>
+
+            <!-- Final design -->
+            <section class="article__section" id="final" aria-labelledby="final-heading">
+              <div class="stack stack--tight">
+                <p class="eyebrow">The final shipped design</p>
+                <h2 id="final-heading" class="text-h2">Onboarding</h2>
+              </div>
+              <!-- TODO(Alissa): 011-final-general-topics.png and 012-final-categories.png -->
+              <div class="bento">
+                <figure class="figure col-span-6">
+                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+                  <figcaption class="figure__caption">
+                    Recommendations are set up automatically. A snackbar nudge
+                    asks the admin to add context.
+                  </figcaption>
+                </figure>
+                <figure class="figure col-span-6">
+                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+                  <figcaption class="figure__caption">
+                    Every category has its recommendations set up.
+                  </figcaption>
+                </figure>
+              </div>
+            </section>
+
+            <!-- Reflection -->
+            <section class="article__section" id="reflection" aria-labelledby="reflection-heading">
+              <div class="stack stack--tight">
+                <p class="eyebrow">In reflection</p>
+                <h2 id="reflection-heading" class="text-statement measure">
+                  This project improved my ability to think in systems rather
+                  than screens.
+                </h2>
+              </div>
+              <p class="measure">
+                I worked closely with the lead engineer to pressure-test the
+                design in Claude Code, and we filled in the gaps together. That
+                made the design sturdier before it reached development.
+              </p>
+              <div class="stack stack--tight measure">
+                <h3 class="eyebrow">Ask me about</h3>
+                <ul class="list">
+                  <li>The engineer who said the new design looked the same as the old one</li>
+                  <li>How I mapped every removal scenario before handoff</li>
+                </ul>
+              </div>
+              <hr class="divider" />
+              <!-- TODO(Alissa): "Next case study" + its title, once the next one is on the site -->
+              <a class="button button--link" href="index.html#work">← Back to all work</a>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="js/theme.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/article.js"></script>
+  </body>
+</html>

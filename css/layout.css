@@ -101,8 +101,16 @@
   grid-column: span 4;
 }
 
+.col-span-5 {
+  grid-column: span 5;
+}
+
 .col-span-6 {
   grid-column: span 6;
+}
+
+.col-span-7 {
+  grid-column: span 7;
 }
 
 .col-span-8 {
@@ -113,13 +121,63 @@
   grid-column: 1 / -1;
 }
 
+/* Vertically centre a grid item in its row (e.g. text beside an image) */
+.self-center {
+  align-self: center;
+}
+
+/* ---------- Article: sticky section nav + body on the 12-col grid ---------- */
+
+.article {
+  display: grid;
+  grid-template-columns: repeat(var(--layout-columns), minmax(0, 1fr));
+  column-gap: var(--layout-bento-column-gap);
+}
+
+.article__nav {
+  grid-column: span 3;
+}
+
+.article__body {
+  grid-column: span 9;
+  min-width: 0;
+}
+
+/* Sections inside an article: one even gap between them */
+.article__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-loose);
+  scroll-margin-block-start: var(--space-stack-loose);
+}
+
+.article__section + .article__section {
+  margin-block-start: var(--space-article-section);
+}
+
+/* Bento rows inside an article size to their content */
+.article .bento {
+  grid-auto-rows: auto;
+}
+
 /* Narrow screens: every grid item takes the full row.
    48em = --layout-breakpoint-stack (see semantic.css). */
 @media (width < 48em) {
+  /* One column: 11 column gaps would be wider than a phone screen */
+  .grid,
+  .bento,
+  .article {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .col-span-3,
   .col-span-4,
+  .col-span-5,
   .col-span-6,
-  .col-span-8 {
+  .col-span-7,
+  .col-span-8,
+  .article__nav,
+  .article__body {
     grid-column: 1 / -1;
   }
 }

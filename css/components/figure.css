@@ -1,0 +1,30 @@
+/* ==========================================================================
+   FIGURE — an image or animation in the bg-thumb frame, with a caption
+   The frame is the card's fit media (.card__media--fit), reused as is,
+   so screens look the same on cards and in articles.
+   ========================================================================== */
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-tight);
+  margin: 0;
+}
+
+/* Fill the figure's width (the card version centres itself in its row) */
+.figure > .card__media {
+  align-self: stretch;
+}
+
+/* Empty frame until the screen exists: wide screen shape */
+.figure > .card__media--placeholder {
+  aspect-ratio: var(--card-media-aspect-subtle);
+}
+
+.figure__caption {
+  max-width: var(--layout-reading-width);
+  font-family: var(--font-body);
+  font-size: var(--text-size-small);
+  line-height: var(--line-height-body);
+  color: var(--color-text-secondary);
+}

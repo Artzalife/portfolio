@@ -1,0 +1,28 @@
+/* ==========================================================================
+   SECTION NAV — sticky list of in-page sections beside an article
+   Links reuse .site-nav__link, so the current section gets the same
+   accent colour as the current page in the top nav.
+   ========================================================================== */
+
+.section-nav {
+  position: sticky;
+  inset-block-start: var(--space-stack-loose);
+  align-self: start;
+}
+
+.section-nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-tight);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Hidden on narrow screens: the article reads top to bottom.
+   48em = --layout-breakpoint-stack (semantic.css). */
+@media (width < 48em) {
+  .section-nav {
+    display: none;
+  }
+}

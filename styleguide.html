@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Classy — Alissa</title>
+    <title>Styleguide — Alissa</title>
     <link rel="icon" type="image/png" href="assets/images/brand/favicon-playful.png" />
     <script>
       /* Set the theme before CSS paints. Order + default match js/theme.js. */
@@ -43,6 +43,12 @@
     <link rel="stylesheet" href="css/components/theme-switcher.css" />
     <link rel="stylesheet" href="css/components/brand-mark.css" />
     <link rel="stylesheet" href="css/components/nav.css" />
+    <link rel="stylesheet" href="css/components/case-header.css" />
+    <link rel="stylesheet" href="css/components/section-nav.css" />
+    <link rel="stylesheet" href="css/components/figure.css" />
+    <link rel="stylesheet" href="css/components/quote.css" />
+    <link rel="stylesheet" href="css/components/callout.css" />
+    <link rel="stylesheet" href="css/components/tool-list.css" />
   </head>
   <body>
     <span class="decor-cloud decor-cloud--a" aria-hidden="true"></span>
@@ -743,6 +749,214 @@
                   <h3 class="card__title">Full row</h3>
                 </article>
               </div>
+            </div>
+          </section>
+
+          <section class="sg-section" aria-labelledby="case-header-heading">
+            <div class="sg-section__title">
+              <h2 id="case-header-heading" class="text-h2">Case study header</h2>
+            </div>
+            <div class="sg-specimen">
+              <p class="sg-specimen__label">
+                .case-header · breadcrumb, display title and lede on the left
+                (span 7), .facts on the right (span 5) · stacks below 48em
+              </p>
+              <header class="case-header">
+                <div class="case-header__intro">
+                  <ol class="breadcrumb" aria-label="Breadcrumb">
+                    <li><a href="index.html">Work</a></li>
+                    <li aria-current="page">Example project</li>
+                  </ol>
+                  <h1 class="text-display">A bold title that states the outcome</h1>
+                  <p class="text-body-lg text-secondary measure">
+                    One or two sentences on what changed and why it mattered.
+                  </p>
+                </div>
+                <dl class="facts case-header__facts">
+                  <div class="facts__row">
+                    <dt class="facts__label">Role</dt>
+                    <dd class="facts__value">Lead UX Designer</dd>
+                  </div>
+                  <div class="facts__row">
+                    <dt class="facts__label">Timeline</dt>
+                    <dd class="facts__value">2 months</dd>
+                  </div>
+                  <div class="facts__row">
+                    <dt class="facts__label">Scope</dt>
+                    <dd class="facts__value">
+                      <ul class="cluster" aria-label="Scope">
+                        <li class="tag">Research</li>
+                        <li class="tag">Systems design</li>
+                      </ul>
+                    </dd>
+                  </div>
+                </dl>
+              </header>
+            </div>
+          </section>
+
+          <section class="sg-section" aria-labelledby="section-nav-heading">
+            <div class="sg-section__title">
+              <h2 id="section-nav-heading" class="text-h2">Section nav</h2>
+            </div>
+            <div class="sg-specimen">
+              <p class="sg-specimen__label">
+                .section-nav · sticky beside an .article · links reuse
+                .site-nav__link; js/article.js marks the section being read
+                with aria-current="location" · hidden below 48em
+              </p>
+              <nav class="section-nav" aria-label="Example sections">
+                <ul class="section-nav__list">
+                  <li><a class="site-nav__link" href="#section-nav-heading">The problem</a></li>
+                  <li><a class="site-nav__link" href="#section-nav-heading" aria-current="location">01 Simplifying</a></li>
+                  <li><a class="site-nav__link" href="#section-nav-heading">02 Guidance</a></li>
+                </ul>
+              </nav>
+            </div>
+          </section>
+
+          <section class="sg-section" aria-labelledby="figure-heading">
+            <div class="sg-section__title">
+              <h2 id="figure-heading" class="text-h2">Figure</h2>
+            </div>
+            <div class="sg-stack">
+              <div class="sg-specimen">
+                <p class="sg-specimen__label">
+                  .figure · the card's fit frame (.card__media--fit) with a
+                  caption · images and looping animations
+                  (&lt;video data-autoplay&gt;) use the same frame
+                </p>
+                <figure class="figure">
+                  <div class="card__media card__media--fit">
+                    <img
+                      class="card__image"
+                      src="assets/images/ai-recommendations/card-guidance.png"
+                      alt="Skeleton of a setup screen"
+                      width="2208"
+                      height="1506"
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption class="figure__caption">
+                    A caption in small secondary text, kept to reading width.
+                  </figcaption>
+                </figure>
+              </div>
+              <div class="sg-specimen">
+                <p class="sg-specimen__label">
+                  placeholder · empty bg-thumb frame (16 / 9) until the screen
+                  exists
+                </p>
+                <figure class="figure">
+                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+                  <figcaption class="figure__caption">Screen coming soon.</figcaption>
+                </figure>
+              </div>
+              <div class="sg-specimen">
+                <p class="sg-specimen__label">
+                  beside text · a .bento row: text span 5, figure span 7
+                  (.self-center keeps the text centred) · stacks below 48em
+                </p>
+                <div class="bento">
+                  <div class="stack col-span-5 self-center">
+                    <h3 class="text-h3">Text beside an image</h3>
+                    <p>Body text sits in the narrower column next to the media.</p>
+                  </div>
+                  <figure class="figure col-span-7">
+                    <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="sg-section" aria-labelledby="quote-heading">
+            <div class="sg-section__title">
+              <h2 id="quote-heading" class="text-h2">Quote</h2>
+            </div>
+            <div class="sg-specimen">
+              <p class="sg-specimen__label">
+                .quote · statement size · Playful: accent quote marks · Classy:
+                italic with a leading rule
+              </p>
+              <figure class="quote">
+                <blockquote class="quote__text">
+                  <span class="quote__mark">“</span>A pull quote from research
+                  that carries the story.<span class="quote__mark">”</span>
+                </blockquote>
+                <figcaption class="quote__cite">— Participant, study name</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section class="sg-section" aria-labelledby="callout-heading">
+            <div class="sg-section__title">
+              <h2 id="callout-heading" class="text-h2">Callout</h2>
+            </div>
+            <div class="sg-stack">
+              <div class="sg-specimen">
+                <p class="sg-specimen__label">.callout · subtle · a side note</p>
+                <aside class="callout measure">
+                  <p class="callout__title">Validated</p>
+                  <p class="callout__body">A short note that backs up the section.</p>
+                </aside>
+              </div>
+              <div class="sg-specimen">
+                <p class="sg-specimen__label">.callout--loud · a proof point</p>
+                <aside class="callout callout--loud measure">
+                  <p class="callout__title">Result</p>
+                  <p class="callout__body">One strong sentence worth stopping for.</p>
+                </aside>
+              </div>
+            </div>
+          </section>
+
+          <section class="sg-section" aria-labelledby="stat-heading">
+            <div class="sg-section__title">
+              <h2 id="stat-heading" class="text-h2">Stat cards</h2>
+            </div>
+            <div class="sg-specimen">
+              <p class="sg-specimen__label">
+                .card.card--static with .card__stat · three across the page
+                (span 4 each) · no hover lift, they aren't links
+              </p>
+              <div class="bento">
+                <div class="card card--static col-span-4">
+                  <p class="card__stat">Days → minutes</p>
+                  <p class="card__body">to get set up</p>
+                </div>
+                <div class="card card--static col-span-4">
+                  <p class="card__stat">Day one</p>
+                  <p class="card__body">ready before anyone acts</p>
+                </div>
+                <div class="card card--static col-span-4">
+                  <p class="card__stat">Self-serve</p>
+                  <p class="card__body">no hand-holding needed</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="sg-section" aria-labelledby="tool-heading">
+            <div class="sg-section__title">
+              <h2 id="tool-heading" class="text-h2">Tool list</h2>
+            </div>
+            <div class="sg-specimen">
+              <p class="sg-specimen__label">
+                .tool-list · logo in a small bg-thumb tile (empty until the logo
+                exists), name, what it was used for · two columns, one below
+                48em
+              </p>
+              <ul class="tool-list">
+                <li class="tool">
+                  <span class="tool__logo" aria-hidden="true"></span>
+                  <span><span class="tool__name">Tool name</span><span class="tool__use">What it was used for</span></span>
+                </li>
+                <li class="tool">
+                  <span class="tool__logo" aria-hidden="true"></span>
+                  <span><span class="tool__name">Another tool</span><span class="tool__use">Prototyping, state testing</span></span>
+                </li>
+              </ul>
             </div>
           </section>
 
