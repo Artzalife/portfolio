@@ -17,6 +17,8 @@ const CARD_SCREEN = {
 };
 const STILLS = [
   ["001-hero.png", "setup-ready.html", 1862],
+  // Case study hero: skeleton screen inside the SalesSignal shell, cropped wide
+  ["001-hero-skeleton.png", "hero-skeleton.html", 1600, { crop: ".app" }],
   ["005-before-manual-search.png", "manual-search.html", 2000],
   // Skeleton animation stills (review frames before motion)
   ["anim-01-columns-still.png", "anim/01-columns.html", 1200],

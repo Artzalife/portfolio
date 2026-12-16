@@ -131,7 +131,7 @@
 .article {
   display: grid;
   grid-template-columns: repeat(var(--layout-columns), minmax(0, 1fr));
-  column-gap: var(--layout-bento-column-gap);
+  column-gap: var(--layout-article-column-gap);
 }
 
 .article__nav {

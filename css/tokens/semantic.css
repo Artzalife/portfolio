@@ -26,7 +26,7 @@
   --space-section: var(--space-4xl);       /* 120 — between page sections */
   --space-inline-default: var(--space-xs); /* 12 — between inline items */
   --space-gutter: var(--space-m);          /* 24 — page side padding */
-  --space-article-section: var(--space-3xl); /* 80 — between sections of a case study */
+  --space-article-section: calc(var(--space-3xl) * 2); /* 160 — between sections of a case study */
 
   /* ---------- Space scale steps (8pt — for specimens / direct use) ---------- */
   --space-step-4: var(--space-3xs);
@@ -69,6 +69,17 @@
   --layout-bento-gap: var(--space-s);
   --layout-bento-column-gap: var(--space-l); /* 32 — between side-by-side cards */
   --layout-bento-row-height: minmax(12rem, auto);
+  --layout-article-column-gap: var(--space-2xl); /* 64 — air between section nav and article body */
+
+  /* ---------- Case hero band (theme-invariant shape) ---------- */
+  --case-hero-band-top: var(--space-2xl);  /* 64 — band showing above the image */
+  --case-hero-overhang: var(--space-4xl);  /* 120 — image hangs below the band */
+
+  /* ---------- Section band (theme-invariant shape) ---------- */
+  --section-band-padding-block: var(--space-2xl); /* 64 — inside the band, above + below */
+
+  /* ---------- Icon badge (theme-invariant size) ---------- */
+  --icon-badge-size: var(--space-step-48);
 
   /* ---------- Brand mark (theme-invariant size) ---------- */
   --brand-mark-size: var(--space-step-48);

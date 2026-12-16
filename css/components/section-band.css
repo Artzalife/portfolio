@@ -1,0 +1,21 @@
+/* ==========================================================================
+   SECTION BAND — a full-bleed tint behind one part of a section
+   Makes a stretch of content (e.g. the user research) stand out without
+   leaving its section. The tint reaches the viewport edges with a spread
+   box-shadow, which never adds sideways scroll; clip-path trims it to the
+   band's own height. Colour: --section-band-bg (tint 2).
+   ========================================================================== */
+
+.section-band {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-loose);
+  padding-block: var(--section-band-padding-block);
+  background-color: var(--section-band-bg);
+  box-shadow: 0 0 0 100vmax var(--section-band-bg);
+  clip-path: inset(0 -100vmax);
+}
+
+.section-band .eyebrow {
+  color: var(--section-band-eyebrow);
+}

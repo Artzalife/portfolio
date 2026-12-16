@@ -1,0 +1,74 @@
+/* ==========================================================================
+   COLUMNS — headed text columns on hairline rules
+   Breaks a long run of text into short, skimmable pieces so an image beside
+   or above it can stay big. Two or three across; one below 48em.
+   The rule follows the theme's divider style (dotted in Playful, solid in
+   Classy). Shape is theme-invariant.
+   ========================================================================== */
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(var(--columns-count, 2), minmax(0, 1fr));
+  column-gap: var(--layout-bento-column-gap);
+  row-gap: var(--space-stack-loose);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.columns--3 {
+  --columns-count: 3;
+}
+
+.columns__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-tight);
+  min-width: 0;
+  padding-block-start: var(--space-stack-default);
+  border-block-start: var(--border-width-default) var(--border-style-divider) var(--color-border-subtle);
+}
+
+.columns__title {
+  font-family: var(--font-heading);
+  font-size: var(--text-size-body-lg);
+  font-weight: var(--font-weight-heading);
+  line-height: var(--line-height-heading);
+  color: var(--color-text-primary);
+}
+
+.columns__item > p,
+.columns__item > .list > li {
+  color: var(--color-text-secondary);
+}
+
+/* Featured: the one point that matters most in a row (e.g. the hypothesis).
+   Takes the featured card surface: accent border on glass in Playful, an
+   accent rule in Classy. Values from --card-* and --card-featured-* tokens. */
+.columns__item--featured {
+  padding-block: var(--card-padding-block);
+  padding-inline: var(--card-padding-inline);
+  background-color: var(--card-bg);
+  backdrop-filter: var(--card-backdrop-filter);
+  -webkit-backdrop-filter: var(--card-backdrop-filter);
+  border: var(--card-featured-border-width) solid var(--card-featured-border-color);
+  border-block-start: var(--card-featured-divider);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+}
+
+.columns__item--featured > .columns__title {
+  color: var(--color-text-accent);
+}
+
+.columns__item--featured > p {
+  font-size: var(--text-size-body-lg);
+  color: var(--color-text-primary);
+}
+
+/* 48em = --layout-breakpoint-stack (semantic.css). */
+@media (width < 48em) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

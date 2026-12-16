@@ -1,0 +1,22 @@
+/* ==========================================================================
+   ICON BADGE — a small icon in a coloured disc, at the top of a card
+   Inline SVG drawn with currentColor, so it takes --icon-badge-fg.
+   Decorative: put aria-hidden="true" on the badge.
+   ========================================================================== */
+
+.icon-badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-badge-size);
+  height: var(--icon-badge-size);
+  border-radius: var(--icon-badge-radius);
+  background-color: var(--icon-badge-bg);
+  color: var(--icon-badge-fg);
+}
+
+.icon-badge > svg {
+  width: 50%;
+  height: 50%;
+}

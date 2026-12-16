@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1600" />
+    <title>SalesSignal · Case study hero (skeleton in the app shell)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="brand.css" />
+    <link rel="stylesheet" href="anim/skeleton.css" />
+    <style>
+      /* Redacted hero for the case study: the real SalesSignal shell with the
+         skeleton "You're ready to go" screen inside, cropped wide and short
+         (cuts off partway down the table). Export: npm run stills -- 001-hero-skeleton.png */
+      body { width: 1600px; margin: 0; }
+      .app { --sidebar-w: 84px; --topbar-h: 76px; --subnav-h: 68px; height: 860px; min-height: 0; overflow: hidden; }
+      .app .icon { width: 24px; height: 24px; }
+      .nav-item .icon { width: 22px; height: 22px; }
+
+      .page { display: grid; gap: 20px; margin: 2px 20px 0 22px; padding: 24px 32px 0; background: var(--ss-white); border-radius: 8px 8px 0 0; }
+
+      .banner { display: flex; align-items: center; gap: 32px; padding: 30px 32px; border-radius: 12px; background: var(--ss-banner); }
+      .banner__text { flex: 1; }
+      .banner h1 { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.015em; }
+      .banner p { margin: 10px 0 0; max-width: 560px; font-size: 16px; line-height: 26px; }
+      .banner__stat { display: grid; justify-items: center; min-width: 64px; gap: 6px; padding-right: 24px; }
+      .banner__stat span { font-size: 16px; color: var(--ss-gray-700); }
+      .banner__stat b { font-size: 26px; font-weight: 600; color: var(--ss-black); }
+
+      .block { padding: 22px 24px; display: grid; gap: 18px; }
+      .rec-rows { display: grid; border: 1px solid var(--ss-border); border-radius: 8px; overflow: hidden; }
+      .rec-row { display: grid; grid-template-columns: 1fr 1fr 2.8fr 24px; gap: 24px; align-items: center; height: 52px; padding: 0 18px; border-bottom: 1px solid var(--ss-border); }
+      .rec-row:last-child { border-bottom: 0; }
+      .rec-row .icon { justify-self: end; color: var(--ss-teal-700); }
+      .chip-sk .icon { width: 14px; height: 14px; }
+      .tag-blue { background: var(--ss-tag-blue-bg); color: var(--ss-tag-blue-fg); }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header data-shell="topbar"></header>
+      <nav data-shell="sidebar" data-active="topics" aria-label="Main"></nav>
+
+      <div class="subnav">
+        <span class="subnav__title">Buyer Topics</span>
+        <div class="tabs">
+          <span class="tab is-active">Recommendations</span>
+          <span class="tab">My topics</span>
+          <span class="tab">Topic Groups</span>
+        </div>
+      </div>
+
+      <main class="main">
+        <div class="page">
+          <section class="banner">
+            <div class="banner__text">
+              <h1>You're ready to go</h1>
+              <p>We built these from your company profile and categories. Your teams can start using them today.</p>
+            </div>
+            <div class="banner__stat"><span>Topics</span><b>19</b></div>
+          </section>
+
+          <section class="panel block">
+            <div class="status"><span class="bar bar--dark" style="--bw: 220px"></span><span class="status-pill tag-blue">Optional review</span></div>
+            <div class="rec-rows" id="rows"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="shell.js"></script>
+    <script>
+      const chips = (ws) => ws.map((w) => `<span class="chip-sk" style="--bw:${w}px"><span class="bar"></span><svg class="icon"><use href="icons.svg#x"/></svg></span>`).join("");
+      const rows = [[90, 120], [110, 80, 70], [100], [80, 110], [120, 90], [70, 100, 85], [95], [100, 80], [85, 110, 70], [120]];
+      const names = [120, 100, 130, 90, 110, 125, 95, 105, 115, 100];
+      const details = [70, 55, 80, 62, 66, 58, 74, 60, 68, 52];
+      document.getElementById("rows").innerHTML = rows
+        .map((ws, i) => `<div class="rec-row"><span class="bar" style="--bw:${names[i]}px"></span><span class="bar bar--light" style="--bw:${details[i]}%"></span><span class="chips">${chips(ws)}</span><svg class="icon"><use href="icons.svg#check-circle"/></svg></div>`)
+        .join("");
+    </script>
+  </body>
+</html>

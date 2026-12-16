@@ -1,0 +1,63 @@
+/* ==========================================================================
+   CASE FOOTER — the end of a case study
+   Back to all work (quiet, bottom left) and the next case study (loud,
+   bottom right), aligned on one baseline. Stacks below 48em, next first.
+   ========================================================================== */
+
+.case-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-stack-loose);
+}
+
+.case-footer__next {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-stack-tight);
+  margin-inline-start: auto;
+  text-align: end;
+  text-decoration: none;
+  color: var(--color-text-primary);
+}
+
+.case-footer__title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-size-h2);
+  font-weight: var(--font-weight-display);
+  letter-spacing: var(--letter-spacing-display);
+  line-height: var(--line-height-heading);
+}
+
+/* Inline, so the arrow stays with the last word when the title wraps */
+.case-footer__arrow {
+  display: inline-block;
+  margin-inline-start: var(--space-xs);
+  color: var(--color-text-accent);
+  transition: transform var(--motion-duration-hover) var(--motion-ease-hover);
+}
+
+.case-footer__next:hover .case-footer__title {
+  color: var(--color-text-link-hover);
+}
+
+.case-footer__next:hover .case-footer__arrow {
+  transform: translateX(var(--space-2xs));
+}
+
+/* 48em = --layout-breakpoint-stack (semantic.css). */
+@media (width < 48em) {
+  .case-footer {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+
+  .case-footer__next {
+    align-items: flex-start;
+    margin-inline-start: 0;
+    text-align: start;
+  }
+}

@@ -23,31 +23,36 @@
   grid-column: span 5;
 }
 
-/* ---------- Breadcrumb: eyebrow type, secondary colour ---------- */
+/* ---------- Breadcrumb: ← Work / Current page ----------
+   Body type in sentence case. The back link leads with an arrow and is
+   secondary until hovered; the current page is primary. */
 
 .breadcrumb {
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
   gap: var(--space-stack-tight);
   margin: 0;
   padding: 0;
   list-style: none;
-  font-family: var(--font-eyebrow);
-  font-size: var(--text-size-eyebrow);
-  font-weight: var(--font-weight-eyebrow);
-  letter-spacing: var(--letter-spacing-eyebrow);
-  text-transform: var(--text-transform-eyebrow);
+  font-family: var(--font-body);
+  font-size: var(--text-size-body);
+  font-weight: var(--font-weight-body);
   line-height: var(--line-height-heading);
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
 }
 
 .breadcrumb li + li::before {
   content: "/";
   margin-inline-end: var(--space-stack-tight);
+  color: var(--color-border-subtle);
 }
 
 .breadcrumb a {
-  color: inherit;
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2xs);
+  color: var(--color-text-secondary);
   text-decoration: none;
 }
 
@@ -55,6 +60,15 @@
   color: var(--color-text-link-hover);
   text-decoration: underline;
   text-decoration-color: var(--link-underline-color);
+}
+
+.breadcrumb__arrow {
+  display: inline-block;
+  transition: transform var(--motion-duration-hover) var(--motion-ease-hover);
+}
+
+.breadcrumb a:hover .breadcrumb__arrow {
+  transform: translateX(calc(var(--space-3xs) * -1));
 }
 
 /* ---------- Facts table: label | value on hairline rows ---------- */

@@ -137,6 +137,14 @@
   --card-media-fit-bg: var(--color-bg-thumb);
   --card-media-fit-radius: var(--radius-20);
 
+  /* Card variants: featured (the idea) vs dimmed (the current state) */
+  --card-featured-border-width: var(--border-width-2);
+  --card-featured-border-color: var(--color-text-accent);
+  --card-featured-divider: var(--card-featured-border-width) solid var(--card-featured-border-color);
+  --card-dimmed-border-width: var(--border-width-1);
+  --card-dimmed-border-color: var(--color-border-subtle);
+  --card-dimmed-divider: var(--card-dimmed-border-width) solid var(--card-dimmed-border-color);
+
   /* ======================= COMPONENT: button ======================= */
   --button-radius: var(--radius-control);
   --button-border-width: var(--border-width-2);
@@ -202,6 +210,21 @@
   --decor-cloud-height-b: var(--space-l);
   --decor-cloud-blur-a: var(--space-s);
   --decor-cloud-blur-b: var(--space-xs);
+
+  /* ======================= COMPONENT: case hero band ======================= */
+  /* Full-bleed colour band behind the case study hero image, in the accent colour. */
+  --case-hero-bg: var(--color-text-accent);
+
+  /* ======================= COMPONENT: section band ======================= */
+  /* Full-bleed tint behind one part of a section (e.g. the user research).
+     Eyebrow one step darker so it stays AA on the tint (design-system.mdc Eyebrows). */
+  --section-band-bg: var(--color-bg-tint-2);
+  --section-band-eyebrow: var(--pink-700);
+
+  /* ======================= COMPONENT: icon badge ======================= */
+  --icon-badge-bg: var(--color-decor-2);
+  --icon-badge-fg: var(--color-text-inverse);
+  --icon-badge-radius: var(--radius-pill);
 
   /* ======================= COMPONENT: brand mark ======================= */
   /* One colour per ink of the AM scribble logo (see brand-mark.css).

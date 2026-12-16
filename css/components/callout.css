@@ -41,3 +41,16 @@
 .callout--loud .callout__body {
   color: var(--callout-loud-text);
 }
+
+/* Card: a roomier callout for one statement that sets the pace of a
+   text-heavy section. Use sparingly — one per case study at most. */
+.callout--card {
+  gap: var(--space-stack-default);
+  padding-block: var(--space-l);
+  padding-inline: var(--space-l);
+  border-radius: var(--radius-card);
+}
+
+.callout--card .callout__body {
+  font-size: var(--text-size-body-lg);
+}

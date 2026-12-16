@@ -310,3 +310,31 @@
   padding-inline: var(--card-padding-inline);
   gap: var(--space-stack-default);
 }
+
+/* ---------- Compare pair: featured (the idea) vs dimmed (the current state) ----------
+   Put two .card--static side by side in a .bento (span 6 + 6). The featured
+   card gets the accent edge; the dimmed one steps back with no fill, no shadow
+   and secondary text. Per-theme values come from --card-featured-* and
+   --card-dimmed-* in the theme files. */
+
+.card--featured {
+  --card-border-width: var(--card-featured-border-width);
+  --card-border-color: var(--card-featured-border-color);
+  --card-divider: var(--card-featured-divider);
+  --card-edge-width: 0;
+}
+
+.card--dimmed {
+  --card-bg: transparent;
+  --card-shadow: none;
+  --card-backdrop-filter: none;
+  --card-border-width: var(--card-dimmed-border-width);
+  --card-border-color: var(--card-dimmed-border-color);
+  --card-divider: var(--card-dimmed-divider);
+  --card-edge-width: 0;
+}
+
+.card--dimmed .eyebrow,
+.card--dimmed .card__title {
+  color: var(--color-text-secondary);
+}

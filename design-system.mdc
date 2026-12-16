@@ -119,6 +119,18 @@ The AM scribble logo is the nav home link (`.brand-mark`, `aria-label="Alissa, h
 - `.tool-list` (tool-list.css): logo tile in bg-thumb, name, use.
 - `.list` (base.css): bulleted list in body text.
 - Below 48em every grid (`.grid`, `.bento`, `.article`, `.case-header`) is one column: 11 column gaps would be wider than a phone.
+- `.case-hero` (case-hero.css): full-bleed band in `--case-hero-bg` (accent) behind the hero image; wrap only the media in `.case-hero__stage` so the caption stays off the band. `.card__media--band` gives a homepage card frame the same colour.
+- `.columns` / `.columns--3` (columns.css): headed text columns on hairline rules (the theme's divider style). Put the image full width above or below so it stays big; one column below 48em.
+- Compare pair (card.css): `.card--dimmed` (current state) beside `.card--featured` (the idea), span 6 + 6; per-theme values in `--card-featured-*` / `--card-dimmed-*`.
+- `.icon-badge` (icon-badge.css): inline SVG in a `--icon-badge-bg` disc at the top of a takeaway card. Keep the section's own title above the cards.
+- `.columns__item--featured`: lifts the one point that matters most (e.g. the hypothesis) with the featured card surface.
+- `.case-footer` (case-footer.css): quiet "← Back to all work" bottom left, loud next case study (eyebrow + h2 title + accent arrow) bottom right, one baseline.
+- `.breadcrumb`: "← Work / Page" in body type; the back link is secondary with an arrow, the current page primary.
+- `.list` bullets are filled discs in the accent colour (also when nested).
+- `.section-band` (section-band.css): full-bleed tint 2 (`--section-band-bg`) behind one part of a section, e.g. the user research, so it stands out without leaving its section. Eyebrow uses `--section-band-eyebrow` (one step darker, AA on the tint).
+- `.quote` text is set in the H3 style (heading face, H3 size); the quote marks keep the accent.
+- `.callout--card`: roomier callout; one per case study at most. `.list--accent`: accent-colour bullets.
+- Section nav: one fine guide line first → last item; the current item gets a dot on the line + accent, the rest secondary. `--layout-article-column-gap` (64) sets the air between nav and body.
 
 ## Workflow: homepage ↔ design system
 - Build every component in `styleguide.html` first, shown in both themes, before using it on `index.html`.

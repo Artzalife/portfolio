@@ -49,6 +49,11 @@
     <link rel="stylesheet" href="css/components/quote.css" />
     <link rel="stylesheet" href="css/components/callout.css" />
     <link rel="stylesheet" href="css/components/tool-list.css" />
+    <link rel="stylesheet" href="css/components/columns.css" />
+    <link rel="stylesheet" href="css/components/case-hero.css" />
+    <link rel="stylesheet" href="css/components/icon-badge.css" />
+    <link rel="stylesheet" href="css/components/case-footer.css" />
+    <link rel="stylesheet" href="css/components/section-band.css" />
   </head>
   <body>
     <span class="decor-cloud decor-cloud--a" aria-hidden="true"></span>
@@ -764,7 +769,7 @@
               <header class="case-header">
                 <div class="case-header__intro">
                   <ol class="breadcrumb" aria-label="Breadcrumb">
-                    <li><a href="index.html">Work</a></li>
+                    <li><a href="index.html"><span class="breadcrumb__arrow" aria-hidden="true">←</span>Work</a></li>
                     <li aria-current="page">Example project</li>
                   </ol>
                   <h1 class="text-display">A bold title that states the outcome</h1>
@@ -804,6 +809,10 @@
                 .section-nav · sticky beside an .article · links reuse
                 .site-nav__link; js/article.js marks the section being read
                 with aria-current="location" · hidden below 48em
+              </p>
+              <p class="sg-specimen__label">
+                guide line from first to last item · the current section gets
+                a dot on the line + accent · others in secondary text
               </p>
               <nav class="section-nav" aria-label="Example sections">
                 <ul class="section-nav__list">
@@ -876,7 +885,7 @@
             </div>
             <div class="sg-specimen">
               <p class="sg-specimen__label">
-                .quote · statement size · Playful: accent quote marks · Classy:
+                .quote · H3 style (heading face, H3 size) · Playful: accent quote marks · Classy:
                 italic with a leading rule
               </p>
               <figure class="quote">
@@ -957,6 +966,250 @@
                   <span><span class="tool__name">Another tool</span><span class="tool__use">Prototyping, state testing</span></span>
                 </li>
               </ul>
+            </div>
+          </section>
+
+          <section class="sg-section" aria-labelledby="case-hero-heading">
+            <div class="sg-section__title">
+              <h2 id="case-hero-heading" class="text-h2">Case hero band</h2>
+            </div>
+            <div class="sg-stack">
+              <div class="sg-specimen">
+                <p class="sg-specimen__label">
+                  .case-hero › .container › .figure › .case-hero__stage · a
+                  full-bleed band in --case-hero-bg (accent colour) behind the
+                  hero image; the image hangs --case-hero-overhang below it ·
+                  the caption sits outside the stage
+                </p>
+              </div>
+            </div>
+          </section>
+          <div class="case-hero">
+            <figure class="figure">
+              <div class="case-hero__stage">
+                <div class="card__media card__media--fit">
+                  <img
+                    class="card__image"
+                    src="assets/images/ai-recommendations/card-guidance.png"
+                    alt="Skeleton of a setup screen"
+                    width="2208"
+                    height="1506"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+              <figcaption class="figure__caption">
+                The caption sits below the band.
+              </figcaption>
+            </figure>
+          </div>
+          <div class="sg-section">
+            <div class="sg-specimen">
+              <p class="sg-specimen__label">
+                .card__media--band · a homepage card's fit frame in the same
+                band colour, so the card and its case study match
+              </p>
+              <article class="card card--case-a">
+                <div class="card__content">
+                  <p class="card__meta">01 / Category</p>
+                  <h3 class="card__title card__title--lg">Card with a band-colour frame</h3>
+                  <p class="card__body">The frame takes --case-hero-bg instead of bg-thumb.</p>
+                </div>
+                <div class="card__media card__media--fit card__media--band">
+                  <img
+                    class="card__image"
+                    src="assets/images/ai-recommendations/card-guidance.png"
+                    alt="Skeleton of a setup screen"
+                    width="2208"
+                    height="1506"
+                    loading="lazy"
+                  />
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <section class="sg-section" aria-labelledby="columns-heading">
+            <div class="sg-section__title">
+              <h2 id="columns-heading" class="text-h2">Columns</h2>
+            </div>
+            <div class="sg-stack">
+              <div class="sg-specimen">
+                <p class="sg-specimen__label">
+                  .columns · .columns__item--featured lifts the one point that
+                  matters most (featured card surface) · headed text on hairline rules (the theme's divider
+                  style) · two across by default · put the image above or
+                  below at full width so it can stay big · one column below
+                  48em
+                </p>
+                <figure class="figure">
+                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+                </figure>
+                <ul class="columns">
+                  <li class="columns__item columns__item--featured">
+                    <h3 class="columns__title">Hypothesis</h3>
+                    <p>A short paragraph that would otherwise be one bold label in a long run of text.</p>
+                  </li>
+                  <li class="columns__item">
+                    <h3 class="columns__title">Research task</h3>
+                    <p>Each column carries one idea, so the section scans quickly.</p>
+                  </li>
+                  <li class="columns__item">
+                    <h3 class="columns__title">Result</h3>
+                    <p>Rows wrap to keep a steady rhythm.</p>
+                  </li>
+                  <li class="columns__item">
+                    <h3 class="columns__title">Other improvement</h3>
+                    <ul class="list list--accent">
+                      <li>Lists work inside a column</li>
+                    </ul>
+                  </li>
+                </ul>
+              </div>
+              <div class="sg-specimen">
+                <p class="sg-specimen__label">.columns--3 · for three short, related points</p>
+                <ul class="columns columns--3">
+                  <li class="columns__item">
+                    <h3 class="columns__title">First point</h3>
+                    <p>One or two sentences.</p>
+                  </li>
+                  <li class="columns__item">
+                    <h3 class="columns__title">Second point</h3>
+                    <p>One or two sentences.</p>
+                  </li>
+                  <li class="columns__item">
+                    <h3 class="columns__title">Third point</h3>
+                    <p>One or two sentences.</p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="sg-section" aria-labelledby="compare-heading">
+            <div class="sg-section__title">
+              <h2 id="compare-heading" class="text-h2">Compare cards</h2>
+            </div>
+            <div class="sg-specimen">
+              <p class="sg-specimen__label">
+                .card--dimmed (the current state) beside .card--featured (the
+                idea) · .card--static in a .bento, span 6 + 6 · Playful:
+                accent border vs no fill · Classy: accent rule vs subtle rule
+              </p>
+              <div class="bento">
+                <div class="card card--static card--dimmed col-span-6">
+                  <p class="eyebrow">Today</p>
+                  <h3 class="card__title">The current state</h3>
+                  <p class="card__body">Steps back: no fill, no shadow, secondary text.</p>
+                </div>
+                <div class="card card--static card--featured col-span-6">
+                  <p class="eyebrow">The idea</p>
+                  <h3 class="card__title">The proposal</h3>
+                  <p class="card__body">Steps forward with the accent edge.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="sg-section" aria-labelledby="takeaway-heading">
+            <div class="sg-section__title">
+              <h2 id="takeaway-heading" class="text-h2">Icon badge + takeaway cards</h2>
+            </div>
+            <div class="sg-specimen">
+              <p class="sg-specimen__label">
+                .icon-badge · inline SVG in a disc (--icon-badge-bg, decor 2) ·
+                at the top of a .card--static, with a title · reflection
+                takeaways, two across
+              </p>
+              <div class="bento">
+                <div class="card card--static col-span-6">
+                  <span class="icon-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5 10.5 15.5M15.5 7.5 13.5 15.5M9 6h6"/></svg>
+                  </span>
+                  <h3 class="card__title">A takeaway title</h3>
+                  <p class="card__body">A short paragraph about what you learned.</p>
+                </div>
+                <div class="card card--static col-span-6">
+                  <span class="icon-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
+                  </span>
+                  <h3 class="card__title">Another takeaway</h3>
+                  <p class="card__body">Keeps the section's own title above the pair.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="sg-section" aria-labelledby="section-band-heading">
+            <div class="sg-section__title">
+              <h2 id="section-band-heading" class="text-h2">Section band</h2>
+            </div>
+            <p class="sg-specimen__label">
+              .section-band · full-bleed tint 2 behind one part of a section
+              (e.g. the user research), so it stands out without leaving its
+              section · eyebrow one step darker for AA on the tint
+            </p>
+            <div class="section-band">
+              <div class="stack stack--tight">
+                <p class="eyebrow">User Research</p>
+                <p><strong>A lead-in line for the findings:</strong></p>
+                <ul class="columns columns--3">
+                  <li class="columns__item"><h3 class="columns__title">Finding one</h3><p>One short sentence.</p></li>
+                  <li class="columns__item"><h3 class="columns__title">Finding two</h3><p>One short sentence.</p></li>
+                  <li class="columns__item"><h3 class="columns__title">Finding three</h3><p>One short sentence.</p></li>
+                </ul>
+              </div>
+              <figure class="quote">
+                <blockquote class="quote__text">
+                  <span class="quote__mark">“</span>A pull quote from the same research.<span class="quote__mark">”</span>
+                </blockquote>
+                <figcaption class="quote__cite">— Participant, study name</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section class="sg-section" aria-labelledby="case-footer-heading">
+            <div class="sg-section__title">
+              <h2 id="case-footer-heading" class="text-h2">Case footer</h2>
+            </div>
+            <div class="sg-specimen">
+              <p class="sg-specimen__label">
+                .case-footer · quiet back link bottom left, next case study
+                (eyebrow + h2-size title + accent arrow) bottom right, one
+                baseline · stacks below 48em with next first
+              </p>
+              <nav class="case-footer" aria-label="Example footer">
+                <a class="button button--link case-footer__back" href="#case-footer-heading">← Back to all work</a>
+                <a class="case-footer__next" href="#case-footer-heading">
+                  <span class="eyebrow">Next case study</span>
+                  <span class="case-footer__title">Next project <span class="text-nowrap">title<span class="case-footer__arrow" aria-hidden="true">→</span></span></span>
+                </a>
+              </nav>
+            </div>
+          </section>
+
+          <section class="sg-section" aria-labelledby="pacing-heading">
+            <div class="sg-section__title">
+              <h2 id="pacing-heading" class="text-h2">Callout card + accent bullets</h2>
+            </div>
+            <div class="sg-stack">
+              <div class="sg-specimen">
+                <p class="sg-specimen__label">
+                  .callout--card · roomier callout with body-lg text · one per
+                  case study at most
+                </p>
+                <aside class="callout callout--card">
+                  <p class="callout__title">Validated</p>
+                  <p class="callout__body">One statement that deserves a pause in a text-heavy section.</p>
+                </aside>
+              </div>
+              <div class="sg-specimen">
+                <p class="sg-specimen__label">.list--accent · bullets in the accent colour</p>
+                <ul class="list list--accent measure">
+                  <li><strong>Bold lead-in:</strong> then the rest of the point</li>
+                  <li><strong>Another point:</strong> short and scannable</li>
+                </ul>
+              </div>
             </div>
           </section>
 

@@ -53,6 +53,11 @@
     <link rel="stylesheet" href="css/components/quote.css" />
     <link rel="stylesheet" href="css/components/callout.css" />
     <link rel="stylesheet" href="css/components/tool-list.css" />
+    <link rel="stylesheet" href="css/components/columns.css" />
+    <link rel="stylesheet" href="css/components/case-hero.css" />
+    <link rel="stylesheet" href="css/components/icon-badge.css" />
+    <link rel="stylesheet" href="css/components/case-footer.css" />
+    <link rel="stylesheet" href="css/components/section-band.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -115,11 +120,12 @@
         <header class="case-header">
           <div class="case-header__intro">
             <ol class="breadcrumb" aria-label="Breadcrumb">
-              <li><a href="index.html#work">Work</a></li>
+              <li><a href="index.html#work"><span class="breadcrumb__arrow" aria-hidden="true">←</span>Work</a></li>
               <li aria-current="page">AI Recommendations</li>
             </ol>
             <h1 class="text-display">
-              Replacing a manual admin onboarding setup with AI recommendations
+              Replacing a manual admin onboarding setup with
+              <span class="emphasis">AI recommendations</span>
             </h1>
             <p class="text-body-lg text-secondary measure">
               I led the 0→1 redesign of an admin setup experience, turning a
@@ -147,36 +153,30 @@
               <dt class="facts__label">Status</dt>
               <dd class="facts__value">Shipped</dd>
             </div>
-            <div class="facts__row">
-              <dt class="facts__label">Scope</dt>
-              <dd class="facts__value">
-                <ul class="cluster" aria-label="Scope">
-                  <li class="tag">AI recommendations</li>
-                  <li class="tag">Enterprise onboarding</li>
-                  <li class="tag">Systems design</li>
-                </ul>
-              </dd>
-            </div>
           </dl>
         </header>
       </section>
 
+      <div class="case-hero">
       <div class="container">
         <figure class="figure">
+          <div class="case-hero__stage">
           <div class="card__media card__media--fit">
             <img
               class="card__image"
-              src="assets/images/ai-recommendations/001-hero.png"
-              alt="The redesigned setup screen: a “You’re ready to go” banner above recommended topics and topic groups, each ready to keep or remove."
-              width="3724"
-              height="3816"
+              src="assets/images/ai-recommendations/001-hero-skeleton.png"
+              alt="The redesigned setup screen in the SalesSignal app, with details redacted: a “You’re ready to go” banner above a table of recommended topics marked Optional review, every row assigned."
+              width="3200"
+              height="1720"
             />
+          </div>
           </div>
           <figcaption class="figure__caption">
             The company name and confidential details have been left out. The
             UI was recreated with a fictional brand.
           </figcaption>
         </figure>
+      </div>
       </div>
 
       <div class="section container">
@@ -264,17 +264,8 @@
                   Admins were handed thousands of topics and told to choose.
                 </h2>
               </div>
-              <div class="bento">
-                <div class="stack col-span-5 self-center">
-                  <p>An important feature had a manual onboarding setup with no guidance.</p>
-                  <p><strong>Months of shadowing enterprise admins showed:</strong></p>
-                  <ul class="list">
-                    <li><strong>No starting point:</strong> admins didn’t know which topics mattered</li>
-                    <li><strong>Hand-holding:</strong> Customer Success walked every account through it</li>
-                    <li><strong>Unused value:</strong> customers underused their allotted topics</li>
-                  </ul>
-                </div>
-                <figure class="figure col-span-7">
+              <p class="measure">An important feature had a manual onboarding setup with no guidance.</p>
+                <figure class="figure">
                   <div class="card__media card__media--fit">
                     <img
                       class="card__image"
@@ -290,6 +281,24 @@
                     in a flat list, with no guidance on what to choose.
                   </figcaption>
                 </figure>
+              <div class="section-band">
+              <div class="stack stack--tight">
+                <p class="eyebrow">User Research</p>
+                <p><strong>Months of shadowing enterprise admins showed:</strong></p>
+                <ul class="columns columns--3">
+                  <li class="columns__item">
+                    <h3 class="columns__title">No starting point</h3>
+                    <p>Admins didn’t know which topics mattered</p>
+                  </li>
+                  <li class="columns__item">
+                    <h3 class="columns__title">Hand-holding</h3>
+                    <p>Customer Success walked every account through it</p>
+                  </li>
+                  <li class="columns__item">
+                    <h3 class="columns__title">Unused value</h3>
+                    <p>Customers underused their allotted topics</p>
+                  </li>
+                </ul>
               </div>
               <figure class="quote">
                 <blockquote class="quote__text">
@@ -299,9 +308,10 @@
                 </blockquote>
                 <figcaption class="quote__cite">— Admin, onboarding study</figcaption>
               </figure>
+              </div>
               <div class="stack stack--tight measure">
                 <h3 class="text-h3">Key constraints</h3>
-                <ul class="list">
+                <ul class="list list--accent">
                   <li>Scalable onboarding for enterprise admins</li>
                   <li>Design for complex, multi-state recommendation flows</li>
                 </ul>
@@ -317,42 +327,64 @@
                   table, I pushed for a simpler design.
                 </h2>
               </div>
-              <div class="stack measure">
-                <p>
-                  During systems mapping, I discovered what the problem with the
-                  bloated table was. Two types of content with different
-                  subjects were squeezed into one table.
-                </p>
-                <p><strong>First design proposal:</strong> each subject in its own table</p>
-                <p>
-                  <strong>Reasoning:</strong> The subject of the table makes the
-                  reason for the setup easy to understand. Things easier to
-                  understand are easier to trust.
-                </p>
-                <p>
-                  <strong>Tradeoff:</strong> This increased development scope,
-                  but separate tables cut scanning effort, which matters at
-                  enterprise scale.
-                </p>
-                <p>
-                  <strong>How I made the case:</strong> I had to win over the PM
-                  and the lead engineer. I used data from the original study and
-                  my interviews with Onboarding Managers, and kept pointing to
-                  how many users complained the table was hard to use. The OMs’
-                  reaction is what changed their minds.
-                </p>
-                <p>
-                  <strong>Buy-in:</strong> Some developers were unhappy about the
-                  extra scope, but the lead engineer agreed it was a much better
-                  design and helped advocate for it.
-                </p>
+              <p class="measure">
+                During systems mapping, I discovered what the problem with the
+                bloated table was. Two types of content with different
+                subjects were squeezed into one table.
+              </p>
+              <!-- TODO(Alissa): check the copy in these two cards -->
+              <div class="bento">
+                <div class="card card--static card--dimmed col-span-6">
+                  <p class="eyebrow">The PM’s plan</p>
+                  <h3 class="card__title">Add columns and filters to the existing table</h3>
+                </div>
+                <div class="card card--static card--featured col-span-6">
+                  <p class="eyebrow">First design proposal</p>
+                  <h3 class="card__title">Each subject in its own table</h3>
+                </div>
               </div>
+              <ul class="columns">
+                <li class="columns__item">
+                  <h3 class="columns__title">Reasoning</h3>
+                  <p>
+                    The subject of the table makes the reason for the setup
+                    easy to understand. Things easier to understand are easier
+                    to trust.
+                  </p>
+                </li>
+                <li class="columns__item">
+                  <h3 class="columns__title">Tradeoff</h3>
+                  <p>
+                    This increased development scope, but separate tables cut
+                    scanning effort, which matters at enterprise scale.
+                  </p>
+                </li>
+                <li class="columns__item">
+                  <h3 class="columns__title">How I made the case</h3>
+                  <p>
+                    I had to win over the PM and the lead engineer. I used data
+                    from the original study and my interviews with Onboarding
+                    Managers, and kept pointing to how many users complained the
+                    table was hard to use. The OMs’ reaction is what changed
+                    their minds.
+                  </p>
+                </li>
+                <li class="columns__item">
+                  <h3 class="columns__title">Buy-in</h3>
+                  <p>
+                    Some developers were unhappy about the extra scope, but the
+                    lead engineer agreed it was a much better design and helped
+                    advocate for it.
+                  </p>
+                </li>
+              </ul>
               <!-- TODO(Alissa): 006-one-table-vs-two.png -->
               <figure class="figure">
                 <div class="card__media card__media--placeholder" aria-hidden="true"></div>
                 <figcaption class="figure__caption">One table vs. two.</figcaption>
               </figure>
-              <aside class="callout measure">
+              <!-- TODO(Alissa): refined copy for this callout is coming -->
+              <aside class="callout callout--card">
                 <p class="callout__title">Validated</p>
                 <p class="callout__body">
                   Validated by concept testing with internal Onboarding Managers.
@@ -366,29 +398,7 @@
                 <p class="eyebrow">01 Simplifying the table interactions</p>
                 <h2 id="simplifying-heading" class="text-h2 measure">New design = half the columns</h2>
               </div>
-              <div class="bento">
-                <div class="stack col-span-5 self-center">
-                  <p>
-                    <strong>Hypothesis:</strong> Very few columns in the old
-                    recommendation interface actually helped anyone make a
-                    decision.
-                  </p>
-                  <p>
-                    <strong>User research task:</strong> I interviewed internal
-                    Onboarding Managers and had them rank the columns by
-                    importance.
-                  </p>
-                  <ul class="list">
-                    <li>Lower-value data added noise without improving decision-making</li>
-                    <li>Only the high-ranking columns made it into the new design.</li>
-                  </ul>
-                  <p><strong>Result:</strong> Cut the table from 8 columns to 4.</p>
-                  <p>
-                    <strong>Other improvement:</strong> Moved actions (assign,
-                    remove) out of a 3 dots menu
-                  </p>
-                </div>
-                <figure class="figure col-span-7 self-center">
+                <figure class="figure">
                   <div class="card__media card__media--fit">
                     <video
                       class="card__image"
@@ -407,7 +417,34 @@
                     </video>
                   </div>
                 </figure>
-              </div>
+              <ul class="columns">
+                <li class="columns__item columns__item--featured">
+                  <h3 class="columns__title">Hypothesis</h3>
+                  <p>
+                    Very few columns in the old recommendation interface
+                    actually helped anyone make a decision.
+                  </p>
+                </li>
+                <li class="columns__item">
+                  <h3 class="columns__title">User research task</h3>
+                  <p>
+                    I interviewed internal Onboarding Managers and had them rank
+                    the columns by importance.
+                  </p>
+                  <ul class="list list--accent">
+                    <li>Lower-value data added noise without improving decision-making</li>
+                    <li>Only the high-ranking columns made it into the new design.</li>
+                  </ul>
+                </li>
+                <li class="columns__item">
+                  <h3 class="columns__title">Result</h3>
+                  <p>Cut the table from 8 columns to 4.</p>
+                </li>
+                <li class="columns__item">
+                  <h3 class="columns__title">Other improvement</h3>
+                  <p>Moved actions (assign, remove) out of a 3 dots menu</p>
+                </li>
+              </ul>
             </section>
 
             <!-- 02 -->
@@ -416,8 +453,11 @@
                 <p class="eyebrow">02 Contextual guidance</p>
                 <h2 id="guidance-heading" class="text-h2 measure">New stacked layout keeps users informed</h2>
               </div>
-              <div class="bento">
-                <figure class="figure col-span-7 self-center">
+              <div class="stack stack--tight measure">
+                <p><strong>Problem:</strong> The old feature gave admins a table and no context.</p>
+                <p><strong>Solution:</strong> Contextual guidance</p>
+              </div>
+                <figure class="figure">
                   <div class="card__media card__media--fit">
                     <video
                       class="card__image"
@@ -436,34 +476,48 @@
                     </video>
                   </div>
                 </figure>
-                <div class="stack col-span-5 self-center">
-                  <p><strong>Problem:</strong> The old feature gave admins a table and no context.</p>
-                  <p><strong>The context I added:</strong></p>
-                  <ul class="list">
-                    <li>
-                      <strong>Banner:</strong> where the recommendations came from
-                      (onboarding, a scheduled refresh, or a change the admin made)
-                    </li>
-                    <li>
-                      <strong>Status Bar:</strong> what the admin needs to do
-                      (optional, review required, partial review)
-                    </li>
-                  </ul>
-                  <p>
-                    <strong>Every state covered:</strong> complete, partial,
-                    loading, failed and no results, so admins always know what’s
-                    ready and what’s coming.
-                  </p>
-                  <p>
-                    <strong>Why stacked, not tabs:</strong> Tabs hide information
-                    on other pages, and users already found the setup hard to use.
-                  </p>
-                  <p>
-                    <strong>Payoff:</strong> The layout stays the same in every
-                    state. Only the banner and status bar change.
-                  </p>
-                </div>
+              <div class="stack stack--tight">
+                <p><strong>The context I added:</strong></p>
+                <ul class="columns">
+                  <li class="columns__item">
+                    <h3 class="columns__title">Banner</h3>
+                    <p>
+                      Where the recommendations came from (onboarding, a
+                      scheduled refresh, or a change the admin made)
+                    </p>
+                  </li>
+                  <li class="columns__item">
+                    <h3 class="columns__title">Status Bar</h3>
+                    <p>
+                      What the admin needs to do (optional, review required,
+                      partial review)
+                    </p>
+                  </li>
+                </ul>
               </div>
+              <ul class="columns columns--3">
+                <li class="columns__item">
+                  <h3 class="columns__title">Every state covered</h3>
+                  <p>
+                    Complete, partial, loading, failed and no results, so admins
+                    always know what’s ready and what’s coming.
+                  </p>
+                </li>
+                <li class="columns__item">
+                  <h3 class="columns__title">Why stacked, not tabs</h3>
+                  <p>
+                    Tabs hide information on other pages, and users already
+                    found the setup hard to use.
+                  </p>
+                </li>
+                <li class="columns__item">
+                  <h3 class="columns__title">Payoff</h3>
+                  <p>
+                    The layout stays the same in every state. Only the banner
+                    and status bar change.
+                  </p>
+                </li>
+              </ul>
             </section>
 
             <!-- 03 -->
@@ -472,23 +526,30 @@
                 <p class="eyebrow">03 A technical hurdle, just before handoff</p>
                 <h2 id="removal-heading" class="text-h2 measure">One topic, many places</h2>
               </div>
-              <div class="stack measure">
-                <p>
-                  <strong>New requirement:</strong> A topic could belong to more
-                  than one category, so removing it in one place could affect the
-                  others.
-                </p>
-                <p>
-                  <strong>My approach:</strong> Removal has important decisions,
-                  so I gave it a dialog with transparent choices: remove it from
-                  one category, or from everywhere.
-                </p>
-                <p>
-                  <strong>Result:</strong> Clear choices and a confirmation
-                  toast, so removal was designed on purpose, not as an
-                  afterthought.
-                </p>
-              </div>
+              <ul class="columns columns--3">
+                <li class="columns__item">
+                  <h3 class="columns__title">New requirement</h3>
+                  <p>
+                    A topic could belong to more than one category, so removing
+                    it in one place could affect the others.
+                  </p>
+                </li>
+                <li class="columns__item">
+                  <h3 class="columns__title">My approach</h3>
+                  <p>
+                    Removal has important decisions, so I gave it a dialog with
+                    transparent choices: remove it from one category, or from
+                    everywhere.
+                  </p>
+                </li>
+                <li class="columns__item">
+                  <h3 class="columns__title">Result</h3>
+                  <p>
+                    Clear choices and a confirmation toast, so removal was
+                    designed on purpose, not as an afterthought.
+                  </p>
+                </li>
+              </ul>
               <figure class="figure">
                 <div class="card__media card__media--fit">
                     <video
@@ -543,21 +604,39 @@
                   than screens.
                 </h2>
               </div>
-              <p class="measure">
-                I worked closely with the lead engineer to pressure-test the
-                design in Claude Code, and we filled in the gaps together. That
-                made the design sturdier before it reached development.
-              </p>
-              <div class="stack stack--tight measure">
-                <h3 class="eyebrow">Ask me about</h3>
-                <ul class="list">
-                  <li>The engineer who said the new design looked the same as the old one</li>
-                  <li>How I mapped every removal scenario before handoff</li>
-                </ul>
+              <div class="bento">
+                <div class="card card--static col-span-6">
+                  <span class="icon-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5 10.5 15.5M15.5 7.5 13.5 15.5M9 6h6"/></svg>
+                  </span>
+                  <!-- TODO(Alissa): draft title, check the copy -->
+                  <h3 class="card__title">Pressure-tested with engineering</h3>
+                  <p class="card__body">
+                    I worked closely with the lead engineer to pressure-test the
+                    design in Claude Code, and we filled in the gaps together.
+                    That made the design sturdier before it reached development.
+                  </p>
+                </div>
+                <div class="card card--static col-span-6">
+                  <span class="icon-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
+                  </span>
+                  <h3 class="card__title">Ask me about</h3>
+                  <ul class="list list--accent">
+                    <li>The engineer who said the new design looked the same as the old one</li>
+                    <li>How I mapped every removal scenario before handoff</li>
+                  </ul>
+                </div>
               </div>
               <hr class="divider" />
-              <!-- TODO(Alissa): "Next case study" + its title, once the next one is on the site -->
-              <a class="button button--link" href="index.html#work">← Back to all work</a>
+              <nav class="case-footer" aria-label="More work">
+                <a class="button button--link case-footer__back" href="index.html#work">← Back to all work</a>
+                <!-- TODO(Alissa): point at the Agentic app prototyping page once it exists -->
+                <a class="case-footer__next" href="#">
+                  <span class="eyebrow">Next case study</span>
+                  <span class="case-footer__title">Agentic app <span class="text-nowrap">prototyping<span class="case-footer__arrow" aria-hidden="true">→</span></span></span>
+                </a>
+              </nav>
             </section>
           </div>
         </div>

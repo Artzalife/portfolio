@@ -6,6 +6,7 @@
 
 .section-nav {
   position: sticky;
+  z-index: var(--z-raised); /* stays above full-bleed bands (.section-band) */
   inset-block-start: var(--space-stack-loose);
   align-self: start;
 }
@@ -21,6 +22,37 @@
 
 /* Hidden on narrow screens: the article reads top to bottom.
    48em = --layout-breakpoint-stack (semantic.css). */
+/* Guide line: one fine rule from the first item to the last. The section
+   being read gets a dot on the line and the accent colour; the rest step
+   back to secondary text. */
+.section-nav__list {
+  border-inline-start: var(--border-width-1) solid var(--color-border-subtle);
+}
+
+.section-nav__list .site-nav__link {
+  position: relative;
+  display: block;
+  padding-block: var(--space-3xs);
+  padding-inline-start: var(--space-s);
+  color: var(--color-text-secondary);
+}
+
+.section-nav__list .site-nav__link[aria-current]:not([aria-current="false"]) {
+  color: var(--color-text-accent);
+}
+
+.section-nav__list .site-nav__link[aria-current]:not([aria-current="false"])::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: calc((var(--space-2xs) + var(--border-width-1)) / -2);
+  width: var(--space-2xs);
+  height: var(--space-2xs);
+  border-radius: var(--radius-scale-pill);
+  background-color: var(--color-text-accent);
+  transform: translateY(-50%);
+}
+
 @media (width < 48em) {
   .section-nav {
     display: none;
