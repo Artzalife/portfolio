@@ -6,7 +6,7 @@
     <title>AI Recommendations — Alissa</title>
     <meta
       name="description"
-      content="Case study: replacing a manual enterprise admin onboarding setup with AI recommendations. Lead UX Designer, shipped."
+      content="Case study: replacing a manual enterprise admin onboarding setup with AI recommendations. Lead UX Designer, handed off."
     />
     <link rel="icon" type="image/png" href="assets/images/brand/favicon-playful.png" />
     <script>
@@ -132,7 +132,8 @@
               manual, days-long configuration into AI-automated onboarding.
             </p>
           </div>
-          <dl class="facts case-header__facts">
+          <div class="case-header__facts stack stack--tight">
+          <dl class="facts">
             <div class="facts__row">
               <dt class="facts__label">Role</dt>
               <dd class="facts__value">Lead UX Designer</dd>
@@ -151,9 +152,14 @@
             </div>
             <div class="facts__row">
               <dt class="facts__label">Status</dt>
-              <dd class="facts__value">Shipped</dd>
+              <dd class="facts__value">Handed off</dd>
             </div>
           </dl>
+          <p class="text-small">
+            The company name and confidential details have been left out. The
+            UI was recreated with a fictional brand.
+          </p>
+          </div>
         </header>
       </section>
 
@@ -171,10 +177,6 @@
             />
           </div>
           </div>
-          <figcaption class="figure__caption">
-            The company name and confidential details have been left out. The
-            UI was recreated with a fictional brand.
-          </figcaption>
         </figure>
       </div>
       </div>
@@ -186,6 +188,7 @@
               <ul class="section-nav__list">
                 <li><a class="site-nav__link" href="#results">Results</a></li>
                 <li><a class="site-nav__link" href="#tools">Tools</a></li>
+                <li><a class="site-nav__link" href="#research">User research</a></li>
                 <li><a class="site-nav__link" href="#problem">The problem</a></li>
                 <li><a class="site-nav__link" href="#shift">The shift</a></li>
                 <li><a class="site-nav__link" href="#simplifying">01 Simplifying the table</a></li>
@@ -225,11 +228,6 @@
                   </p>
                 </div>
               </div>
-              <p class="measure">
-                It made onboarding faster for the company’s largest customers,
-                and it was the company’s first AI-powered setup experience. I
-                left before post-launch data was available.
-              </p>
             </section>
 
             <!-- Tools -->
@@ -256,34 +254,10 @@
               </ul>
             </section>
 
-            <!-- The problem -->
-            <section class="article__section" id="problem" aria-labelledby="problem-heading">
+            <!-- User research -->
+            <section class="article__section section-band" id="research" aria-labelledby="research-heading">
               <div class="stack stack--tight">
-                <p class="eyebrow">The problem</p>
-                <h2 id="problem-heading" class="text-h2 measure">
-                  Admins were handed thousands of topics and told to choose.
-                </h2>
-              </div>
-              <p class="measure">An important feature had a manual onboarding setup with no guidance.</p>
-                <figure class="figure">
-                  <div class="card__media card__media--fit">
-                    <img
-                      class="card__image"
-                      src="assets/images/ai-recommendations/005-before-manual-search.png"
-                      alt="The old setup: a flat table of 2,418 topics with a search box and checkboxes, and no guidance on what to choose."
-                      width="4000"
-                      height="2060"
-                      loading="lazy"
-                    />
-                  </div>
-                  <figcaption class="figure__caption">
-                    <strong>Before</strong> (demo account): thousands of topics
-                    in a flat list, with no guidance on what to choose.
-                  </figcaption>
-                </figure>
-              <div class="section-band">
-              <div class="stack stack--tight">
-                <p class="eyebrow">User Research</p>
+                <h2 id="research-heading" class="eyebrow">User Research</h2>
                 <p><strong>Months of shadowing enterprise admins showed:</strong></p>
                 <ul class="columns columns--3">
                   <li class="columns__item">
@@ -308,12 +282,42 @@
                 </blockquote>
                 <figcaption class="quote__cite">— Admin, onboarding study</figcaption>
               </figure>
+            </section>
+
+            <!-- The problem -->
+            <section class="article__section" id="problem" aria-labelledby="problem-heading">
+              <div class="stack stack--tight">
+                <p class="eyebrow">The problem</p>
+                <h2 id="problem-heading" class="text-h2 measure">
+                  Admins were handed thousands of topics and told to choose.
+                </h2>
               </div>
-              <div class="stack stack--tight measure">
+              <p class="measure">An important feature had a manual onboarding setup with no guidance.</p>
+                <figure class="figure">
+                  <div class="card__media card__media--fit">
+                    <img
+                      class="card__image"
+                      src="assets/images/ai-recommendations/005-before-skeleton.png"
+                      alt="The old setup, with details redacted: one long, flat list of 2,418 topics with checkboxes and a search bar, and no filters or guidance."
+                      width="3200"
+                      height="1720"
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption class="figure__caption">
+                    <strong>Before:</strong> thousands of topics
+                    in a flat list, with no guidance on what to choose.
+                  </figcaption>
+                </figure>
+              <div class="stack">
                 <h3 class="text-h3">Key constraints</h3>
-                <ul class="list list--accent">
-                  <li>Scalable onboarding for enterprise admins</li>
-                  <li>Design for complex, multi-state recommendation flows</li>
+                <ul class="bento" role="list">
+                  <li class="card card--static card--subtle col-span-6">
+                    <p class="card__body">Scalable onboarding for enterprise admins</p>
+                  </li>
+                  <li class="card card--static card--subtle col-span-6">
+                    <p class="card__body">Design for complex, multi-state recommendation flows</p>
+                  </li>
                 </ul>
               </div>
             </section>
@@ -332,12 +336,7 @@
                 bloated table was. Two types of content with different
                 subjects were squeezed into one table.
               </p>
-              <!-- TODO(Alissa): check the copy in these two cards -->
               <div class="bento">
-                <div class="card card--static card--dimmed col-span-6">
-                  <p class="eyebrow">The PM’s plan</p>
-                  <h3 class="card__title">Add columns and filters to the existing table</h3>
-                </div>
                 <div class="card card--static card--featured col-span-6">
                   <p class="eyebrow">First design proposal</p>
                   <h3 class="card__title">Each subject in its own table</h3>
@@ -441,7 +440,7 @@
                   <p>Cut the table from 8 columns to 4.</p>
                 </li>
                 <li class="columns__item">
-                  <h3 class="columns__title">Other improvement</h3>
+                  <h3 class="columns__title">Additional improvement</h3>
                   <p>Moved actions (assign, remove) out of a 3 dots menu</p>
                 </li>
               </ul>
@@ -478,7 +477,7 @@
                 </figure>
               <div class="stack stack--tight">
                 <p><strong>The context I added:</strong></p>
-                <ul class="columns">
+                <ul class="columns columns--lead">
                   <li class="columns__item">
                     <h3 class="columns__title">Banner</h3>
                     <p>

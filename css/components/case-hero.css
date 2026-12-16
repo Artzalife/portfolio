@@ -1,8 +1,8 @@
 /* ==========================================================================
    CASE HERO — a full-bleed colour band behind the case study's hero image
-   The band starts above the image and stops short of its bottom edge, so
-   the screen hangs off the colour onto the page. Wrap only the media in
-   .case-hero__stage, so a caption never stretches the band.
+   The band starts above the image, and the image is cut off flat where the
+   band ends (the bottom --case-hero-crop of the frame is hidden), like a
+   screen sitting on the band's edge. Wrap only the media in .case-hero__stage.
    Colour: --case-hero-bg (the accent colour in each theme).
    ========================================================================== */
 
@@ -14,6 +14,14 @@
 .case-hero__stage {
   position: relative;
   isolation: isolate;
+  display: flow-root; /* keeps the media's negative margin inside, so the stage is shorter */
+  /* Clip only the bottom edge: the band still reaches up and out */
+  clip-path: inset(calc(var(--case-hero-band-top) * -1) -100vmax 0 -100vmax);
+}
+
+/* Pull the stage's bottom up by the crop amount; the rest is clipped */
+.case-hero__stage > .card__media {
+  margin-block-end: calc(var(--case-hero-crop) * -1);
 }
 
 .case-hero__stage::before {
@@ -21,7 +29,7 @@
   position: absolute;
   z-index: -1;
   inset-block-start: calc(var(--case-hero-band-top) * -1);
-  inset-block-end: var(--case-hero-overhang);
+  inset-block-end: 0;
   /* Full bleed from inside the container */
   inset-inline: calc(50% - 50vw);
   background-color: var(--case-hero-bg);

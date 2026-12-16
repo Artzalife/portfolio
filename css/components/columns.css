@@ -42,6 +42,13 @@
   color: var(--color-text-secondary);
 }
 
+/* Lead: a thicker rule above, for the row that sits higher in the
+   hierarchy than the columns around it (e.g. "The context I added"). */
+.columns--lead > .columns__item {
+  border-block-start-width: var(--border-width-3);
+  border-block-start-color: var(--color-border-strong);
+}
+
 /* Featured: the one point that matters most in a row (e.g. the hypothesis).
    Takes the featured card surface: accent border on glass in Playful, an
    accent rule in Classy. Values from --card-* and --card-featured-* tokens. */

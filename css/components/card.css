@@ -338,3 +338,26 @@
 .card--dimmed .card__title {
   color: var(--color-text-secondary);
 }
+
+/* Subtle: a quiet card for short supporting points (e.g. key constraints).
+   Playful: flat white surface, no glass, no shadow. Classy: a subtle top rule. */
+.card--subtle {
+  --card-bg: var(--card-subtle-bg);
+  --card-shadow: none;
+  --card-backdrop-filter: none;
+  --card-divider: var(--card-subtle-divider);
+  --card-edge-width: 0;
+  padding-block: var(--card-subtle-padding-block);
+  padding-inline: var(--card-subtle-padding-inline);
+}
+
+.card--subtle .card__body {
+  color: var(--color-text-primary);
+}
+
+/* A list of cards in a .bento: no bullets, no indent */
+ul.bento {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

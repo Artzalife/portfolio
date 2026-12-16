@@ -73,7 +73,7 @@
 
   /* ---------- Case hero band (theme-invariant shape) ---------- */
   --case-hero-band-top: var(--space-2xl);  /* 64 — band showing above the image */
-  --case-hero-overhang: var(--space-4xl);  /* 120 — image hangs below the band */
+  --case-hero-crop: var(--space-4xl);  /* 120 — image bottom cut off at the band's edge */
 
   /* ---------- Section band (theme-invariant shape) ---------- */
   --section-band-padding-block: var(--space-2xl); /* 64 — inside the band, above + below */

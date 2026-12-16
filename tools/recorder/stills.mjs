@@ -20,6 +20,8 @@ const STILLS = [
   // Case study hero: skeleton screen inside the SalesSignal shell, cropped wide
   ["001-hero-skeleton.png", "hero-skeleton.html", 1600, { crop: ".app" }],
   ["005-before-manual-search.png", "manual-search.html", 2000],
+  // Case study before: the old flat topic list as a skeleton in the same shell
+  ["005-before-skeleton.png", "before-skeleton.html", 1600, { crop: ".app" }],
   // Skeleton animation stills (review frames before motion)
   ["anim-01-columns-still.png", "anim/01-columns.html", 1200],
   ["anim-02-guidance-still.png", "anim/02-guidance.html", 1200],

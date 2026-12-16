@@ -71,11 +71,10 @@
   transform: translateX(calc(var(--space-3xs) * -1));
 }
 
-/* ---------- Facts table: label | value on hairline rows ---------- */
+/* ---------- Facts table: label | value, a hairline under each row (none above the first) ---------- */
 
 .facts {
   margin: 0;
-  border-block-start: var(--border-width-1) solid var(--color-border-subtle);
 }
 
 .facts__row {

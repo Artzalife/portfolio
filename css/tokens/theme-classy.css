@@ -130,6 +130,10 @@
   --card-featured-divider: var(--border-width-2) solid var(--color-text-accent);
   --card-dimmed-border-width: var(--border-width-0);
   --card-dimmed-border-color: transparent;
+  --card-subtle-bg: transparent;
+  --card-subtle-divider: var(--border-width-1) solid var(--color-border-subtle);
+  --card-subtle-padding-block: var(--space-m);
+  --card-subtle-padding-inline: 0;
   --card-dimmed-divider: var(--border-width-1) solid var(--color-border-subtle);
 
   /* ======================= COMPONENT: button ======================= */

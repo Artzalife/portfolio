@@ -1,0 +1,18 @@
+/* Redacted SalesSignal shell for the case study stills (hero + before).
+   Frame: 1600 × 860, cut off below the fold. Grey bars stand in for the
+   nav labels (redact-shell.js swaps them in); the side nav is icons only. */
+body { width: 1600px; margin: 0; }
+.app { --sidebar-w: 84px; --topbar-h: 76px; --subnav-h: 68px; height: 860px; min-height: 0; overflow: hidden; }
+.app .icon { width: 24px; height: 24px; }
+.nav-item .icon { width: 22px; height: 22px; }
+
+.page { display: grid; gap: 20px; margin: 2px 20px 0 22px; padding: 24px 32px 0; background: var(--ss-white); border-radius: 8px 8px 0 0; }
+
+.topbar .bar, .subnav .bar { flex: none; }
+.global-search .bar { margin-left: 2px; }
+.subnav__title { display: flex; align-items: center; }
+.tab .bar { height: 10px; }
+.nav-item { padding: 14px 0; }
+.nav-item > span { display: none; }
+.avatar { color: transparent; }
+.sidebar__spacer ~ .nav-item { display: none; } /* bottom items fall below the crop */

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1600" />
+    <title>SalesSignal · Case study before (skeleton in the app shell)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="brand.css" />
+    <link rel="stylesheet" href="anim/skeleton.css" />
+    <link rel="stylesheet" href="skeleton-shell.css" />
+    <style>
+      /* Redacted "before" for the case study: the old setup as a skeleton.
+         At a glance: one long, flat list of topics, a search bar, and no
+         filters or guidance. Export: npm run stills -- 005-before-skeleton.png */
+      .toolbar { display: flex; align-items: center; gap: 24px; }
+      .toolbar__count { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+      .search {
+        margin-left: auto; width: 420px; height: 44px;
+        display: flex; align-items: center; gap: 10px; padding: 0 14px;
+        border: 1px solid var(--ss-border); border-radius: 8px; background: var(--ss-white);
+        font-size: 16px; color: var(--ss-gray-600);
+      }
+      .search .icon { width: 20px; height: 20px; color: var(--ss-gray-600); }
+
+      .list { border: 1px solid var(--ss-border); border-radius: 8px; overflow: hidden; }
+      .row { display: grid; grid-template-columns: 22px 2fr 1.4fr 0.6fr; gap: 28px; align-items: center; height: 48px; padding: 0 20px; border-bottom: 1px solid var(--ss-border); }
+      .row--head { height: 44px; background: var(--ss-gray-50); }
+      .row .num { justify-self: end; }
+      .checkbox { width: 18px; height: 18px; border-radius: 4px; border: 1.5px solid var(--ss-gray-400); background: var(--ss-white); box-sizing: border-box; }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header data-shell="topbar"></header>
+      <nav data-shell="sidebar" data-active="topics" aria-label="Main"></nav>
+
+      <div class="subnav">
+        <span class="subnav__title">Buyer Topics</span>
+        <div class="tabs">
+          <span class="tab">Recommendations</span>
+          <span class="tab is-active">My topics</span>
+          <span class="tab">Topic Groups</span>
+        </div>
+      </div>
+
+      <main class="main">
+        <div class="page">
+          <div class="toolbar">
+            <span class="toolbar__count">2,418 topics</span>
+            <span class="search"><svg class="icon"><use href="icons.svg#search" /></svg>Search topics</span>
+          </div>
+          <div class="list" id="list"></div>
+        </div>
+      </main>
+    </div>
+    <script src="shell.js"></script>
+    <script src="redact-shell.js"></script>
+    <script>
+      const bar = (w, mod = "") => `<span class="bar${mod}" style="--bw:${w}"></span>`;
+      const head = `<div class="row row--head"><span class="checkbox"></span>${bar("70px", " bar--head")}${bar("80px", " bar--head")}<span class="num">${bar("60px", " bar--head")}</span></div>`;
+      const topics = [62, 48, 70, 55, 40, 66, 52, 74, 45, 58, 68, 50, 60, 44, 72, 54];
+      const cats = [50, 64, 44, 58, 70, 40, 62, 48, 56, 66, 42, 60, 52, 46, 58, 64];
+      const nums = [46, 30, 52, 60, 24, 40, 58, 34, 44, 50, 28, 54, 36, 48, 42, 32];
+      document.getElementById("list").innerHTML =
+        head +
+        topics
+          .map((t, i) => `<div class="row"><span class="checkbox"></span>${bar(t + "%")}${bar(cats[i] + "%", " bar--light")}<span class="num">${bar(nums[i] + "px", " bar--sm bar--light")}</span></div>`)
+          .join("");
+    </script>
+  </body>
+</html>
