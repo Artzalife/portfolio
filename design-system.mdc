@@ -27,6 +27,8 @@ css/
 js/
   theme.js                    theme switcher
   nav.js                      phone Menu toggle for the site nav
+  article.js                  case study section nav + on-screen video playback
+  screen-tabs.js              tabs and scroll hint for .screen-tabs
 ```
 Load CSS in this order: primitives → semantic → theme-classy → theme-playful → base → layout → components.
 
@@ -66,6 +68,14 @@ Naming pattern: `--{category}-{role}-{variant}-{state}`
 - **Classy:** the same cards with `--card-bg: transparent`, radius 0, no shadow, `--card-backdrop-filter: none`, `--card-edge-width: 0`, and a top rule via `--card-divider`. Same DOM, same grid areas. `--background-page` equals solid `--color-bg-page`.
 - Alternate fills with `.card--alt`, which uses `--card-bg-alt`.
 - Decorations (clouds, bubbles, sketches) are `aria-hidden="true"` elements styled with `display: var(--decor-display)` and colors like `--decor-cloud-color`.
+
+## Card roles (pick one of these; don't invent a new card look)
+Every card-like box on a page is one of these four. They differ in role, not in surface: the first three share the glass card (Playful) / editorial card (Classy).
+1. **Card** (`.card`, `.card--static` when it isn't a link): the default for any standalone item. Project cards, stat cards, takeaway cards.
+2. **Subtle card** (`.card--subtle`): a card with no title, one short line of body text. For supporting points side by side, e.g. key constraints.
+3. **Featured card** (`.columns__item--featured`, inside `.columns`): the card surface plus the accent border, with an accent title over larger body text (`--card-featured-*` tokens). The one point that matters most in a group; at most one per group, e.g. the design proposal or the hypothesis.
+4. **Callout** (`.callout`, roomier `.callout--card`): tinted with a dotted border. A statement that isn't a peer of the content around it, e.g. a validation note. One per case study at most.
+- Short related points without a card's weight use `.columns` (a rule above each point), not a card.
 
 ## Brand mark
 The AM scribble logo is the nav home link (`.brand-mark`, `aria-label="Alissa, home"` on the link). The artwork is split into five alpha masks in `assets/images/brand/am-mark-{ink-1…4,letters}.png`, and each layer is filled with `--brand-mark-ink-1…4` / `--brand-mark-letters` from the theme files, so the logo recolours with the theme. `am-mark-original.png` is the source. The browser tab icon uses `favicon-{theme}.png`, which bakes in the same colours; `js/theme.js` and the inline `<head>` script swap it. If you change a `--brand-mark-*` token, regenerate the matching favicon.
@@ -107,30 +117,30 @@ The AM scribble logo is the nav home link (`.brand-mark`, `aria-label="Alissa, h
 8. Card: subtle thumbnail (article / speaking) — A subtle (horizontal, paired with case A)
 9. Case study header (`case-header.css`): breadcrumb, display title + lede (span 7), `.facts` table on hairline rows (span 5) — modelled on the "Building design at AutoNation" reference
 10. Quote (`quote.css`): statement-size pull quote from the quote tokens
-11. Callout (`callout.css`): subtle and loud, from the callout tokens
+11. Callout (`callout.css`): a tinted side note, and the roomier `.callout--card`, from the callout tokens
 12. Bento grid layout
 
 ## Article components (case study pages)
 - `.article` (layout.css): 12-col grid, `.article__nav` (span 3) + `.article__body` (span 9); `.article__section` spaced by `--space-article-section`. Text stays in `.measure`; editorial rows use `.bento` spans (5 + 7, 6 + 6) with `.self-center`.
 - `.section-nav` (section-nav.css): sticky; links reuse `.site-nav__link`; `js/article.js` sets `aria-current="location"`. Hidden below 48em.
 - `.figure` (figure.css): the card's `.card__media--fit` frame + `.figure__caption`; `.card__media--placeholder` inside a figure is 16 / 9.
+- `.screen-tabs` (screen-tabs.css + `js/screen-tabs.js`): several full-page screens in one fit frame, picked by tab (`role="tablist"`, arrow keys). Each `.screen-tabs__panel` holds `.card__media--fit > .screen-tabs__frame[tabindex=0] > img`, a `.screen-tabs__hint` ("Scroll to see the full page") and a `.figure__caption`. The reader scrolls the frame; nothing moves on its own. The frame is shorter than the viewport (`--screen-frame-height`) so page scroll still works; a bottom fade (`--screen-frame-fade`) and the hint go once they scroll, and neither shows when the page already fits. Use it for a final design shown as whole pages; use a plain `.figure` for one screen.
 - Animations: `<video class="card__image" data-autoplay muted loop playsinline poster="…still.png">` inside the fit frame; `js/article.js` plays them only while on screen and never with reduced motion.
-- Stat cards: `.card.card--static` + `.card__stat` (no hover lift).
-- `.tool-list` (tool-list.css): logo tile in bg-thumb, name, use.
+- Stat cards: `.card.card--static` + `.card__stat` (no hover lift). In a row, use `.bento.bento--stats` so every body starts on one line (subgrid, 48em and up).
+- `.tool-list` (tool-list.css): 2:1 logo tile in bg-thumb, name, use. `img.tool__logo`; add `--fill` when the file has its own background (cover, no padding), or `--surface` to put a transparent logo on a white tile. Files live in `assets/images/tool-logos/`, trimmed to 2:1 from the originals in `assets/images/Logos/`.
 - `.list` (base.css): bulleted list in body text.
 - Below 48em every grid (`.grid`, `.bento`, `.article`, `.case-header`) is one column: 11 column gaps would be wider than a phone.
-- `.case-hero` (case-hero.css): full-bleed band in `--case-hero-bg` (accent) behind the hero image; the image is cut off flat where the band ends (`--case-hero-crop`). Wrap only the media in `.case-hero__stage`. `.card__media--band` gives a homepage card frame the same colour.
+- `.case-hero` (case-hero.css): full-bleed band in `--case-hero-bg` (accent) behind the hero image; the image is cut off flat where the band ends (`--case-hero-crop`). Wrap only the media in `.case-hero__stage`.
 - `.columns` / `.columns--3` (columns.css): headed text columns on hairline rules (the theme's divider style). Put the image full width above or below so it stays big; one column below 48em.
-- Compare pair (card.css): `.card--dimmed` (current state) beside `.card--featured` (the idea), span 6 + 6; per-theme values in `--card-featured-*` / `--card-dimmed-*`.
 - `.icon-badge` (icon-badge.css): inline SVG in a `--icon-badge-bg` disc at the top of a takeaway card. Keep the section's own title above the cards.
 - `.columns--lead`: thicker rule in `--color-border-strong`, for the row higher in the hierarchy.
-- `.columns__item--featured`: lifts the one point that matters most (e.g. the hypothesis) with the featured card surface.
+- `.columns__item--featured`: lifts the one point that matters most (e.g. the hypothesis) with the featured card surface. Plain items in the same list take its top padding so the row lines up.
 - `.case-footer` (case-footer.css): quiet "← Back to all work" bottom left, loud next case study (eyebrow + h2 title + accent arrow) bottom right, one baseline.
 - `.breadcrumb`: "← Work / Page" in body type; the back link is secondary with an arrow, the current page primary.
 - `.list` bullets are filled discs in the accent colour (also when nested).
 - `.section-band` (section-band.css): full-bleed tint 2 (`--section-band-bg`) behind one part of a section, e.g. the user research, so it stands out without leaving its section. Eyebrow uses `--section-band-eyebrow` (one step darker, AA on the tint).
 - `.quote` text is set in the H3 style (heading face, H3 size); the quote marks keep the accent.
-- `.card--subtle` (card.css): quiet cards for short supporting points (key constraints), in a `ul.bento`; per-theme `--card-subtle-*`.
+- `.card--subtle` (card.css): a glass card with no title, just one short line of body text, for supporting points side by side (key constraints), in a `ul.bento`. Same surface as the default card; no tokens of its own.
 - Case study stills are skeletons in a redacted SalesSignal shell: `prototypes/ai-recommendations/skeleton-shell.css` + `redact-shell.js` (nav labels → grey bars; a tab with `data-keep` keeps its label). Export with `npm run stills` in tools/recorder.
 - `.callout--card`: roomier callout; one per case study at most. `.list--accent`: accent-colour bullets.
 - Section nav: one fine guide line first → last item; the current item gets a dot on the line + accent, the rest secondary. `--layout-article-column-gap` (64) sets the air between nav and body.

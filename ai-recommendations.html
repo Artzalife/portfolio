@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AI Recommendations — Alissa</title>
+    <title>AI recommendations — Alissa</title>
     <meta
       name="description"
       content="Case study: replacing a manual enterprise admin onboarding setup with AI recommendations. Lead UX Designer, handed off."
@@ -58,6 +58,7 @@
     <link rel="stylesheet" href="css/components/icon-badge.css" />
     <link rel="stylesheet" href="css/components/case-footer.css" />
     <link rel="stylesheet" href="css/components/section-band.css" />
+    <link rel="stylesheet" href="css/components/screen-tabs.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -121,7 +122,7 @@
           <div class="case-header__intro">
             <ol class="breadcrumb" aria-label="Breadcrumb">
               <li><a href="index.html#work"><span class="breadcrumb__arrow" aria-hidden="true">←</span>Work</a></li>
-              <li aria-current="page">AI Recommendations</li>
+              <li aria-current="page">AI recommendations</li>
             </ol>
             <h1 class="text-display">
               Replacing a manual admin onboarding setup with
@@ -140,7 +141,7 @@
             </div>
             <div class="facts__row">
               <dt class="facts__label">Team</dt>
-              <dd class="facts__value">PM + 5 Engineers</dd>
+              <dd class="facts__value">PM + 5 engineers</dd>
             </div>
             <div class="facts__row">
               <dt class="facts__label">Timeline</dt>
@@ -148,7 +149,7 @@
             </div>
             <div class="facts__row">
               <dt class="facts__label">Product</dt>
-              <dd class="facts__value">Enterprise B2B Admin</dd>
+              <dd class="facts__value">Enterprise B2B admin</dd>
             </div>
             <div class="facts__row">
               <dt class="facts__label">Status</dt>
@@ -193,8 +194,8 @@
                 <li><a class="site-nav__link" href="#shift">The shift</a></li>
                 <li><a class="site-nav__link" href="#simplifying">01 Simplifying the table</a></li>
                 <li><a class="site-nav__link" href="#guidance">02 Contextual guidance</a></li>
-                <li><a class="site-nav__link" href="#removal">03 One topic, many places</a></li>
-                <li><a class="site-nav__link" href="#final">Final design</a></li>
+                <li><a class="site-nav__link" href="#removal">03 Last technical hurdle</a></li>
+                <li><a class="site-nav__link" href="#final">The final design</a></li>
                 <li><a class="site-nav__link" href="#reflection">Reflection</a></li>
               </ul>
             </nav>
@@ -206,25 +207,28 @@
               <div class="stack stack--tight">
                 <p class="eyebrow">Results</p>
                 <h2 id="results-heading" class="text-h2 measure">
-                  Onboarding setup that used to take days became instant.
+                  Onboarding setup that used to take days became instant
                 </h2>
               </div>
-              <div class="bento">
+              <div class="bento bento--stats">
                 <div class="card card--static col-span-4">
                   <p class="card__stat">Days → minutes</p>
-                  <p class="card__body">to get set up</p>
-                </div>
-                <div class="card card--static col-span-4">
-                  <p class="card__stat">Day one</p>
                   <p class="card__body">
-                    AI recommendations are ready before the admin does anything
+                    Teams get full value on day one
                   </p>
                 </div>
                 <div class="card card--static col-span-4">
                   <p class="card__stat">Self-serve</p>
                   <p class="card__body">
-                    setup no longer depends on Customer Success walking each
+                    Setup no longer depends on Customer Success walking each
                     account through it
+                  </p>
+                </div>
+                <div class="card card--static col-span-4">
+                  <p class="card__stat">First to use L0/L1</p>
+                  <p class="card__body">
+                    The company’s new UI pattern for getting
+                    users started and growing them into experts
                   </p>
                 </div>
               </div>
@@ -233,23 +237,22 @@
             <!-- Tools -->
             <section class="article__section" id="tools" aria-labelledby="tools-heading">
               <h2 id="tools-heading" class="eyebrow">Tools</h2>
-              <!-- TODO(Alissa): tool logos (002, 003, 004, 013) go in each .tool__logo as an <img class="tool__logo"> -->
               <ul class="tool-list">
                 <li class="tool">
-                  <span class="tool__logo" aria-hidden="true"></span>
+                  <img class="tool__logo tool__logo--fill" src="assets/images/tool-logos/claude.png" alt="" loading="lazy" decoding="async" />
                   <span><span class="tool__name">Claude</span><span class="tool__use">Systems thinking, orchestration, edge cases</span></span>
                 </li>
                 <li class="tool">
-                  <span class="tool__logo" aria-hidden="true"></span>
+                  <img class="tool__logo tool__logo--fill" src="assets/images/tool-logos/stitch.png" alt="" loading="lazy" decoding="async" />
                   <span><span class="tool__name">Stitch by Google</span><span class="tool__use">Early design exploration</span></span>
                 </li>
                 <li class="tool">
-                  <span class="tool__logo" aria-hidden="true"></span>
+                  <img class="tool__logo tool__logo--fill" src="assets/images/tool-logos/claude-code.png" alt="" loading="lazy" decoding="async" />
                   <span><span class="tool__name">Claude Code</span><span class="tool__use">Prototyping, state testing, data logic</span></span>
                 </li>
                 <li class="tool">
-                  <span class="tool__logo" aria-hidden="true"></span>
-                  <span><span class="tool__name">Figma</span><span class="tool__use">High fidelity design, handoff, design system contributions</span></span>
+                  <img class="tool__logo tool__logo--surface" src="assets/images/tool-logos/figma.png" alt="" loading="lazy" decoding="async" />
+                  <span><span class="tool__name">Figma</span><span class="tool__use">High-fidelity design, handoff, design system contributions</span></span>
                 </li>
               </ul>
             </section>
@@ -257,20 +260,20 @@
             <!-- User research -->
             <section class="article__section section-band" id="research" aria-labelledby="research-heading">
               <div class="stack stack--tight">
-                <h2 id="research-heading" class="eyebrow">User Research</h2>
+                <h2 id="research-heading" class="eyebrow">User research</h2>
                 <p><strong>Months of shadowing enterprise admins showed:</strong></p>
                 <ul class="columns columns--3">
                   <li class="columns__item">
                     <h3 class="columns__title">No starting point</h3>
-                    <p>Admins didn’t know which topics mattered</p>
+                    <p>Admins didn’t know which topics mattered.</p>
                   </li>
                   <li class="columns__item">
                     <h3 class="columns__title">Hand-holding</h3>
-                    <p>Customer Success walked every account through it</p>
+                    <p>Customer Success walked every account through it.</p>
                   </li>
                   <li class="columns__item">
                     <h3 class="columns__title">Unused value</h3>
-                    <p>Customers underused their allotted topics</p>
+                    <p>Customers underused their allotted topics.</p>
                   </li>
                 </ul>
               </div>
@@ -289,7 +292,7 @@
               <div class="stack stack--tight">
                 <p class="eyebrow">The problem</p>
                 <h2 id="problem-heading" class="text-h2 measure">
-                  Admins were handed thousands of topics and told to choose.
+                  Admins were handed thousands of topics and told to choose
                 </h2>
               </div>
               <p class="measure">An important feature had a manual onboarding setup with no guidance.</p>
@@ -306,7 +309,7 @@
                   </div>
                   <figcaption class="figure__caption">
                     <strong>Before:</strong> thousands of topics
-                    in a flat list, with no guidance on what to choose.
+                    in a flat list, with no guidance on what to choose
                   </figcaption>
                 </figure>
               <div class="stack">
@@ -328,20 +331,20 @@
                 <p class="eyebrow">The shift</p>
                 <h2 id="shift-heading" class="text-h2 measure">
                   The PM wanted to add columns and filters to our existing
-                  table, I pushed for a simpler design.
+                  table, but I pushed for a simpler design
                 </h2>
               </div>
               <p class="measure">
-                During systems mapping, I discovered what the problem with the
-                bloated table was. Two types of content with different
-                subjects were squeezed into one table.
+                During systems mapping, I found the real problem with the
+                bloated table: two types of content, with different subjects,
+                were squeezed into one table.
               </p>
-              <div class="bento">
-                <div class="card card--static card--featured col-span-6">
-                  <p class="eyebrow">First design proposal</p>
-                  <h3 class="card__title">Each subject in its own table</h3>
-                </div>
-              </div>
+              <ul class="columns">
+                <li class="columns__item columns__item--featured">
+                  <h3 class="columns__title">First design proposal</h3>
+                  <p>Each subject in its own table</p>
+                </li>
+              </ul>
               <ul class="columns">
                 <li class="columns__item">
                   <h3 class="columns__title">Reasoning</h3>
@@ -377,10 +380,18 @@
                   </p>
                 </li>
               </ul>
-              <!-- TODO(Alissa): 006-one-table-vs-two.png -->
               <figure class="figure">
-                <div class="card__media card__media--placeholder" aria-hidden="true"></div>
-                <figcaption class="figure__caption">One table vs. two.</figcaption>
+                <div class="card__media card__media--fit">
+                  <img
+                    class="card__image"
+                    src="assets/images/ai-recommendations/006-one-table-vs-two.png"
+                    alt="Two skeleton layouts side by side, details redacted. Left, the PM’s plan: one table with six columns mixing both kinds of topics. Right, my proposal: two focused tables, one subject per table, Topics and Topics by category."
+                    width="3200"
+                    height="1216"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption class="figure__caption">One table vs. two</figcaption>
               </figure>
               <!-- TODO(Alissa): refined copy for this callout is coming -->
               <aside class="callout callout--card">
@@ -394,7 +405,7 @@
             <!-- 01 -->
             <section class="article__section" id="simplifying" aria-labelledby="simplifying-heading">
               <div class="stack stack--tight">
-                <p class="eyebrow">01 Simplifying the table interactions</p>
+                <p class="eyebrow">01 Simplifying the table</p>
                 <h2 id="simplifying-heading" class="text-h2 measure">New design = half the columns</h2>
               </div>
                 <figure class="figure">
@@ -432,16 +443,16 @@
                   </p>
                   <ul class="list list--accent">
                     <li>Lower-value data added noise without improving decision-making</li>
-                    <li>Only the high-ranking columns made it into the new design.</li>
+                    <li>Only the high-ranking columns made it into the new design</li>
                   </ul>
                 </li>
                 <li class="columns__item">
                   <h3 class="columns__title">Result</h3>
-                  <p>Cut the table from 8 columns to 4.</p>
+                  <p>Cut the table from 8 columns to 4</p>
                 </li>
                 <li class="columns__item">
                   <h3 class="columns__title">Additional improvement</h3>
-                  <p>Moved actions (assign, remove) out of a 3 dots menu</p>
+                  <p>Moved actions (assign, remove) out of a three-dot menu</p>
                 </li>
               </ul>
             </section>
@@ -486,7 +497,7 @@
                     </p>
                   </li>
                   <li class="columns__item">
-                    <h3 class="columns__title">Status Bar</h3>
+                    <h3 class="columns__title">Status bar</h3>
                     <p>
                       What the admin needs to do (optional, review required,
                       partial review)
@@ -522,8 +533,8 @@
             <!-- 03 -->
             <section class="article__section" id="removal" aria-labelledby="removal-heading">
               <div class="stack stack--tight">
-                <p class="eyebrow">03 A technical hurdle, just before handoff</p>
-                <h2 id="removal-heading" class="text-h2 measure">One topic, many places</h2>
+                <p class="eyebrow">03 Last technical hurdle</p>
+                <h2 id="removal-heading" class="text-h2 measure">Removing a topic safely, everywhere it appears</h2>
               </div>
               <ul class="columns columns--3">
                 <li class="columns__item">
@@ -536,7 +547,7 @@
                 <li class="columns__item">
                   <h3 class="columns__title">My approach</h3>
                   <p>
-                    Removal has important decisions, so I gave it a dialog with
+                    Removal involves important decisions, so I gave it a dialog with
                     transparent choices: remove it from one category, or from
                     everywhere.
                   </p>
@@ -573,34 +584,92 @@
             <!-- Final design -->
             <section class="article__section" id="final" aria-labelledby="final-heading">
               <div class="stack stack--tight">
-                <p class="eyebrow">The final shipped design</p>
-                <h2 id="final-heading" class="text-h2">Onboarding</h2>
+                <p class="eyebrow">The final design</p>
+                <h2 id="final-heading" class="text-h2">Recommendations that are ready on day one</h2>
+                <p class="measure">
+                  Admins no longer build their recommendations from scratch.
+                  They’re set up automatically during onboarding, and the page
+                  explains what happened and what’s optional. Everything from
+                  the earlier sections comes together here.
+                </p>
               </div>
-              <!-- TODO(Alissa): 011-final-general-topics.png and 012-final-categories.png -->
-              <div class="bento">
-                <figure class="figure col-span-6">
-                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
-                  <figcaption class="figure__caption">
-                    Recommendations are set up automatically. A snackbar nudge
-                    asks the admin to add context.
-                  </figcaption>
-                </figure>
-                <figure class="figure col-span-6">
-                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
-                  <figcaption class="figure__caption">
-                    Every category has its recommendations set up.
-                  </figcaption>
-                </figure>
-              </div>
+              <ul class="columns columns--3">
+                <li class="columns__item">
+                  <h3 class="columns__title">One subject per table</h3>
+                  <p>General topics and topics by category each get their own focused table</p>
+                </li>
+                <li class="columns__item">
+                  <h3 class="columns__title">Context up front</h3>
+                  <p>The banner says where recommendations came from, and the status bar marks review as optional</p>
+                </li>
+                <li class="columns__item">
+                  <h3 class="columns__title">Room to grow</h3>
+                  <p>A nudge invites admins to add context, so recommendations get sharper over time</p>
+                </li>
+              </ul>
+              <figure class="figure screen-tabs">
+                <div class="screen-tabs__list" role="tablist" aria-label="Final design screens">
+                  <button class="screen-tabs__tab" type="button" role="tab" id="final-tab-general" aria-controls="final-panel-general" aria-selected="true">General topics</button>
+                  <button class="screen-tabs__tab" type="button" role="tab" id="final-tab-categories" aria-controls="final-panel-categories" aria-selected="false" tabindex="-1">Categories</button>
+                </div>
+                <div
+                class="screen-tabs__panel"
+                id="final-panel-general"
+                role="tabpanel"
+                aria-labelledby="final-tab-general"
+                >
+                  <div class="card__media card__media--fit">
+                    <div class="screen-tabs__frame" tabindex="0" aria-label="General topics screen, scrollable">
+                      <img
+                      class="card__image"
+                      src="assets/images/ai-recommendations/011-final-general-topics.png"
+                      alt="The full final setup screen, details redacted: a You’re ready to go banner with 50 topics and 6 topic groups, a Ready to tailor your recommendations? nudge with an Add context button, the assigned topics table, topic group cards, an About your setup section and Advanced tools."
+                      width="3200"
+                      height="3826"
+                      loading="lazy"
+                    />
+                    </div>
+                  </div>
+                  <p class="screen-tabs__hint">Scroll to see the full page <span aria-hidden="true">↓</span></p>
+                  <p class="figure__caption">
+                  Recommendations are set up automatically. A nudge asks the
+                  admin to add context.
+                  </p>
+                </div>
+                <div
+                class="screen-tabs__panel"
+                id="final-panel-categories"
+                role="tabpanel"
+                aria-labelledby="final-tab-categories"
+                hidden
+                >
+                  <div class="card__media card__media--fit">
+                    <div class="screen-tabs__frame" tabindex="0" aria-label="Categories screen, scrollable">
+                      <img
+                      class="card__image"
+                      src="assets/images/ai-recommendations/012-final-categories.png"
+                      alt="The full final setup screen with categories, details redacted: 19 topics matched to categories, each row a category with its topic chips, then topic group cards, an About your setup section and Advanced tools."
+                      width="3200"
+                      height="3344"
+                      loading="lazy"
+                    />
+                    </div>
+                  </div>
+                  <p class="screen-tabs__hint">Scroll to see the full page <span aria-hidden="true">↓</span></p>
+                  <p class="figure__caption">
+                  Every category has its recommendations set up.
+                  </p>
+                </div>
+              </figure>
             </section>
 
             <!-- Reflection -->
             <section class="article__section" id="reflection" aria-labelledby="reflection-heading">
               <div class="stack stack--tight">
-                <p class="eyebrow">In reflection</p>
+                <p class="eyebrow">Reflection</p>
                 <h2 id="reflection-heading" class="text-statement measure">
                   This project improved my ability to think in systems rather
-                  than screens.
+                  than screens
                 </h2>
               </div>
               <div class="bento">
@@ -645,5 +714,6 @@
     <script src="js/theme.js"></script>
     <script src="js/nav.js"></script>
     <script src="js/article.js"></script>
+    <script src="js/screen-tabs.js"></script>
   </body>
 </html>

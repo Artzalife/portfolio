@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1600" />
+    <title>SalesSignal · Case study final: categories (skeleton)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="brand.css" />
+    <link rel="stylesheet" href="anim/skeleton.css" />
+    <link rel="stylesheet" href="skeleton-shell.css" />
+    <link rel="stylesheet" href="final-skeleton.css" />
+    <!-- Final design, categories: every category has its recommended topics
+         set up. Export: npm run stills -- 012-final-categories.png -->
+  </head>
+  <body>
+    <div class="app app--final">
+      <header data-shell="topbar"></header>
+      <nav data-shell="sidebar" data-active="topics" aria-label="Main"></nav>
+
+      <div class="subnav">
+        <span class="subnav__title">Buyer Topics</span>
+        <div class="tabs">
+          <span class="tab is-active" data-keep>Recommendations</span>
+          <span class="tab">My topics</span>
+          <span class="tab">Topic Groups</span>
+        </div>
+      </div>
+
+      <main class="main">
+        <div class="page">
+          <section class="banner">
+            <div class="banner__text">
+              <h1>You're ready to go</h1>
+              <p>We matched these to your categories and ranked them by signal strength.</p>
+            </div>
+            <div class="banner__stat"><span>Topics by category</span><b>19</b></div>
+            <div class="banner__stat"><span>Topic groups</span><b>6</b></div>
+          </section>
+
+          <section class="panel review">
+            <div class="review__head">
+              <div class="review__title"><span class="bar bar--dark" style="--bw: 220px"></span><span class="status-pill tag-blue">Optional</span></div>
+              <span class="bar bar--light" style="--bw: 360px"></span>
+            </div>
+
+            <div class="assigned">
+              <div class="assigned__head"><b>19/19 topics assigned</b><span>matched to your categories</span></div>
+              <div id="categories"></div>
+            </div>
+
+            <div class="assigned">
+              <div class="assigned__head"><b>6/6 topic groups assigned</b></div>
+              <div class="groups" id="groups"></div>
+            </div>
+          </section>
+
+          <div id="more" class="page-more"></div>
+        </div>
+      </main>
+    </div>
+    <script src="shell.js"></script>
+    <script src="redact-shell.js"></script>
+    <script src="final-skeleton.js"></script>
+    <script>
+      const cats = [90, 130, 120, 80, 140, 110, 100, 125];
+      const rows = [[110, 140], [150, 130, 70], [140, 150, 160], [110, 140, 170], [120, 100], [150, 130, 70], [140, 120], [100, 150, 120]];
+      const head = `<div class="row row--category row--cols">${bar(90, " bar--head")}${bar(20, " bar--head")}${bar(60, " bar--head")}<span></span><span></span></div>`;
+      document.getElementById("categories").innerHTML =
+        head +
+        cats
+          .map((c, i) => `<div class="row row--category">${bar(c, " bar--dark")}${bar(64, " bar--light")}${chips(rows[i])}${assign}${remove}</div>`)
+          .join("");
+      document.getElementById("groups").innerHTML = groups();
+      document.getElementById("more").outerHTML = aboutAndAdvanced();
+    </script>
+  </body>
+</html>

@@ -54,7 +54,6 @@
   --card-media-aspect-subtle: 16 / 9;
   /* Case A / subtle A: content | media (text left, media right) */
   --card-case-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  --card-subtle-columns: minmax(0, 1fr) minmax(0, 0.42fr);
 
   /* ---------- Layout ---------- */
   --layout-max-width: var(--size-container-default);
@@ -83,6 +82,10 @@
 
   /* ---------- Brand mark (theme-invariant size) ---------- */
   --brand-mark-size: var(--space-step-48);
+
+  /* ---------- Screen tabs frame (theme-invariant layout) ---------- */
+  --screen-frame-height: min(75svh, 45rem); /* shorter than the viewport */
+  --screen-frame-fade: var(--space-step-80);
 
   /* ---------- Focus (accessibility — same treatment everywhere) ---------- */
   --focus-ring-width: var(--border-width-3);

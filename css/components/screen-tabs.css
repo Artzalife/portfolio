@@ -1,0 +1,89 @@
+/* ==========================================================================
+   SCREEN TABS — one frame, several full-page screens, picked by tab
+   Each screen is a tall image in a frame the reader scrolls themselves.
+   A fade at the bottom edge and a hint under the frame say there is more;
+   both go once the reader scrolls. Nothing moves on its own.
+   Markup: figure.figure.screen-tabs > .screen-tabs__list (role=tablist)
+   + one .screen-tabs__panel (role=tabpanel) per screen, each holding
+   .card__media--fit > .screen-tabs__frame > img, the hint and a caption.
+   js/screen-tabs.js wires the tabs (click, arrow keys) and the hint.
+   ========================================================================== */
+
+.screen-tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-inline-default);
+}
+
+.screen-tabs__tab {
+  padding-block: var(--space-stack-tight);
+  padding-inline: var(--space-stack-default);
+  border: var(--border-width-1) solid var(--color-border-subtle);
+  border-radius: var(--radius-control);
+  background-color: transparent;
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-size-small);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-heading);
+  cursor: pointer;
+}
+
+.screen-tabs__tab[aria-selected="true"] {
+  border-color: var(--color-action-primary-bg);
+  background-color: var(--color-action-primary-bg);
+  color: var(--color-action-primary-text);
+}
+
+.screen-tabs__tab:focus-visible,
+.screen-tabs__frame:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.screen-tabs__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-tight);
+}
+
+/* Fill the width, like .figure > .card__media (the fit frame centres itself) */
+.screen-tabs__panel > .card__media {
+  align-self: stretch;
+}
+
+.screen-tabs__panel[hidden] {
+  display: none;
+}
+
+/* The scrolling window. Shorter than the viewport, so the page's own
+   scroll still works around it. */
+.screen-tabs__frame {
+  width: 100%;
+  max-height: var(--screen-frame-height);
+  overflow-y: auto;
+  border-radius: var(--card-media-fit-radius);
+  mask-image: linear-gradient(to bottom, black calc(100% - var(--screen-frame-fade)), transparent);
+}
+
+/* Fade goes at the end of the page, so the last row isn't hidden */
+.screen-tabs__frame.is-end {
+  mask-image: none;
+}
+
+.screen-tabs__frame > .card__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.screen-tabs__hint {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-size-small);
+  color: var(--color-text-secondary);
+}
+
+.screen-tabs__panel.is-scrolled .screen-tabs__hint {
+  visibility: hidden;
+}

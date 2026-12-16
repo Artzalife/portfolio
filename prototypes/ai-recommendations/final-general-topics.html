@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1600" />
+    <title>SalesSignal · Case study final: general topics (skeleton)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="brand.css" />
+    <link rel="stylesheet" href="anim/skeleton.css" />
+    <link rel="stylesheet" href="skeleton-shell.css" />
+    <link rel="stylesheet" href="final-skeleton.css" />
+    <!-- Final design, general topics: set up automatically from the company
+         profile, with a nudge to add context. Export: npm run stills -- 011-final-general-topics.png -->
+  </head>
+  <body>
+    <div class="app app--final">
+      <header data-shell="topbar"></header>
+      <nav data-shell="sidebar" data-active="topics" aria-label="Main"></nav>
+
+      <div class="subnav">
+        <span class="subnav__title">Buyer Topics</span>
+        <div class="tabs">
+          <span class="tab is-active" data-keep>Recommendations</span>
+          <span class="tab">My topics</span>
+          <span class="tab">Topic Groups</span>
+        </div>
+      </div>
+
+      <main class="main">
+        <div class="page">
+          <section class="banner">
+            <div class="banner__text">
+              <h1>You're ready to go</h1>
+              <p>We matched these to your company profile and ranked them by signal strength.</p>
+            </div>
+            <div class="banner__stat"><span>Topics</span><b>50</b></div>
+            <div class="banner__stat"><span>Topic groups</span><b>6</b></div>
+          </section>
+
+          <section class="panel review">
+            <div class="review__head">
+              <div class="review__title"><span class="bar bar--dark" style="--bw: 220px"></span><span class="status-pill tag-blue">Optional</span></div>
+              <span class="bar bar--light" style="--bw: 360px"></span>
+            </div>
+
+            <div class="nudge">
+              <div class="nudge__text">
+                <b>Ready to tailor your recommendations?</b>
+                <span class="bar bar--sm" style="--bw: 440px"></span>
+              </div>
+              <span class="nudge__btn"><svg class="icon"><use href="icons.svg#plus" /></svg>Add context</span>
+              <svg class="icon"><use href="icons.svg#x" /></svg>
+            </div>
+
+            <div class="assigned">
+              <div class="assigned__head"><b>50/50 topics assigned</b></div>
+              <div id="topics"></div>
+              <div class="pager"><span class="is-on"></span><span></span><span></span><span></span><span></span></div>
+            </div>
+
+            <div class="assigned">
+              <div class="assigned__head"><b>6/6 topic groups assigned</b></div>
+              <div class="groups" id="groups"></div>
+            </div>
+          </section>
+          <div id="more"></div>
+        </div>
+      </main>
+    </div>
+    <script src="shell.js"></script>
+    <script src="redact-shell.js"></script>
+    <script src="final-skeleton.js"></script>
+    <script>
+      const names = [130, 110, 150, 120, 140, 100, 135, 115, 125, 145];
+      const cats = [80, 90, 70, 90, 80, 70, 90, 80, 70, 90];
+      document.getElementById("topics").innerHTML = names
+        .map((n, i) => `<div class="row row--topic">${bar(n, " bar--dark")}<span><span class="chip-grey" style="--bw:${cats[i]}px"><span class="bar"></span></span></span><span class="trend">${bar(44)}</span>${assign}${remove}</div>`)
+        .join("");
+      document.getElementById("groups").innerHTML = groups();
+      document.getElementById("more").outerHTML = aboutAndAdvanced();
+    </script>
+  </body>
+</html>

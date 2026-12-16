@@ -22,6 +22,11 @@ const STILLS = [
   ["005-before-manual-search.png", "manual-search.html", 2000],
   // Case study before: the old flat topic list as a skeleton in the same shell
   ["005-before-skeleton.png", "before-skeleton.html", 1600, { crop: ".app" }],
+  // Case study: PM's one table vs the two-table proposal (no shell)
+  ["006-one-table-vs-two.png", "one-table-vs-two.html", 1600, { crop: ".artboard" }],
+  // Case study final design, skeletons in the shell
+  ["011-final-general-topics.png", "final-general-topics.html", 1600, { crop: ".app" }],
+  ["012-final-categories.png", "final-categories.html", 1600, { crop: ".app" }],
   // Skeleton animation stills (review frames before motion)
   ["anim-01-columns-still.png", "anim/01-columns.html", 1200],
   ["anim-02-guidance-still.png", "anim/02-guidance.html", 1200],

@@ -64,6 +64,12 @@
   box-shadow: var(--card-shadow);
 }
 
+/* Plain items beside a featured one take its top padding, so titles and
+   text line up across the row. */
+.columns:has(> .columns__item--featured) > .columns__item:not(.columns__item--featured) {
+  padding-block-start: var(--card-padding-block);
+}
+
 .columns__item--featured > .columns__title {
   color: var(--color-text-accent);
 }

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CALLOUT — a short boxed note. Subtle (side note) and loud (proof point).
+   CALLOUT — a short boxed note: a side note, or the roomier --card.
    From the callout tokens in the theme files.
    ========================================================================== */
 
@@ -27,19 +27,6 @@
 .callout__body {
   margin: 0;
   color: var(--color-text-primary);
-}
-
-.callout--loud {
-  background-color: var(--callout-loud-bg);
-  border: none;
-}
-
-.callout--loud .callout__title {
-  color: var(--callout-loud-accent);
-}
-
-.callout--loud .callout__body {
-  color: var(--callout-loud-text);
 }
 
 /* Card: a roomier callout for one statement that sets the pace of a

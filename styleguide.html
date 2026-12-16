@@ -46,6 +46,7 @@
     <link rel="stylesheet" href="css/components/case-header.css" />
     <link rel="stylesheet" href="css/components/section-nav.css" />
     <link rel="stylesheet" href="css/components/figure.css" />
+    <link rel="stylesheet" href="css/components/screen-tabs.css" />
     <link rel="stylesheet" href="css/components/quote.css" />
     <link rel="stylesheet" href="css/components/callout.css" />
     <link rel="stylesheet" href="css/components/tool-list.css" />
@@ -619,28 +620,6 @@
 
               <div class="sg-specimen">
                 <p class="sg-specimen__label">
-                  variation A · subtle · text left, media right
-                </p>
-                <article class="card card--subtle-a">
-                  <div class="card__content">
-                    <p class="card__meta">Speaking</p>
-                    <h3 class="card__title">Designing agents people trust</h3>
-                    <p class="card__body">
-                      A short talk on shipping AI surfaces inside existing
-                      workflows.
-                    </p>
-                    <div class="card__actions">
-                      <a class="button button--link" href="#subtle-a"
-                        >Read article →</a
-                      >
-                    </div>
-                  </div>
-                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
-                </article>
-              </div>
-
-              <div class="sg-specimen">
-                <p class="sg-specimen__label">
                   variation B · case study · vertical flush media-top
                 </p>
                 <div class="sg-row sg-row--cards">
@@ -879,6 +858,43 @@
             </div>
           </section>
 
+          <section class="sg-section" aria-labelledby="screen-tabs-heading">
+            <div class="sg-section__title">
+              <h2 id="screen-tabs-heading" class="text-h2">Screen tabs</h2>
+            </div>
+            <div class="sg-specimen">
+              <p class="sg-specimen__label">
+                .screen-tabs · one fit frame, several full-page screens picked
+                by tab · the reader scrolls the frame (no autoplay) · bottom
+                fade + hint until they scroll; neither shows when the page fits
+              </p>
+              <figure class="figure screen-tabs">
+                <div class="screen-tabs__list" role="tablist" aria-label="Example screens">
+                  <button class="screen-tabs__tab" type="button" role="tab" id="sg-tab-a" aria-controls="sg-panel-a" aria-selected="true">First screen</button>
+                  <button class="screen-tabs__tab" type="button" role="tab" id="sg-tab-b" aria-controls="sg-panel-b" aria-selected="false" tabindex="-1">Second screen</button>
+                </div>
+                <div class="screen-tabs__panel" id="sg-panel-a" role="tabpanel" aria-labelledby="sg-tab-a">
+                  <div class="card__media card__media--fit">
+                    <div class="screen-tabs__frame" tabindex="0" aria-label="First screen, scrollable">
+                      <img class="card__image" src="assets/images/ai-recommendations/011-final-general-topics.png" alt="Skeleton of a full setup page" width="3200" height="3826" loading="lazy" />
+                    </div>
+                  </div>
+                  <p class="screen-tabs__hint">Scroll to see the full page <span aria-hidden="true">↓</span></p>
+                  <p class="figure__caption">Each screen has its own caption.</p>
+                </div>
+                <div class="screen-tabs__panel" id="sg-panel-b" role="tabpanel" aria-labelledby="sg-tab-b" hidden>
+                  <div class="card__media card__media--fit">
+                    <div class="screen-tabs__frame" tabindex="0" aria-label="Second screen, scrollable">
+                      <img class="card__image" src="assets/images/ai-recommendations/012-final-categories.png" alt="Skeleton of a second full setup page" width="3200" height="3344" loading="lazy" />
+                    </div>
+                  </div>
+                  <p class="screen-tabs__hint">Scroll to see the full page <span aria-hidden="true">↓</span></p>
+                  <p class="figure__caption">The second screen's caption.</p>
+                </div>
+              </figure>
+            </div>
+          </section>
+
           <section class="sg-section" aria-labelledby="quote-heading">
             <div class="sg-section__title">
               <h2 id="quote-heading" class="text-h2">Quote</h2>
@@ -910,13 +926,6 @@
                   <p class="callout__body">A short note that backs up the section.</p>
                 </aside>
               </div>
-              <div class="sg-specimen">
-                <p class="sg-specimen__label">.callout--loud · a proof point</p>
-                <aside class="callout callout--loud measure">
-                  <p class="callout__title">Result</p>
-                  <p class="callout__body">One strong sentence worth stopping for.</p>
-                </aside>
-              </div>
             </div>
           </section>
 
@@ -927,9 +936,10 @@
             <div class="sg-specimen">
               <p class="sg-specimen__label">
                 .card.card--static with .card__stat · three across the page
-                (span 4 each) · no hover lift, they aren't links
+                (span 4 each) · no hover lift, they aren't links ·
+                .bento--stats lines up every body, however the stats wrap
               </p>
-              <div class="bento">
+              <div class="bento bento--stats">
                 <div class="card card--static col-span-4">
                   <p class="card__stat">Days → minutes</p>
                   <p class="card__body">to get set up</p>
@@ -952,18 +962,18 @@
             </div>
             <div class="sg-specimen">
               <p class="sg-specimen__label">
-                .tool-list · logo in a small bg-thumb tile (empty until the logo
-                exists), name, what it was used for · two columns, one below
-                48em
+                .tool-list · img.tool__logo in a small 2:1 bg-thumb tile, name,
+                what it was used for · add .tool__logo--fill when the logo file
+                has its own background · two columns, one below 48em
               </p>
               <ul class="tool-list">
                 <li class="tool">
-                  <span class="tool__logo" aria-hidden="true"></span>
-                  <span><span class="tool__name">Tool name</span><span class="tool__use">What it was used for</span></span>
+                  <img class="tool__logo tool__logo--surface" src="assets/images/tool-logos/figma.png" alt="" loading="lazy" decoding="async" />
+                  <span><span class="tool__name">Transparent logo</span><span class="tool__use">--surface: on a white tile with padding</span></span>
                 </li>
                 <li class="tool">
-                  <span class="tool__logo" aria-hidden="true"></span>
-                  <span><span class="tool__name">Another tool</span><span class="tool__use">Prototyping, state testing</span></span>
+                  <img class="tool__logo tool__logo--fill" src="assets/images/tool-logos/stitch.png" alt="" loading="lazy" decoding="async" />
+                  <span><span class="tool__name">Logo with its own background</span><span class="tool__use">--fill: edge to edge, no padding</span></span>
                 </li>
               </ul>
             </div>
@@ -1004,32 +1014,6 @@
               </figcaption>
             </figure>
           </div>
-          <div class="sg-section">
-            <div class="sg-specimen">
-              <p class="sg-specimen__label">
-                .card__media--band · a homepage card's fit frame in the same
-                band colour, so the card and its case study match
-              </p>
-              <article class="card card--case-a">
-                <div class="card__content">
-                  <p class="card__meta">Category</p>
-                  <h3 class="card__title card__title--lg">Card with a band-colour frame</h3>
-                  <p class="card__body">The frame takes --case-hero-bg instead of bg-thumb.</p>
-                </div>
-                <div class="card__media card__media--fit card__media--band">
-                  <img
-                    class="card__image"
-                    src="assets/images/ai-recommendations/card-guidance.png"
-                    alt="Skeleton of a setup screen"
-                    width="2208"
-                    height="1506"
-                    loading="lazy"
-                  />
-                </div>
-              </article>
-            </div>
-          </div>
-
           <section class="sg-section" aria-labelledby="columns-heading">
             <div class="sg-section__title">
               <h2 id="columns-heading" class="text-h2">Columns</h2>
@@ -1094,40 +1078,16 @@
             </div>
           </section>
 
-          <section class="sg-section" aria-labelledby="compare-heading">
-            <div class="sg-section__title">
-              <h2 id="compare-heading" class="text-h2">Compare cards</h2>
-            </div>
-            <div class="sg-specimen">
-              <p class="sg-specimen__label">
-                .card--dimmed (the current state) beside .card--featured (the
-                idea) · .card--static in a .bento, span 6 + 6 · Playful:
-                accent border vs no fill · Classy: accent rule vs subtle rule
-              </p>
-              <div class="bento">
-                <div class="card card--static card--dimmed col-span-6">
-                  <p class="eyebrow">Today</p>
-                  <h3 class="card__title">The current state</h3>
-                  <p class="card__body">Steps back: no fill, no shadow, secondary text.</p>
-                </div>
-                <div class="card card--static card--featured col-span-6">
-                  <p class="eyebrow">The idea</p>
-                  <h3 class="card__title">The proposal</h3>
-                  <p class="card__body">Steps forward with the accent edge.</p>
-                </div>
-              </div>
-            </div>
-          </section>
-
           <section class="sg-section" aria-labelledby="subtle-card-heading">
             <div class="sg-section__title">
               <h2 id="subtle-card-heading" class="text-h2">Subtle cards</h2>
             </div>
             <div class="sg-specimen">
               <p class="sg-specimen__label">
-                .card--subtle · quiet cards for short supporting points (key
-                constraints) · a ul.bento of li cards, span 6 + 6 · Playful:
-                flat white surface, no shadow · Classy: subtle top rule
+                .card--subtle · a glass card with no title, one short line of
+                body text, for supporting points side by side (key
+                constraints) · a ul.bento of li cards, span 6 + 6 · same
+                surface as the default card in both themes
               </p>
               <ul class="bento" role="list">
                 <li class="card card--static card--subtle col-span-6">
@@ -1295,5 +1255,6 @@
 
     <script src="js/theme.js"></script>
     <script src="js/nav.js"></script>
+    <script src="js/screen-tabs.js"></script>
   </body>
 </html>

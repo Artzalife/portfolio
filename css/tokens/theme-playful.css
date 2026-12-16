@@ -141,13 +141,6 @@
   --card-featured-border-width: var(--border-width-2);
   --card-featured-border-color: var(--color-text-accent);
   --card-featured-divider: var(--card-featured-border-width) solid var(--card-featured-border-color);
-  --card-dimmed-border-width: var(--border-width-1);
-  --card-dimmed-border-color: var(--color-border-subtle);
-  --card-subtle-bg: var(--color-bg-surface);
-  --card-subtle-divider: none;
-  --card-subtle-padding-block: var(--space-m);
-  --card-subtle-padding-inline: var(--space-m);
-  --card-dimmed-divider: var(--card-dimmed-border-width) solid var(--card-dimmed-border-color);
 
   /* ======================= COMPONENT: button ======================= */
   --button-radius: var(--radius-control);
@@ -177,9 +170,6 @@
 
   --callout-subtle-bg: var(--color-bg-tint-2);
   --callout-subtle-border: var(--border-width-2) dotted var(--color-border-strong);
-  --callout-loud-bg: var(--color-action-primary-bg);
-  --callout-loud-text: var(--color-text-inverse);
-  --callout-loud-accent: var(--pink-100);
 
   /* ======================= COMPONENT: divider ======================= */
   --divider-color: var(--color-border-strong);

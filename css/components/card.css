@@ -41,7 +41,25 @@
 }
 
 /* Stat: a big result at the top of a card, display face at h2 size */
+/* Stat row: a .bento of stat cards side by side whose bodies start on one
+   line, however many lines each stat wraps to. The cards share two rows
+   (stat, body) through subgrid. One column below 48em, where it isn't needed. */
+@media (width >= 48em) {
+  .bento--stats {
+    row-gap: var(--space-stack-default);
+  }
+
+  .bento--stats > .card {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+}
+
 .card__stat {
+  /* Full-height figures: Classy's display face defaults to old-style
+     numerals (0 reads as "o"). No change where figures already line. */
+  font-variant-numeric: lining-nums;
   font-family: var(--font-display);
   font-size: var(--text-size-h2);
   font-weight: var(--font-weight-display);
@@ -250,37 +268,6 @@
   border-radius: var(--card-media-fit-radius);
 }
 
-.card.card--subtle-a {
-  display: grid;
-  grid-template-columns: var(--card-subtle-columns);
-  grid-template-areas: "content media";
-  align-items: stretch;
-  gap: var(--space-stack-loose);
-  padding-block: var(--space-stack-loose);
-  padding-inline: var(--space-stack-loose);
-}
-
-.card--subtle-a > .card__content {
-  grid-area: content;
-  min-width: 0;
-  gap: var(--space-stack-default);
-  justify-content: center;
-}
-
-.card--subtle-a > .card__media {
-  grid-area: media;
-  min-width: 0;
-  width: 100%;
-  aspect-ratio: var(--card-media-aspect-subtle);
-}
-
-.card--subtle-a .card__title {
-  font-family: var(--font-display);
-  font-size: var(--text-size-h3);
-  font-weight: var(--font-weight-display);
-  line-height: var(--line-height-body);
-}
-
 /* Narrow screens: case A stacks, media above content.
    48em = --layout-breakpoint-stack (see semantic.css). */
 @media (width < 48em) {
@@ -311,46 +298,10 @@
   gap: var(--space-stack-default);
 }
 
-/* ---------- Compare pair: featured (the idea) vs dimmed (the current state) ----------
-   Put two .card--static side by side in a .bento (span 6 + 6). The featured
-   card gets the accent edge; the dimmed one steps back with no fill, no shadow
-   and secondary text. Per-theme values come from --card-featured-* and
-   --card-dimmed-* in the theme files. */
-
-.card--featured {
-  --card-border-width: var(--card-featured-border-width);
-  --card-border-color: var(--card-featured-border-color);
-  --card-divider: var(--card-featured-divider);
-  --card-edge-width: 0;
-}
-
-.card--dimmed {
-  --card-bg: transparent;
-  --card-shadow: none;
-  --card-backdrop-filter: none;
-  --card-border-width: var(--card-dimmed-border-width);
-  --card-border-color: var(--card-dimmed-border-color);
-  --card-divider: var(--card-dimmed-divider);
-  --card-edge-width: 0;
-}
-
-.card--dimmed .eyebrow,
-.card--dimmed .card__title {
-  color: var(--color-text-secondary);
-}
-
-/* Subtle: a quiet card for short supporting points (e.g. key constraints).
-   Playful: flat white surface, no glass, no shadow. Classy: a subtle top rule. */
-.card--subtle {
-  --card-bg: var(--card-subtle-bg);
-  --card-shadow: none;
-  --card-backdrop-filter: none;
-  --card-divider: var(--card-subtle-divider);
-  --card-edge-width: 0;
-  padding-block: var(--card-subtle-padding-block);
-  padding-inline: var(--card-subtle-padding-inline);
-}
-
+/* Subtle: a glass card with no title, just one short line of body text,
+   for supporting points that sit beside each other (e.g. key constraints).
+   Same surface as the default card in both themes; only the content is
+   lighter. Body text in primary, since there's no title above it. */
 .card--subtle .card__body {
   color: var(--color-text-primary);
 }

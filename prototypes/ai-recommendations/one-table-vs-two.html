@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1600" />
+    <title>SalesSignal · Case study: one table vs. two (skeleton)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="brand.css" />
+    <link rel="stylesheet" href="anim/skeleton.css" />
+    <link rel="stylesheet" href="final-skeleton.css" />
+    <style>
+      /* The shift: the PM's single table (both kinds of topics mixed, many
+         columns) beside my proposal (each kind in its own table). Skeleton,
+         with only the labels a reader needs. Export: npm run stills -- 006-one-table-vs-two.png */
+      body { margin: 0; }
+      .artboard { --w: 1600px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; background: var(--ss-page); }
+      .side { display: grid; gap: 20px; }
+      .side__label { margin: 0; font-size: 22px; line-height: 30px; color: var(--ss-gray-700); }
+      .side__label b { font-weight: 600; color: var(--ss-black); }
+      .stack { display: grid; gap: 20px; }
+
+      /* PM's table: six columns, and a tag column that mixes both kinds */
+      .row--mixed { grid-template-columns: 1.4fr 1fr 0.9fr 0.6fr 0.9fr 22px; gap: 20px; }
+      .tag { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 6px; }
+      .tag .bar { width: var(--bw, 60px); height: 10px; }
+      .tag--a { background: var(--ss-tag-green-bg); } .tag--a .bar { background: #bfe3cc; }
+      .tag--b { background: var(--ss-tag-orange-bg); } .tag--b .bar { background: #f5d4ad; }
+      .more { color: var(--ss-gray-600); width: 20px; height: 20px; }
+
+      /* Proposal tables, narrower columns to fit the half */
+      .row--topic { grid-template-columns: 170px 120px 1fr 24px 24px; }
+      .row--category { grid-template-columns: 120px 70px 1fr 24px 24px; }
+    </style>
+  </head>
+  <body>
+    <div class="artboard">
+      <div class="side">
+        <p class="side__label"><b>PM’s plan:</b> both kinds of topics in one table</p>
+        <div class="assigned" id="mixed"></div>
+      </div>
+      <div class="side">
+        <p class="side__label"><b>My proposal:</b> Two focused tables, one subject per table</p>
+        <div class="stack">
+          <div class="assigned">
+            <div class="assigned__head"><b>Topics</b></div>
+            <div id="topics"></div>
+          </div>
+          <div class="assigned">
+            <div class="assigned__head"><b>Topics by category</b></div>
+            <div id="categories"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="final-skeleton.js"></script>
+    <script>
+      const more = `<svg class="icon more"><use href="icons.svg#more-h"/></svg>`;
+      const pct = (w) => `${bar(w, " bar--dark")}`.replace(`${w}px`, `${w}%`);
+      const head = `<div class="row row--mixed row--cols">${bar(90, " bar--head")}${bar(80, " bar--head")}${bar(90, " bar--head")}${bar(44, " bar--head")}${bar(60, " bar--head")}<span></span></div>`;
+      const mixed = [[80, 60, "a"], [70, 70, "b"], [86, 50, "a"], [64, 66, "b"], [76, 58, "a"], [90, 62, "b"], [68, 54, "a"], [82, 70, "b"]];
+      document.getElementById("mixed").innerHTML =
+        head +
+        mixed
+          .map(([n, c, k]) => `<div class="row row--mixed">${pct(n)}<span><span class="chip-grey" style="--bw:${c}px"><span class="bar"></span></span></span>${bar(80, " bar--light")}<span class="trend">${bar(44)}</span><span><span class="tag tag--${k}" style="--bw:${k === "a" ? 56 : 80}px"><span class="bar"></span></span></span>${more}</div>`)
+          .join("");
+
+      document.getElementById("topics").innerHTML = [120, 100, 135]
+        .map((n, i) => `<div class="row row--topic">${bar(n, " bar--dark")}<span><span class="chip-grey" style="--bw:${[70, 80, 60][i]}px"><span class="bar"></span></span></span><span class="trend">${bar(44)}</span>${assign}${remove}</div>`)
+        .join("");
+
+      document.getElementById("categories").innerHTML = [[80, [90, 110]], [100, [60, 50, 44]], [70, [110, 90]]]
+        .map(([c, ws]) => `<div class="row row--category">${bar(c, " bar--dark")}${bar(50, " bar--light")}${chips(ws)}${assign}${remove}</div>`)
+        .join("");
+    </script>
+  </body>
+</html>

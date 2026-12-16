@@ -34,9 +34,3 @@
   inset-inline: calc(50% - 50vw);
   background-color: var(--case-hero-bg);
 }
-
-/* Homepage card media in the same band colour, so a card and its case
-   study read as one project. Pairs with .card__media--fit. */
-.card__media--fit.card__media--band {
-  background-color: var(--case-hero-bg);
-}
