@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="playful">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>trender.ai app redesign — Alissa</title>
+    <meta
+      name="description"
+      content="Case study: redesigning a sales intelligence app’s home into a CRM-style prospect table after a product pivot. End-to-end Product Designer, shipped."
+    />
+    <link rel="icon" type="image/png" href="assets/images/brand/favicon-playful.png" />
+    <script>
+      /* Set the theme before CSS paints. Order + default match js/theme.js. */
+      (function () {
+        var themes = ["playful", "classy"];
+        var theme = themes[0];
+        try {
+          var stored = localStorage.getItem("portfolio-theme");
+          if (themes.indexOf(stored) !== -1) theme = stored;
+        } catch (e) {}
+        document.documentElement.dataset.theme = theme;
+        document
+          .querySelector('link[rel="icon"]')
+          .setAttribute("href", "assets/images/brand/favicon-" + theme + ".png");
+        document.documentElement.style.setProperty(
+          "--switcher-thumb-index",
+          String(themes.indexOf(theme))
+        );
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/tokens/primitives.css" />
+    <link rel="stylesheet" href="css/tokens/semantic.css" />
+    <link rel="stylesheet" href="css/tokens/theme-classy.css" />
+    <link rel="stylesheet" href="css/tokens/theme-playful.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components/button.css" />
+    <link rel="stylesheet" href="css/components/card.css" />
+    <link rel="stylesheet" href="css/components/tag.css" />
+    <link rel="stylesheet" href="css/components/theme-switcher.css" />
+    <link rel="stylesheet" href="css/components/brand-mark.css" />
+    <link rel="stylesheet" href="css/components/nav.css" />
+    <link rel="stylesheet" href="css/components/divider.css" />
+    <link rel="stylesheet" href="css/components/case-header.css" />
+    <link rel="stylesheet" href="css/components/section-nav.css" />
+    <link rel="stylesheet" href="css/components/figure.css" />
+    <link rel="stylesheet" href="css/components/quote.css" />
+    <link rel="stylesheet" href="css/components/callout.css" />
+    <link rel="stylesheet" href="css/components/tool-list.css" />
+    <link rel="stylesheet" href="css/components/columns.css" />
+    <link rel="stylesheet" href="css/components/case-hero.css" />
+    <link rel="stylesheet" href="css/components/icon-badge.css" />
+    <link rel="stylesheet" href="css/components/case-footer.css" />
+    <link rel="stylesheet" href="css/components/section-band.css" />
+    <link rel="stylesheet" href="css/components/screen-tabs.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="container">
+      <nav class="site-nav" aria-label="Main">
+        <a class="site-nav__brand" href="index.html" aria-label="Alissa, home">
+          <span class="brand-mark" aria-hidden="true">
+            <span class="brand-mark__layer brand-mark__layer--ink-1"></span>
+            <span class="brand-mark__layer brand-mark__layer--ink-2"></span>
+            <span class="brand-mark__layer brand-mark__layer--ink-3"></span>
+            <span class="brand-mark__layer brand-mark__layer--ink-4"></span>
+            <span class="brand-mark__layer brand-mark__layer--letters"></span>
+          </span>
+        </a>
+        <button
+          class="site-nav__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-menu"
+          hidden
+        >
+          <span class="site-nav__toggle-icon" aria-hidden="true"></span>
+          <span class="site-nav__toggle-label">Menu</span>
+        </button>
+        <div class="site-nav__menu" id="site-menu">
+          <ul class="site-nav__links">
+            <li>
+              <a class="site-nav__link" href="index.html" aria-current="true"
+                >Work</a
+              >
+            </li>
+            <!-- TODO(Alissa): these pages don't exist yet -->
+            <li><a class="site-nav__link" href="build.html">Build</a></li>
+            <li><a class="site-nav__link" href="about.html">About</a></li>
+            <li><a class="site-nav__link" href="contact.html">Contact</a></li>
+          </ul>
+          <fieldset class="theme-switcher theme-switcher--floating">
+            <legend class="theme-switcher__legend">I’m feelin…</legend>
+            <div class="theme-switcher__track">
+              <span class="theme-switcher__thumb" aria-hidden="true"></span>
+
+              <label class="theme-switcher__option">
+                <input type="radio" name="theme" value="playful" checked />
+                <span class="theme-switcher__label">Playful</span>
+              </label>
+
+              <label class="theme-switcher__option">
+                <input type="radio" name="theme" value="classy" />
+                <span class="theme-switcher__label">Classy</span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="section container">
+        <header class="case-header">
+          <div class="case-header__intro">
+            <ol class="breadcrumb" aria-label="Breadcrumb">
+              <li><a href="index.html#work"><span class="breadcrumb__arrow" aria-hidden="true">←</span>Work</a></li>
+              <li aria-current="page">trender.ai app redesign</li>
+            </ol>
+            <!-- TODO(Alissa): draft headline, check the copy -->
+            <h1 class="text-display">
+              Turning a channel feed into a
+              <span class="emphasis">CRM-style prospect table</span>
+            </h1>
+            <p class="text-body-lg text-secondary measure">
+              trender.ai pivoted from social listening for marketers to B2B
+              sales intelligence. I redesigned the app’s home from a channel
+              feed into a CRM-style prospect table, cutting time-to-value 50%.
+            </p>
+          </div>
+          <div class="case-header__facts stack stack--tight">
+          <dl class="facts">
+            <div class="facts__row">
+              <dt class="facts__label">Role</dt>
+              <dd class="facts__value">End-to-end Product Designer</dd>
+            </div>
+            <div class="facts__row">
+              <dt class="facts__label">Team</dt>
+              <dd class="facts__value">VP of Product (UX research), 1 FE engineer, 2 BE engineers</dd>
+            </div>
+            <div class="facts__row">
+              <dt class="facts__label">Timeline</dt>
+              <dd class="facts__value">1 week, Dec 6–15, 2023</dd>
+            </div>
+            <div class="facts__row">
+              <dt class="facts__label">Product</dt>
+              <dd class="facts__value">B2B sales intelligence</dd>
+            </div>
+            <div class="facts__row">
+              <dt class="facts__label">Status</dt>
+              <dd class="facts__value">Shipped, Jan 2024</dd>
+            </div>
+          </dl>
+          </div>
+        </header>
+      </section>
+
+      <div class="case-hero">
+      <div class="container">
+        <figure class="figure">
+          <div class="case-hero__stage">
+          <!-- TODO(Alissa): placeholder for 001-hero.png -->
+          <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+          </div>
+        </figure>
+      </div>
+      </div>
+
+      <div class="section container">
+        <div class="article">
+          <aside class="article__nav">
+            <nav class="section-nav" aria-label="Case study sections">
+              <ul class="section-nav__list">
+                <li><a class="site-nav__link" href="#results">Results</a></li>
+                <li><a class="site-nav__link" href="#tools">Tools</a></li>
+                <li><a class="site-nav__link" href="#context">Context</a></li>
+                <li><a class="site-nav__link" href="#problem">The problem</a></li>
+                <li><a class="site-nav__link" href="#discovery">Discovery</a></li>
+                <li><a class="site-nav__link" href="#one-table">01 One table for every record</a></li>
+                <li><a class="site-nav__link" href="#details">02 The details that make it fast</a></li>
+                <li><a class="site-nav__link" href="#revisions">03 Small changes increased clarity</a></li>
+                <li><a class="site-nav__link" href="#process">Process</a></li>
+                <li><a class="site-nav__link" href="#reflection">Reflection</a></li>
+              </ul>
+            </nav>
+          </aside>
+
+          <div class="article__body">
+            <!-- Results -->
+            <section class="article__section" id="results" aria-labelledby="results-heading">
+              <div class="stack stack--tight">
+                <p class="eyebrow">Results</p>
+                <!-- TODO(Alissa): draft headline -->
+                <h2 id="results-heading" class="text-h2 measure">
+                  Sales reps reached insights in half the time
+                </h2>
+              </div>
+              <div class="bento bento--stats">
+                <div class="card card--static col-span-6">
+                  <p class="card__stat">50% faster time-to-value</p>
+                  <p class="card__body">
+                    In usability sessions, users reached a finished profile’s
+                    insights in half the time
+                  </p>
+                </div>
+                <div class="card card--static col-span-6">
+                  <p class="card__stat">≤30 seconds</p>
+                  <p class="card__body">
+                    To find a prospect’s profile, down from up to a minute
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Tools -->
+            <section class="article__section" id="tools" aria-labelledby="tools-heading">
+              <h2 id="tools-heading" class="eyebrow">Tools</h2>
+              <ul class="tool-list">
+                <li class="tool">
+                  <img class="tool__logo tool__logo--surface" src="assets/images/tool-logos/figma.png" alt="" loading="lazy" decoding="async" />
+                  <span><span class="tool__name">Figma</span><span class="tool__use">High-fidelity design, the design system’s table component, interaction notes for handoff</span></span>
+                </li>
+              </ul>
+            </section>
+
+            <!-- Context -->
+            <section class="article__section" id="context" aria-labelledby="context-heading">
+              <h2 id="context-heading" class="eyebrow">Context</h2>
+              <ul class="columns columns--3">
+                <li class="columns__item">
+                  <h3 class="columns__title">Background</h3>
+                  <p>
+                    trender.ai started as a social listening tool for marketers,
+                    organized as a feed of “channels.” After the pivot to sales
+                    intelligence, reps needed to find, track and act on
+                    specific prospects. The channel feed was overcrowded, hard
+                    to scan, and built around content rather than people.
+                  </p>
+                </li>
+                <li class="columns__item">
+                  <h3 class="columns__title">Business goal</h3>
+                  <p>
+                    Part of a growth initiative: make the product deliver value
+                    faster for its new audience, sales teams.
+                  </p>
+                </li>
+                <li class="columns__item">
+                  <h3 class="columns__title">My role</h3>
+                  <p>
+                    I owned the redesign of the app’s home, the entry point to
+                    every core workflow, from problem framing through developer
+                    handoff. I worked from usability testing findings and
+                    stakeholder industry knowledge.
+                  </p>
+                </li>
+              </ul>
+            </section>
+
+            <!-- The problem -->
+            <section class="article__section" id="problem" aria-labelledby="problem-heading">
+              <div class="stack stack--tight">
+                <p class="eyebrow">The problem</p>
+                <h2 id="problem-heading" class="text-h2 measure">
+                  Don’t make me work to find what I need
+                </h2>
+              </div>
+              <p class="measure">
+                Users had to scroll often through large lists to find an exact
+                name, and that led to frustration.
+              </p>
+              <div class="stack stack--tight">
+                <p><strong>What wasn’t working:</strong></p>
+                <ul class="columns columns--3">
+                  <li class="columns__item">
+                    <h3 class="columns__title">No fast way to find a record</h3>
+                    <p>No search, so every lookup meant scrolling.</p>
+                  </li>
+                  <li class="columns__item">
+                    <h3 class="columns__title">No bulk actions</h3>
+                    <p>Every record was handled one at a time.</p>
+                  </li>
+                  <li class="columns__item">
+                    <h3 class="columns__title">Unpredictable order</h3>
+                    <p>New channels were sometimes added out of order.</p>
+                  </li>
+                </ul>
+              </div>
+              <figure class="figure">
+                <!-- TODO(Alissa): placeholder for 002-before.png -->
+                <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+                <figcaption class="figure__caption">
+                  <strong>Before (Dec 2023):</strong> channel-driven home, with
+                  prospects buried in a scrolling left menu
+                </figcaption>
+              </figure>
+              <div class="section-band">
+                <div class="stack stack--tight">
+                  <p><strong>What we heard from users:</strong></p>
+                  <div class="bento">
+                    <figure class="quote col-span-6">
+                      <blockquote class="quote__text">
+                        <span class="quote__mark">“</span>I love the concept but
+                        what do I do from here?<span class="quote__mark">”</span>
+                      </blockquote>
+                      <figcaption class="quote__cite">— User, usability testing</figcaption>
+                    </figure>
+                    <figure class="quote col-span-6">
+                      <blockquote class="quote__text">
+                        <span class="quote__mark">“</span>I can’t find the profile
+                        I just set up, on LinkedIn it says it went
+                        through.<span class="quote__mark">”</span>
+                      </blockquote>
+                      <figcaption class="quote__cite">— User, usability testing</figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </div>
+              <div class="stack stack--tight">
+                <p><strong>Research insights:</strong></p>
+                <p class="measure">
+                  The first was a time-to-value problem. The second was a
+                  system-status problem. Both pointed to the same root cause: we
+                  were making users work for something the interface should have
+                  handed them.
+                </p>
+              </div>
+              <figure class="figure">
+                <!-- TODO(Alissa): placeholder for 004-old-menu.png -->
+                <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+                <figcaption class="figure__caption">
+                  <strong>Before:</strong> every prospect lived in one long
+                  scrolling menu
+                </figcaption>
+              </figure>
+            </section>
+
+            <!-- Discovery -->
+            <section class="article__section section-band" id="discovery" aria-labelledby="discovery-heading">
+              <div class="stack stack--tight">
+                <h2 id="discovery-heading" class="eyebrow">Discovery</h2>
+                <p><strong>There are two types of “records” in trender, and each lived in a separate menu:</strong></p>
+                <ul class="columns columns--lead">
+                  <li class="columns__item">
+                    <h3 class="columns__title">Watches</h3>
+                    <p>A monitored social feed (LinkedIn and Twitter)</p>
+                  </li>
+                  <li class="columns__item">
+                    <h3 class="columns__title">Profiles</h3>
+                    <p>AI insights, social and web data, and AI icebreakers for outreach</p>
+                  </li>
+                </ul>
+              </div>
+              <div class="stack stack--tight">
+                <h3 class="text-h3">Competitive research</h3>
+                <p class="measure">
+                  I looked at Outreach and HubSpot, the two sales tools most
+                  popular with our user base. (They also have the prettiest
+                  tables I’ve seen.)
+                </p>
+              </div>
+              <div class="bento">
+                <figure class="figure col-span-6">
+                  <!-- TODO(Alissa): placeholder for 005-outreach.png -->
+                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+                  <figcaption class="figure__caption">
+                    <strong>Outreach:</strong> a tool our users already used daily
+                  </figcaption>
+                </figure>
+                <figure class="figure col-span-6">
+                  <!-- TODO(Alissa): placeholder for 006-hubspot.png -->
+                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+                  <figcaption class="figure__caption">
+                    <strong>HubSpot:</strong> the table pattern our users already knew
+                  </figcaption>
+                </figure>
+              </div>
+              <!-- TODO(Alissa): draft questions, not in your note or the live page -->
+              <div class="stack stack--tight">
+                <p><strong>The questions that set up the decisions:</strong></p>
+                <ul class="columns columns--3">
+                  <li class="columns__item">
+                    <h3 class="columns__title">Where should every record live?</h3>
+                  </li>
+                  <li class="columns__item">
+                    <h3 class="columns__title">What makes finding and acting on a record fast?</h3>
+                  </li>
+                  <li class="columns__item">
+                    <h3 class="columns__title">What still slowed users down?</h3>
+                  </li>
+                </ul>
+              </div>
+            </section>
+
+            <!-- 01 -->
+            <section class="article__section" id="one-table" aria-labelledby="one-table-heading">
+              <div class="stack stack--tight">
+                <p class="eyebrow">01 One table for every record</p>
+                <h2 id="one-table-heading" class="text-h2 measure">Users need a fast route to find a name or company</h2>
+              </div>
+              <ul class="columns">
+                <li class="columns__item columns__item--featured">
+                  <h3 class="columns__title">Decision</h3>
+                  <p>I brought Watches and Profiles into one CRM-style table.</p>
+                </li>
+                <li class="columns__item">
+                  <h3 class="columns__title">Why</h3>
+                  <p>
+                    Users already spent their day in table-based sales tools, so
+                    matching that pattern meant nothing new to learn.
+                  </p>
+                </li>
+              </ul>
+              <div class="bento">
+                <figure class="figure col-span-6">
+                  <!-- TODO(Alissa): placeholder for 007-old-table.png -->
+                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+                  <figcaption class="figure__caption">
+                    <strong>Before:</strong> finding one prospect meant
+                    scrolling a long menu
+                  </figcaption>
+                </figure>
+                <figure class="figure col-span-6">
+                  <!-- TODO(Alissa): placeholder for 008-new-table.png -->
+                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+                  <figcaption class="figure__caption">
+                    <strong>After:</strong> every prospect in one searchable
+                    table
+                  </figcaption>
+                </figure>
+              </div>
+              <figure class="figure">
+                <!-- TODO(Alissa): placeholder for 009-crm-solution (an animated GIF on the live site) -->
+                <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+              </figure>
+              <div class="stack stack--tight">
+                <p><strong>The CRM-like solution lets users:</strong></p>
+                <ul class="list list--accent">
+                  <li>Type and search names</li>
+                  <li>Sort records in real time</li>
+                  <li>View records with new activity at the top</li>
+                  <li>Complete bulk actions</li>
+                  <li>Filter views</li>
+                </ul>
+              </div>
+              <figure class="figure">
+                <!-- TODO(Alissa): placeholder for 003-after.png -->
+                <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+                <figcaption class="figure__caption">
+                  <strong>After (Jan 2024):</strong> CRM-style home, with every
+                  prospect searchable, sortable and actionable from one table
+                </figcaption>
+              </figure>
+            </section>
+
+            <!-- 02 -->
+            <section class="article__section" id="details" aria-labelledby="details-heading">
+              <div class="stack stack--tight">
+                <p class="eyebrow">02 The details that make it fast</p>
+                <h2 id="details-heading" class="text-h2 measure">Full control = better usability</h2>
+              </div>
+              <ul class="columns columns--3">
+                <li class="columns__item">
+                  <h3 class="columns__title">Search</h3>
+                  <p>Each prospect is searchable, so there’s no more scrolling long lists for one name.</p>
+                </li>
+                <li class="columns__item">
+                  <h3 class="columns__title">Bulk actions and tabs</h3>
+                  <p>Act on many records at once and switch views in one click.</p>
+                </li>
+                <li class="columns__item">
+                  <h3 class="columns__title">Status and type</h3>
+                  <p>
+                    See what’s new, processing or done at a glance, with
+                    Watches and Profiles clearly labeled in one list. No more
+                    wondering whether a profile went through.
+                  </p>
+                </li>
+              </ul>
+              <div class="bento">
+                <figure class="figure col-span-4">
+                  <!-- TODO(Alissa): placeholder for 010-searchable.png -->
+                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+                  <figcaption class="figure__caption">
+                    <strong>Search:</strong> each prospect is searchable
+                  </figcaption>
+                </figure>
+                <figure class="figure col-span-4">
+                  <!-- TODO(Alissa): placeholder for 011-bulk-actions.png -->
+                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+                  <figcaption class="figure__caption">
+                    <strong>Bulk actions and tabs:</strong> complete control at
+                    speed
+                  </figcaption>
+                </figure>
+                <figure class="figure col-span-4">
+                  <!-- TODO(Alissa): placeholder for 012-status.png -->
+                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+                  <figcaption class="figure__caption">
+                    <strong>Status and type:</strong> visibility on new and
+                    recently completed records
+                  </figcaption>
+                </figure>
+              </div>
+            </section>
+
+            <!-- 03 -->
+            <section class="article__section" id="revisions" aria-labelledby="revisions-heading">
+              <div class="stack stack--tight">
+                <p class="eyebrow">03 Small changes increased clarity</p>
+                <h2 id="revisions-heading" class="text-h2 measure">Final design revisions</h2>
+              </div>
+              <figure class="figure">
+                <!-- TODO(Alissa): placeholder for 015-home-redlines.png -->
+                <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+                <figcaption class="figure__caption">
+                  <strong>Home page areas modified in red,</strong> numbered to
+                  match the list below
+                </figcaption>
+              </figure>
+              <ol class="columns columns--3">
+                <li class="columns__item">
+                  <h3 class="columns__title">1. Status column</h3>
+                  <p>
+                    Changed the “New Activity” column to “Status,” which shows
+                    new activity plus processing or queued info.
+                  </p>
+                </li>
+                <li class="columns__item">
+                  <h3 class="columns__title">2. Queue icons</h3>
+                  <p>Added queue icons so users can see status at a glance.</p>
+                </li>
+                <li class="columns__item">
+                  <h3 class="columns__title">3. One clear path</h3>
+                  <p>
+                    Removed old nav links for Profile and Watch channels,
+                    leaving one clear path to every record.
+                  </p>
+                </li>
+              </ol>
+              <figure class="figure">
+                <!-- TODO(Alissa): placeholder for 017-modified-home.png -->
+                <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+                <figcaption class="figure__caption">
+                  <strong>Modified home page</strong>
+                </figcaption>
+              </figure>
+              <div class="bento">
+                <figure class="figure col-span-6">
+                  <!-- TODO(Alissa): placeholder for 016-empty-states.png -->
+                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+                  <figcaption class="figure__caption">
+                    <strong>Supportive empty states</strong> help new users
+                    know what to do first
+                  </figcaption>
+                </figure>
+                <figure class="figure col-span-6">
+                  <!-- TODO(Alissa): placeholder for 018-search-clear.png -->
+                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+                  <figcaption class="figure__caption">
+                    <strong>Usability update:</strong> an X to clear the search
+                    field
+                  </figcaption>
+                </figure>
+              </div>
+            </section>
+
+            <!-- Process -->
+            <section class="article__section section-band" id="process" aria-labelledby="process-heading">
+              <div class="stack stack--tight">
+                <p class="eyebrow">Process</p>
+                <h2 id="process-heading" class="text-h2 measure">From sketch to handoff in 1 week</h2>
+              </div>
+              <ol class="columns">
+                <li class="columns__item">
+                  <h3 class="columns__title">1. Sketch first</h3>
+                  <p>
+                    Quick sketches helped me organize the content and decide on
+                    column headers before opening Figma.
+                  </p>
+                </li>
+                <li class="columns__item">
+                  <h3 class="columns__title">2. Reuse the design system</h3>
+                  <p>
+                    I moved into mid-fi designs in Figma using a table
+                    component I’d previously designed for our design system.
+                  </p>
+                </li>
+                <li class="columns__item">
+                  <h3 class="columns__title">3. Get it in front of my PM early</h3>
+                  <p>
+                    On our call, my PM pulled up HubSpot and showed me
+                    pre-formatted tab views on the table, which went straight
+                    into the requirements. Other additions were inspired by
+                    CRMs: a search bar, sorting by column, filters (date
+                    created with a date picker, record type, and activity), and
+                    color-coded tags for Watch and Profile.
+                  </p>
+                </li>
+                <li class="columns__item">
+                  <h3 class="columns__title">4. Onto hi-fi, fast</h3>
+                  <p>
+                    I created a high-fidelity comp in Figma, got it approved,
+                    and rapidly designed the rest of the screens, adding
+                    interaction notes for development. Then I cataloged what
+                    else in the app might need an information architecture
+                    reboot.
+                  </p>
+                </li>
+              </ol>
+              <div class="bento">
+                <figure class="figure col-span-6">
+                  <!-- TODO(Alissa): placeholder for 013-sketches.png -->
+                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+                  <figcaption class="figure__caption">
+                    <strong>Sketching for speed</strong> (not for beauty)
+                  </figcaption>
+                </figure>
+                <figure class="figure col-span-6">
+                  <!-- TODO(Alissa): placeholder for 014-dev-notes.png -->
+                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+                  <figcaption class="figure__caption">
+                    <strong>Interaction notes and labeling</strong> for
+                    engineering handoff
+                  </figcaption>
+                </figure>
+              </div>
+            </section>
+
+            <!-- Reflection -->
+            <section class="article__section" id="reflection" aria-labelledby="reflection-heading">
+              <div class="stack stack--tight">
+                <p class="eyebrow">Reflection</p>
+                <h2 id="reflection-heading" class="text-statement measure">
+                  The innovation belonged in the data, not the container
+                </h2>
+              </div>
+              <div class="bento">
+                <div class="card card--static col-span-6">
+                  <span class="icon-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>
+                  </span>
+                  <h3 class="card__title">Why reinvent the wheel?</h3>
+                  <p class="card__body">
+                    Almost every sales app uses a table structure to manage data
+                    records. This structure and IA is a strong force and not
+                    something we should innovate on.
+                  </p>
+                </div>
+                <div class="card card--static col-span-6">
+                  <span class="icon-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+                  </span>
+                  <h3 class="card__title">Faster is harder than it sounds</h3>
+                  <p class="card__body">
+                    Making the app faster to use sounds easier than it actually
+                    is. Speed came from removing steps: one table, one search,
+                    one place to check status.
+                  </p>
+                </div>
+              </div>
+              <hr class="divider" />
+              <nav class="case-footer" aria-label="More work">
+                <a class="button button--link case-footer__back" href="index.html#work">← Back to all work</a>
+                <a class="case-footer__next" href="ai-recommendations.html">
+                  <span class="eyebrow">Next case study</span>
+                  <span class="case-footer__title">AI <span class="text-nowrap">recommendations<span class="case-footer__arrow" aria-hidden="true">→</span></span></span>
+                </a>
+              </nav>
+            </section>
+
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="js/theme.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/article.js"></script>
+    <script src="js/screen-tabs.js"></script>
+  </body>
+</html>

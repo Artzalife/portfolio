@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="playful">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Data privacy — Alissa</title>
+    <meta
+      name="description"
+      content="Case study: turning a buried enterprise privacy setting into embedded protection. Lead UX Designer, shipped."
+    />
+    <link rel="icon" type="image/png" href="assets/images/brand/favicon-playful.png" />
+    <script>
+      /* Set the theme before CSS paints. Order + default match js/theme.js. */
+      (function () {
+        var themes = ["playful", "classy"];
+        var theme = themes[0];
+        try {
+          var stored = localStorage.getItem("portfolio-theme");
+          if (themes.indexOf(stored) !== -1) theme = stored;
+        } catch (e) {}
+        document.documentElement.dataset.theme = theme;
+        document
+          .querySelector('link[rel="icon"]')
+          .setAttribute("href", "assets/images/brand/favicon-" + theme + ".png");
+        document.documentElement.style.setProperty(
+          "--switcher-thumb-index",
+          String(themes.indexOf(theme))
+        );
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/tokens/primitives.css" />
+    <link rel="stylesheet" href="css/tokens/semantic.css" />
+    <link rel="stylesheet" href="css/tokens/theme-classy.css" />
+    <link rel="stylesheet" href="css/tokens/theme-playful.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components/button.css" />
+    <link rel="stylesheet" href="css/components/card.css" />
+    <link rel="stylesheet" href="css/components/tag.css" />
+    <link rel="stylesheet" href="css/components/theme-switcher.css" />
+    <link rel="stylesheet" href="css/components/brand-mark.css" />
+    <link rel="stylesheet" href="css/components/nav.css" />
+    <link rel="stylesheet" href="css/components/divider.css" />
+    <link rel="stylesheet" href="css/components/case-header.css" />
+    <link rel="stylesheet" href="css/components/section-nav.css" />
+    <link rel="stylesheet" href="css/components/figure.css" />
+    <link rel="stylesheet" href="css/components/quote.css" />
+    <link rel="stylesheet" href="css/components/callout.css" />
+    <link rel="stylesheet" href="css/components/tool-list.css" />
+    <link rel="stylesheet" href="css/components/columns.css" />
+    <link rel="stylesheet" href="css/components/case-hero.css" />
+    <link rel="stylesheet" href="css/components/icon-badge.css" />
+    <link rel="stylesheet" href="css/components/case-footer.css" />
+    <link rel="stylesheet" href="css/components/section-band.css" />
+    <link rel="stylesheet" href="css/components/screen-tabs.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="container">
+      <nav class="site-nav" aria-label="Main">
+        <a class="site-nav__brand" href="index.html" aria-label="Alissa, home">
+          <span class="brand-mark" aria-hidden="true">
+            <span class="brand-mark__layer brand-mark__layer--ink-1"></span>
+            <span class="brand-mark__layer brand-mark__layer--ink-2"></span>
+            <span class="brand-mark__layer brand-mark__layer--ink-3"></span>
+            <span class="brand-mark__layer brand-mark__layer--ink-4"></span>
+            <span class="brand-mark__layer brand-mark__layer--letters"></span>
+          </span>
+        </a>
+        <button
+          class="site-nav__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-menu"
+          hidden
+        >
+          <span class="site-nav__toggle-icon" aria-hidden="true"></span>
+          <span class="site-nav__toggle-label">Menu</span>
+        </button>
+        <div class="site-nav__menu" id="site-menu">
+          <ul class="site-nav__links">
+            <li>
+              <a class="site-nav__link" href="index.html" aria-current="true"
+                >Work</a
+              >
+            </li>
+            <!-- TODO(Alissa): these pages don't exist yet -->
+            <li><a class="site-nav__link" href="build.html">Build</a></li>
+            <li><a class="site-nav__link" href="about.html">About</a></li>
+            <li><a class="site-nav__link" href="contact.html">Contact</a></li>
+          </ul>
+          <fieldset class="theme-switcher theme-switcher--floating">
+            <legend class="theme-switcher__legend">I’m feelin…</legend>
+            <div class="theme-switcher__track">
+              <span class="theme-switcher__thumb" aria-hidden="true"></span>
+
+              <label class="theme-switcher__option">
+                <input type="radio" name="theme" value="playful" checked />
+                <span class="theme-switcher__label">Playful</span>
+              </label>
+
+              <label class="theme-switcher__option">
+                <input type="radio" name="theme" value="classy" />
+                <span class="theme-switcher__label">Classy</span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="section container">
+        <header class="case-header">
+          <div class="case-header__intro">
+            <ol class="breadcrumb" aria-label="Breadcrumb">
+              <li><a href="index.html#work"><span class="breadcrumb__arrow" aria-hidden="true">←</span>Work</a></li>
+              <li aria-current="page">Data privacy</li>
+            </ol>
+            <h1 class="text-display">
+              Making privacy protection
+              <span class="emphasis">impossible to miss</span>
+            </h1>
+            <p class="text-body-lg text-secondary measure">
+              A hidden privacy control had become a security risk. I turned it
+              into a clear, embedded protection workflow that protected
+              companies and reduced weekly support tickets.
+            </p>
+          </div>
+          <div class="case-header__facts stack stack--tight">
+          <dl class="facts">
+            <div class="facts__row">
+              <dt class="facts__label">Role</dt>
+              <dd class="facts__value">Lead UX Designer</dd>
+            </div>
+            <div class="facts__row">
+              <dt class="facts__label">Team</dt>
+              <dd class="facts__value">PM, 1 engineer, junior UX designer</dd>
+            </div>
+            <div class="facts__row">
+              <dt class="facts__label">Timeline</dt>
+              <dd class="facts__value">4 weeks, Winter 2026</dd>
+            </div>
+            <div class="facts__row">
+              <dt class="facts__label">Product</dt>
+              <dd class="facts__value">Enterprise B2B</dd>
+            </div>
+            <div class="facts__row">
+              <dt class="facts__label">Status</dt>
+              <dd class="facts__value">Shipped</dd>
+            </div>
+          </dl>
+          <p class="text-small">
+            The company name and sensitive information have been redacted. The
+            UI was recreated with a fictional brand in Claude Design.
+          </p>
+          </div>
+        </header>
+      </section>
+
+      <div class="case-hero">
+      <div class="container">
+        <figure class="figure">
+          <div class="case-hero__stage">
+          <!-- TODO(Alissa): placeholder for 001-privacy-hero.png -->
+          <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+          </div>
+        </figure>
+      </div>
+      </div>
+
+      <div class="section container">
+        <div class="article">
+          <aside class="article__nav">
+            <nav class="section-nav" aria-label="Case study sections">
+              <ul class="section-nav__list">
+                <li><a class="site-nav__link" href="#results">Results</a></li>
+                <li><a class="site-nav__link" href="#tools">Tools</a></li>
+                <li><a class="site-nav__link" href="#problem">The problem</a></li>
+                <li><a class="site-nav__link" href="#discovery">Discovery</a></li>
+                <li><a class="site-nav__link" href="#manage">01 Manage data protection</a></li>
+                <li><a class="site-nav__link" href="#setup">02 Protect data at setup</a></li>
+                <li><a class="site-nav__link" href="#existing">03 Future improvement</a></li>
+                <li><a class="site-nav__link" href="#reflection">Reflection</a></li>
+              </ul>
+            </nav>
+          </aside>
+
+          <div class="article__body">
+            <!-- Results -->
+            <section class="article__section" id="results" aria-labelledby="results-heading">
+              <div class="stack stack--tight">
+                <p class="eyebrow">Results</p>
+                <!-- TODO(Alissa): draft headline, from the homepage summary -->
+                <h2 id="results-heading" class="text-h2 measure">
+                  A buried privacy setting became embedded protection
+                </h2>
+              </div>
+              <div class="bento bento--stats">
+                <div class="card card--static col-span-4">
+                  <p class="card__stat">~40% fewer escalations</p>
+                  <p class="card__body">Related escalations dropped after launch, per Jira review</p>
+                </div>
+                <div class="card card--static col-span-4">
+                  <p class="card__stat">100% reviewed</p>
+                  <p class="card__body">First-time integrations require a privacy review before data syncs</p>
+                </div>
+                <div class="card card--static col-span-4">
+                  <p class="card__stat">Data protected</p>
+                  <p class="card__body">Sensitive domains and emails are blocked from ingestion</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Tools -->
+            <section class="article__section" id="tools" aria-labelledby="tools-heading">
+              <h2 id="tools-heading" class="eyebrow">Tools</h2>
+              <ul class="tool-list">
+                <li class="tool">
+                  <img class="tool__logo tool__logo--fill" src="assets/images/tool-logos/claude.png" alt="" loading="lazy" decoding="async" />
+                  <span><span class="tool__name">Claude</span><span class="tool__use">Original ideation, rebranded UI</span></span>
+                </li>
+                <li class="tool">
+                  <img class="tool__logo tool__logo--fill" src="assets/images/tool-logos/claude-code.png" alt="" loading="lazy" decoding="async" />
+                  <span><span class="tool__name">Claude Code</span><span class="tool__use">Prototyping, edge cases</span></span>
+                </li>
+                <li class="tool">
+                  <img class="tool__logo tool__logo--surface" src="assets/images/tool-logos/figma.png" alt="" loading="lazy" decoding="async" />
+                  <span><span class="tool__name">Figma</span><span class="tool__use">High-fidelity design, developer handoff</span></span>
+                </li>
+              </ul>
+            </section>
+
+            <!-- The problem -->
+            <section class="article__section" id="problem" aria-labelledby="problem-heading">
+              <div class="stack stack--tight">
+                <p class="eyebrow">The problem</p>
+                <h2 id="problem-heading" class="text-h2 measure">
+                  A hidden privacy control had become a security risk
+                </h2>
+              </div>
+              <p class="measure">
+                Sensitive emails were ingested, and the controls to prevent it
+                were buried.
+              </p>
+              <figure class="figure">
+                <!-- TODO(Alissa): placeholder for 005-old-privacy-page.png -->
+                <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+                <figcaption class="figure__caption">
+                  <strong>Before:</strong> limited use page hidden from
+                  integrations settings
+                </figcaption>
+              </figure>
+              <div class="stack stack--tight">
+                <p><strong>The existing experience was:</strong></p>
+                <ul class="columns columns--3">
+                  <li class="columns__item">
+                    <h3 class="columns__title">Hard to find</h3>
+                    <p>
+                      Email privacy controls were buried in settings,
+                      disconnected from Integrations, where data entered the
+                      platform.
+                    </p>
+                  </li>
+                  <li class="columns__item">
+                    <h3 class="columns__title">A source of recurring support issues</h3>
+                    <p>Users regularly submitted weekly support tickets and complaints.</p>
+                  </li>
+                  <li class="columns__item">
+                    <h3 class="columns__title">Limited functionality</h3>
+                    <p>Users could only add domains and emails one at a time.</p>
+                  </li>
+                </ul>
+              </div>
+            </section>
+
+            <!-- Discovery -->
+            <section class="article__section section-band" id="discovery" aria-labelledby="discovery-heading">
+              <div class="stack stack--tight">
+                <h2 id="discovery-heading" class="eyebrow">Discovery</h2>
+                <p class="measure">
+                  I audited the information architecture and existing flows,
+                  then looked at how other enterprise data companies approach
+                  email ingestion.
+                </p>
+                <p class="measure">
+                  I presented my findings to stakeholders, then partnered with
+                  the PM to shape a holistic approach.
+                </p>
+              </div>
+              <div class="stack stack--tight">
+                <p><strong>The questions that set up the decisions:</strong></p>
+                <ul class="columns columns--lead">
+                  <li class="columns__item">
+                    <h3 class="columns__title">Where users manage protected data</h3>
+                  </li>
+                  <li class="columns__item">
+                    <h3 class="columns__title">How to make protection mandatory</h3>
+                  </li>
+                </ul>
+              </div>
+            </section>
+
+            <!-- 01 -->
+            <section class="article__section" id="manage" aria-labelledby="manage-heading">
+              <div class="stack stack--tight">
+                <p class="eyebrow">01 Manage data protection</p>
+                <h2 id="manage-heading" class="text-h2 measure">Give privacy controls a clear home</h2>
+              </div>
+              <ul class="columns">
+                <li class="columns__item columns__item--featured">
+                  <h3 class="columns__title">Decision</h3>
+                  <p>Data privacy controls now live in Integrations.</p>
+                </li>
+                <li class="columns__item">
+                  <h3 class="columns__title">How</h3>
+                  <p>
+                    I collaborated with stakeholders to move data privacy
+                    controls into the existing Integrations settings.
+                  </p>
+                </li>
+              </ul>
+              <figure class="figure">
+                <!-- TODO(Alissa): placeholder for 006-ignore-list-bulk-delete.png -->
+                <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+                <figcaption class="figure__caption">
+                  <strong>Context and enterprise volume improvements</strong>
+                </figcaption>
+              </figure>
+              <ul class="columns columns--3">
+                <li class="columns__item">
+                  <h3 class="columns__title">Three dedicated tabs</h3>
+                  <p>One for each list type</p>
+                </li>
+                <li class="columns__item">
+                  <h3 class="columns__title">In-table audit trail</h3>
+                  <p>Date added and author, including system automated entries</p>
+                </li>
+                <li class="columns__item">
+                  <h3 class="columns__title">Bulk management</h3>
+                  <p>Upload, delete, search and filtering</p>
+                </li>
+              </ul>
+              <div class="bento">
+                <figure class="figure col-span-6">
+                  <!-- TODO(Alissa): placeholder for 007-subtext-tabs.png -->
+                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+                  <figcaption class="figure__caption">
+                    <strong>Subtext changes with each tab,</strong> providing
+                    context at the right time
+                  </figcaption>
+                </figure>
+                <figure class="figure col-span-6">
+                  <!-- TODO(Alissa): placeholder for 008-bulk-upload.png -->
+                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+                  <figcaption class="figure__caption">
+                    <strong>Bulk upload</strong> allows CSV upload with
+                    formatting instructions
+                  </figcaption>
+                </figure>
+              </div>
+            </section>
+
+            <!-- 02 -->
+            <section class="article__section" id="setup" aria-labelledby="setup-heading">
+              <div class="stack stack--tight">
+                <p class="eyebrow">02 Protect data at setup</p>
+                <h2 id="setup-heading" class="text-h2 measure">Quick and easy privacy wizard</h2>
+              </div>
+              <ul class="columns">
+                <li class="columns__item columns__item--featured">
+                  <h3 class="columns__title">Decision</h3>
+                  <p>A mandatory privacy wizard now shows as part of integration setup.</p>
+                </li>
+                <li class="columns__item">
+                  <h3 class="columns__title">How</h3>
+                  <p>The system surfaces likely protection, and users stay in control.</p>
+                </li>
+              </ul>
+                <div class="stack stack--tight">
+                  <p><strong>The wizard solution:</strong></p>
+                  <ul class="columns columns--lead columns--3">
+                    <li class="columns__item">
+                      <h3 class="columns__title">AI suggestions</h3>
+                      <p>
+                        Our AI models scan users’ data to suggest emails and
+                        domains to protect.
+                      </p>
+                    </li>
+                    <li class="columns__item">
+                      <h3 class="columns__title">User review</h3>
+                      <p>
+                        Users review what was found and uncheck anything they
+                        want to allow.
+                      </p>
+                    </li>
+                    <li class="columns__item">
+                      <h3 class="columns__title">Confirmation</h3>
+                      <p>
+                        An additional confirmation section protects our company,
+                        making customers liable for their choices.
+                      </p>
+                    </li>
+                  </ul>
+                </div>
+              <figure class="figure">
+                <!-- TODO(Alissa): placeholder for 009-privacy-wizard.png -->
+                <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+                <figcaption class="figure__caption">
+                  <strong>Privacy wizard</strong> with 3 accordion sections to
+                  review
+                </figcaption>
+              </figure>
+              <div class="section-band">
+                <div class="stack stack--tight">
+                  <p><strong>Design pattern swap:</strong></p>
+                  <ul class="columns columns--3">
+                    <li class="columns__item">
+                      <h3 class="columns__title">Existing pattern</h3>
+                      <p>
+                        Our design system calls for a stepper, but it didn’t fit
+                        this use case.
+                      </p>
+                    </li>
+                    <li class="columns__item">
+                      <h3 class="columns__title">The swap</h3>
+                      <p>
+                        After talking with an expert designer from Integrations,
+                        I simplified a 3-step dialog to one dialog with 3
+                        distinct content sections.
+                      </p>
+                    </li>
+                    <li class="columns__item">
+                      <h3 class="columns__title">Rationale</h3>
+                      <p>
+                        Users were already navigating a complex setup, so every
+                        added step created additional cognitive load.
+                      </p>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            <!-- 03 -->
+            <section class="article__section" id="existing" aria-labelledby="existing-heading">
+              <div class="stack stack--tight">
+                <p class="eyebrow">03 Future improvement</p>
+                <h2 id="existing-heading" class="text-h2 measure">Bringing existing accounts into the privacy step</h2>
+              </div>
+              <p class="measure">
+                The wizard protects new integrations, but existing accounts had
+                already finished setup. For the next iteration, we designed a
+                flow to engage them and get them to complete the privacy step.
+              </p>
+              <figure class="figure">
+                <!-- TODO(Alissa): placeholder for 010-existing-accounts-nudge.png -->
+                <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+                <figcaption class="figure__caption">
+                  <strong>Re-engagement flow:</strong> an email and an in-app
+                  nudge lead admins to the privacy step
+                </figcaption>
+              </figure>
+              <ul class="columns columns--3">
+                <li class="columns__item">
+                  <h3 class="columns__title">Two entry points</h3>
+                  <p>
+                    An email the admin receives and/or an in-app nudge when
+                    they log in.
+                  </p>
+                </li>
+                <li class="columns__item">
+                  <h3 class="columns__title">Content partnership</h3>
+                  <p>
+                    I worked closely with our UX Content Designer to get the
+                    wording right.
+                  </p>
+                </li>
+                <li class="columns__item">
+                  <h3 class="columns__title">Framing</h3>
+                  <p>
+                    We framed it as an added layer of protection, not a fix.
+                    The wording kept the focus on what admins gain, never on
+                    what setup had missed.
+                  </p>
+                </li>
+              </ul>
+            </section>
+
+            <!-- Reflection -->
+            <section class="article__section" id="reflection" aria-labelledby="reflection-heading">
+              <div class="stack stack--tight">
+                <p class="eyebrow">Reflection</p>
+                <h2 id="reflection-heading" class="text-statement measure">
+                  Good security UX doesn’t just protect users. It helps people
+                  make the right decision at the right moment
+                </h2>
+              </div>
+              <div class="bento">
+                <div class="card card--static col-span-12">
+                  <span class="icon-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
+                  </span>
+                  <h3 class="card__title">Ask me about</h3>
+                  <ul class="list list--accent">
+                    <li>How I handed the project over to a junior designer as a mentorship opportunity (for final flows)</li>
+                    <li>The Slack channel for Customer Success stakeholders we used to validate designs</li>
+                  </ul>
+                </div>
+              </div>
+              <hr class="divider" />
+              <nav class="case-footer" aria-label="More work">
+                <a class="button button--link case-footer__back" href="index.html#work">← Back to all work</a>
+                <!-- TODO(Alissa): point at the Intent AI page once it exists -->
+                <a class="case-footer__next" href="#">
+                  <span class="eyebrow">Next case study</span>
+                  <span class="case-footer__title">Intent <span class="text-nowrap">AI<span class="case-footer__arrow" aria-hidden="true">→</span></span></span>
+                </a>
+              </nav>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="js/theme.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/article.js"></script>
+    <script src="js/screen-tabs.js"></script>
+  </body>
+</html>

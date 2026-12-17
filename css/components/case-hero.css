@@ -34,3 +34,8 @@
   inset-inline: calc(50% - 50vw);
   background-color: var(--case-hero-bg);
 }
+
+/* Empty frame until the hero screen exists: wide screen shape */
+.case-hero__stage > .card__media--placeholder {
+  aspect-ratio: var(--card-media-aspect-subtle);
+}
