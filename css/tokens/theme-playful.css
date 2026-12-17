@@ -122,6 +122,12 @@
   --card-padding-block: var(--space-l);
   --card-padding-inline: var(--space-l);
   --card-backdrop-filter: blur(16px) saturate(140%);
+  /* Case card hover: Playful lifts the card instead (see --motion-hover-lift) */
+  --card-divider-hover-color: transparent;
+  --card-case-shadow-hover: var(--card-shadow-hover);
+  --card-rule-hover-height: 0;
+  --card-media-zoom-hover: 1;
+  --card-media-zoom-duration: var(--duration-base);
   --card-edge: conic-gradient(
     from 180deg at 50% 50%,
     var(--sky-300),

@@ -116,6 +116,13 @@
   --card-padding-block: var(--space-m);
   --card-padding-inline: 0;
   --card-backdrop-filter: none;
+  /* Case card hover: the top rule thickens to 4px in black (drawn
+     over the card, so nothing shifts), and the screen eases in slightly */
+  --card-divider-hover-color: var(--color-border-strong);
+  --card-case-shadow-hover: var(--card-shadow-hover);
+  --card-rule-hover-height: calc(var(--border-width-2) * 2);
+  --card-media-zoom-hover: 1.03;
+  --card-media-zoom-duration: var(--duration-slow);
   --card-edge: none;
   --card-edge-width: 0;
   --card-media-radius: var(--radius-image);
