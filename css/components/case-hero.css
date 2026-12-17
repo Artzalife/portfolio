@@ -35,6 +35,16 @@
   background-color: var(--case-hero-bg);
 }
 
+/* Bare variant: the screen alone, no bg-thumb frame, top corners slightly
+   rounded. The frame's shape is set per page with --case-hero-bare-aspect,
+   and the screen is cut flat at the bottom to fit it (it starts at the top). */
+.case-hero__stage > .card__media--bare {
+  margin-block-end: 0;
+  aspect-ratio: var(--case-hero-bare-aspect, auto);
+  background-color: transparent;
+  border-radius: var(--radius-12) var(--radius-12) 0 0;
+}
+
 /* Empty frame until the hero screen exists: wide screen shape */
 .case-hero__stage > .card__media--placeholder {
   aspect-ratio: var(--card-media-aspect-subtle);

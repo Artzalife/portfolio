@@ -20,6 +20,11 @@
   --columns-count: 3;
 }
 
+/* One column: the items stack, e.g. beside an image in a bento row */
+.columns--1 {
+  --columns-count: 1;
+}
+
 .columns__item {
   display: flex;
   flex-direction: column;

@@ -21,6 +21,14 @@
   aspect-ratio: var(--card-media-aspect-subtle);
 }
 
+/* Hug: a tall, narrow screen (a long menu) shown whole at a small size, its
+   frame hugging the screen at the start of its column, so it sits close to
+   text beside it. */
+.figure--hug > .card__media {
+  align-self: flex-start;
+  inline-size: min(100%, 16rem);
+}
+
 .figure__caption {
   max-width: var(--layout-reading-width);
   font-family: var(--font-body);

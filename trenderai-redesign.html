@@ -166,8 +166,16 @@
       <div class="container">
         <figure class="figure">
           <div class="case-hero__stage">
-          <!-- TODO(Alissa): placeholder for 001-hero.png -->
-          <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+          <!-- 20% taller than the image's cut-off at the band before (1902 / 658) -->
+          <div class="card__media card__media--bare" style="--case-hero-bare-aspect: 1902 / 658">
+            <img
+              class="card__image"
+              src="assets/images/trenderai/001-hero.png"
+              alt="The redesigned trender.ai home: tabs for All, Profiles, Watches, Contacts and Queue, filters and a name or company search above one table, with five rows selected and bulk actions to delete or convert them to a Profile or Watch."
+              width="1902"
+              height="718"
+            />
+          </div>
           </div>
         </figure>
       </div>
@@ -185,7 +193,7 @@
                 <li><a class="site-nav__link" href="#discovery">Discovery</a></li>
                 <li><a class="site-nav__link" href="#one-table">01 One table for every record</a></li>
                 <li><a class="site-nav__link" href="#details">02 The details that make it fast</a></li>
-                <li><a class="site-nav__link" href="#revisions">03 Small changes increased clarity</a></li>
+                <li><a class="site-nav__link" href="#final-design">Final shipped design</a></li>
                 <li><a class="site-nav__link" href="#process">Process</a></li>
                 <li><a class="site-nav__link" href="#reflection">Reflection</a></li>
               </ul>
@@ -206,7 +214,7 @@
                 <div class="card card--static col-span-6">
                   <p class="card__stat">50% faster time-to-value</p>
                   <p class="card__body">
-                    In usability sessions, users reached a finished profile’s
+                    In 8 usability sessions, users reached a finished profile’s
                     insights in half the time
                   </p>
                 </div>
@@ -238,7 +246,9 @@
                   <h3 class="columns__title">Background</h3>
                   <p>
                     trender.ai started as a social listening tool for marketers,
-                    organized as a feed of “channels.” After the pivot to sales
+                    organized as a feed of “channels.” A channel could be a
+                    Watch or a Profile, and in the redesign we stopped calling
+                    them channels and changed the language. After the pivot to sales
                     intelligence, reps needed to find, track and act on
                     specific prospects. The channel feed was overcrowded, hard
                     to scan, and built around content rather than people.
@@ -275,51 +285,64 @@
                 Users had to scroll often through large lists to find an exact
                 name, and that led to frustration.
               </p>
-              <div class="stack stack--tight">
-                <p><strong>What wasn’t working:</strong></p>
-                <ul class="columns columns--3">
-                  <li class="columns__item">
-                    <h3 class="columns__title">No fast way to find a record</h3>
-                    <p>No search, so every lookup meant scrolling.</p>
-                  </li>
-                  <li class="columns__item">
-                    <h3 class="columns__title">No bulk actions</h3>
-                    <p>Every record was handled one at a time.</p>
-                  </li>
-                  <li class="columns__item">
-                    <h3 class="columns__title">Unpredictable order</h3>
-                    <p>New channels were sometimes added out of order.</p>
-                  </li>
-                </ul>
-              </div>
-              <figure class="figure">
-                <!-- TODO(Alissa): placeholder for 002-before.png -->
-                <div class="card__media card__media--placeholder" aria-hidden="true"></div>
-                <figcaption class="figure__caption">
-                  <strong>Before (Dec 2023):</strong> channel-driven home, with
-                  prospects buried in a scrolling left menu
-                </figcaption>
-              </figure>
-              <div class="section-band">
-                <div class="stack stack--tight">
-                  <p><strong>What we heard from users:</strong></p>
-                  <div class="bento">
-                    <figure class="quote col-span-6">
-                      <blockquote class="quote__text">
-                        <span class="quote__mark">“</span>I love the concept but
-                        what do I do from here?<span class="quote__mark">”</span>
-                      </blockquote>
-                      <figcaption class="quote__cite">— User, usability testing</figcaption>
-                    </figure>
-                    <figure class="quote col-span-6">
-                      <blockquote class="quote__text">
-                        <span class="quote__mark">“</span>I can’t find the profile
-                        I just set up, on LinkedIn it says it went
-                        through.<span class="quote__mark">”</span>
-                      </blockquote>
-                      <figcaption class="quote__cite">— User, usability testing</figcaption>
-                    </figure>
+              <div class="bento">
+                <div class="stack stack--tight col-span-6 self-center">
+                  <p><strong>What wasn’t working:</strong></p>
+                  <ul class="columns columns--1">
+                    <li class="columns__item">
+                      <h3 class="columns__title">No fast way to find a record</h3>
+                      <p>No search, so every lookup meant scrolling.</p>
+                    </li>
+                    <li class="columns__item">
+                      <h3 class="columns__title">No bulk actions</h3>
+                      <p>Every record was handled one at a time.</p>
+                    </li>
+                    <li class="columns__item">
+                      <h3 class="columns__title">Unpredictable order</h3>
+                      <p>New channels were sometimes added out of order.</p>
+                    </li>
+                  </ul>
+                </div>
+                <figure class="figure figure--hug col-span-6">
+                  <div class="card__media card__media--fit">
+                    <img
+                      class="card__image"
+                      src="assets/images/trenderai/002-old-menu.png"
+                      alt="The old trender.ai left menu: a long Profiles list of 24 names, most with a pending clock icon, that users scrolled through to find one person."
+                      width="664"
+                      height="1428"
+                      loading="lazy"
+                    />
                   </div>
+                  <figcaption class="figure__caption">
+                    <strong>Before:</strong> every prospect lived in one long
+                    scrolling menu
+                  </figcaption>
+                </figure>
+              </div>
+            </section>
+
+            <!-- Discovery: the user research, then the competitors -->
+            <section class="article__section section-band" id="discovery" aria-labelledby="discovery-heading">
+              <div class="stack stack--tight">
+                <h2 id="discovery-heading" class="eyebrow">Discovery</h2>
+                <p><strong>What we heard from users:</strong></p>
+                <div class="bento">
+                  <figure class="quote col-span-6">
+                    <blockquote class="quote__text">
+                      <span class="quote__mark">“</span>I love the concept but
+                      what do I do from here?<span class="quote__mark">”</span>
+                    </blockquote>
+                    <figcaption class="quote__cite">— User, usability testing</figcaption>
+                  </figure>
+                  <figure class="quote col-span-6">
+                    <blockquote class="quote__text">
+                      <span class="quote__mark">“</span>I can’t find the profile
+                      I just set up, on LinkedIn it says it went
+                      through.<span class="quote__mark">”</span>
+                    </blockquote>
+                    <figcaption class="quote__cite">— User, usability testing</figcaption>
+                  </figure>
                 </div>
               </div>
               <div class="stack stack--tight">
@@ -331,20 +354,72 @@
                   handed them.
                 </p>
               </div>
-              <figure class="figure">
-                <!-- TODO(Alissa): placeholder for 004-old-menu.png -->
-                <div class="card__media card__media--placeholder" aria-hidden="true"></div>
-                <figcaption class="figure__caption">
-                  <strong>Before:</strong> every prospect lived in one long
-                  scrolling menu
-                </figcaption>
-              </figure>
+              <div class="stack stack--tight">
+                <h3 class="text-h3">Competitive research</h3>
+                <p class="measure">
+                  I looked at Outreach and HubSpot, the two sales tools most
+                  popular with our user base. (They also have the prettiest
+                  tables I’ve seen.)
+                </p>
+              </div>
+              <!-- Patterns list beside the two competitor tables, stacked -->
+              <div class="bento">
+                <div class="stack stack--tight col-span-4">
+                  <p><strong>Design patterns I used:</strong></p>
+                  <ul class="list list--accent">
+                    <li>Tabbed views with counts</li>
+                    <li>Filter dropdowns</li>
+                    <li>Name and company search</li>
+                    <li>Sortable columns</li>
+                    <li>Row checkboxes</li>
+                    <li>Bulk actions</li>
+                    <li>Status column</li>
+                    <li>Record type column</li>
+                    <li>Rows per page</li>
+                  </ul>
+                </div>
+                <div class="stack col-span-8">
+                  <figure class="figure">
+                    <div class="card__media card__media--fit">
+                      <img
+                        class="card__image"
+                        src="assets/images/trenderai/003-outreach.png"
+                        alt="Outreach’s Opportunities table: stage counts across the top, search and filters, and rows with health, stage, email activity and owner."
+                        width="1500"
+                        height="723"
+                        loading="lazy"
+                      />
+                    </div>
+                    <figcaption class="figure__caption">
+                      <strong>Outreach:</strong> a tool our users already used daily
+                    </figcaption>
+                  </figure>
+                  <figure class="figure">
+                    <div class="card__media card__media--fit">
+                      <img
+                        class="card__image"
+                        src="assets/images/trenderai/004-hubspot.png"
+                        alt="HubSpot’s Workflows table: saved view tabs, filter dropdowns, a search field and sortable columns with a checkbox on every row."
+                        width="1500"
+                        height="794"
+                        loading="lazy"
+                      />
+                    </div>
+                    <figcaption class="figure__caption">
+                      <strong>HubSpot:</strong> the table pattern our users already knew
+                    </figcaption>
+                  </figure>
+                </div>
+              </div>
             </section>
 
-            <!-- Discovery -->
-            <section class="article__section section-band" id="discovery" aria-labelledby="discovery-heading">
+            <!-- 01 -->
+            <section class="article__section" id="one-table" aria-labelledby="one-table-heading">
               <div class="stack stack--tight">
-                <h2 id="discovery-heading" class="eyebrow">Discovery</h2>
+                <p class="eyebrow">01 One table for every record</p>
+                <h2 id="one-table-heading" class="text-h2 measure">Users need a fast route to find a name or company</h2>
+              </div>
+              <div class="stack stack--tight">
                 <p><strong>There are two types of “records” in trender, and each lived in a separate menu:</strong></p>
                 <ul class="columns columns--lead">
                   <li class="columns__item">
@@ -356,53 +431,6 @@
                     <p>AI insights, social and web data, and AI icebreakers for outreach</p>
                   </li>
                 </ul>
-              </div>
-              <div class="stack stack--tight">
-                <h3 class="text-h3">Competitive research</h3>
-                <p class="measure">
-                  I looked at Outreach and HubSpot, the two sales tools most
-                  popular with our user base. (They also have the prettiest
-                  tables I’ve seen.)
-                </p>
-              </div>
-              <div class="bento">
-                <figure class="figure col-span-6">
-                  <!-- TODO(Alissa): placeholder for 005-outreach.png -->
-                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
-                  <figcaption class="figure__caption">
-                    <strong>Outreach:</strong> a tool our users already used daily
-                  </figcaption>
-                </figure>
-                <figure class="figure col-span-6">
-                  <!-- TODO(Alissa): placeholder for 006-hubspot.png -->
-                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
-                  <figcaption class="figure__caption">
-                    <strong>HubSpot:</strong> the table pattern our users already knew
-                  </figcaption>
-                </figure>
-              </div>
-              <!-- TODO(Alissa): draft questions, not in your note or the live page -->
-              <div class="stack stack--tight">
-                <p><strong>The questions that set up the decisions:</strong></p>
-                <ul class="columns columns--3">
-                  <li class="columns__item">
-                    <h3 class="columns__title">Where should every record live?</h3>
-                  </li>
-                  <li class="columns__item">
-                    <h3 class="columns__title">What makes finding and acting on a record fast?</h3>
-                  </li>
-                  <li class="columns__item">
-                    <h3 class="columns__title">What still slowed users down?</h3>
-                  </li>
-                </ul>
-              </div>
-            </section>
-
-            <!-- 01 -->
-            <section class="article__section" id="one-table" aria-labelledby="one-table-heading">
-              <div class="stack stack--tight">
-                <p class="eyebrow">01 One table for every record</p>
-                <h2 id="one-table-heading" class="text-h2 measure">Users need a fast route to find a name or company</h2>
               </div>
               <ul class="columns">
                 <li class="columns__item columns__item--featured">
@@ -417,27 +445,38 @@
                   </p>
                 </li>
               </ul>
-              <div class="bento">
-                <figure class="figure col-span-6">
-                  <!-- TODO(Alissa): placeholder for 007-old-table.png -->
-                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
-                  <figcaption class="figure__caption">
-                    <strong>Before:</strong> finding one prospect meant
-                    scrolling a long menu
-                  </figcaption>
-                </figure>
-                <figure class="figure col-span-6">
-                  <!-- TODO(Alissa): placeholder for 008-new-table.png -->
-                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
-                  <figcaption class="figure__caption">
-                    <strong>After:</strong> every prospect in one searchable
-                    table
-                  </figcaption>
-                </figure>
-              </div>
+              <!-- Full-page screens at full width, so the before and after can be read -->
               <figure class="figure">
-                <!-- TODO(Alissa): placeholder for 009-crm-solution (an animated GIF on the live site) -->
-                <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+                <div class="card__media card__media--fit">
+                  <img
+                    class="card__image"
+                    src="assets/images/trenderai/005-old-layout.png"
+                    alt="The old channel-driven home: a left menu of Saved Posts, a Search Queue of prospects and Topic Channels, beside a channel feed of posts and its search terms."
+                    width="2500"
+                    height="1589"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption class="figure__caption">
+                  <strong>Before (Dec 2023):</strong> finding one prospect meant
+                  scrolling a long menu
+                </figcaption>
+              </figure>
+              <figure class="figure">
+                <div class="card__media card__media--fit">
+                  <img
+                    class="card__image"
+                    src="assets/images/trenderai/006-new-layout.png"
+                    alt="The new home: one table of every record with tabs, filters and search, and Name, Company, Status, Type and Created columns showing new activity, running and queued records."
+                    width="2500"
+                    height="1575"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption class="figure__caption">
+                  <strong>After (Jan 2024):</strong> every prospect in one searchable
+                  table
+                </figcaption>
               </figure>
               <div class="stack stack--tight">
                 <p><strong>The CRM-like solution lets users:</strong></p>
@@ -449,130 +488,139 @@
                   <li>Filter views</li>
                 </ul>
               </div>
-              <figure class="figure">
-                <!-- TODO(Alissa): placeholder for 003-after.png -->
-                <div class="card__media card__media--placeholder" aria-hidden="true"></div>
-                <figcaption class="figure__caption">
-                  <strong>After (Jan 2024):</strong> CRM-style home, with every
-                  prospect searchable, sortable and actionable from one table
-                </figcaption>
-              </figure>
             </section>
 
-            <!-- 02 -->
+            <!-- 02: each detail beside its screen -->
             <section class="article__section" id="details" aria-labelledby="details-heading">
               <div class="stack stack--tight">
                 <p class="eyebrow">02 The details that make it fast</p>
                 <h2 id="details-heading" class="text-h2 measure">Full control = better usability</h2>
               </div>
-              <ul class="columns columns--3">
-                <li class="columns__item">
-                  <h3 class="columns__title">Search</h3>
-                  <p>Each prospect is searchable, so there’s no more scrolling long lists for one name.</p>
-                </li>
-                <li class="columns__item">
-                  <h3 class="columns__title">Bulk actions and tabs</h3>
-                  <p>Act on many records at once and switch views in one click.</p>
-                </li>
-                <li class="columns__item">
-                  <h3 class="columns__title">Status and type</h3>
-                  <p>
-                    See what’s new, processing or done at a glance, with
-                    Watches and Profiles clearly labeled in one list. No more
-                    wondering whether a profile went through.
-                  </p>
-                </li>
-              </ul>
               <div class="bento">
-                <figure class="figure col-span-4">
-                  <!-- TODO(Alissa): placeholder for 010-searchable.png -->
-                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+                <ul class="columns columns--1 col-span-5 self-center">
+                  <li class="columns__item">
+                    <h3 class="columns__title">Search</h3>
+                    <p>Each prospect is searchable, so there’s no more scrolling long lists for one name.</p>
+                  </li>
+                </ul>
+                <figure class="figure col-span-7">
+                  <div class="card__media card__media--fit">
+                    <img
+                      class="card__image"
+                      src="assets/images/trenderai/008-searchable.png"
+                      alt="Typing “Ben D” in the table’s search field narrows the list to two matching prospects."
+                      width="1500"
+                      height="823"
+                      loading="lazy"
+                    />
+                  </div>
                   <figcaption class="figure__caption">
                     <strong>Search:</strong> each prospect is searchable
                   </figcaption>
                 </figure>
-                <figure class="figure col-span-4">
-                  <!-- TODO(Alissa): placeholder for 011-bulk-actions.png -->
-                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+              </div>
+              <div class="bento">
+                <ul class="columns columns--1 col-span-5 self-center">
+                  <li class="columns__item">
+                    <h3 class="columns__title">Bulk actions and tabs</h3>
+                    <p>Act on many records at once and switch views in one click.</p>
+                  </li>
+                </ul>
+                <figure class="figure col-span-7">
+                  <div class="card__media card__media--fit">
+                    <img
+                      class="card__image"
+                      src="assets/images/trenderai/009-bulk-actions.png"
+                      alt="Two rows selected, with Delete, Convert to Profile and Convert to Watch actions above the table."
+                      width="1500"
+                      height="1136"
+                      loading="lazy"
+                    />
+                  </div>
                   <figcaption class="figure__caption">
                     <strong>Bulk actions and tabs:</strong> complete control at
                     speed
                   </figcaption>
                 </figure>
-                <figure class="figure col-span-4">
-                  <!-- TODO(Alissa): placeholder for 012-status.png -->
-                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+              </div>
+              <div class="bento">
+                <ul class="columns columns--1 col-span-5 self-center">
+                  <li class="columns__item">
+                    <h3 class="columns__title">Status and type</h3>
+                    <p>
+                      See what’s new, processing or done at a glance, with
+                      Watches and Profiles clearly labeled in one list. No more
+                      wondering whether a profile went through.
+                    </p>
+                  </li>
+                </ul>
+                <figure class="figure col-span-7">
+                  <div class="card__media card__media--fit">
+                    <img
+                      class="card__image"
+                      src="assets/images/trenderai/010-status.png"
+                      alt="The Status and Type columns: New Activity with a date, Done and Running, beside Profile and Watch tags."
+                      width="1314"
+                      height="747"
+                      loading="lazy"
+                    />
+                  </div>
                   <figcaption class="figure__caption">
                     <strong>Status and type:</strong> visibility on new and
                     recently completed records
                   </figcaption>
                 </figure>
               </div>
-            </section>
-
-            <!-- 03 -->
-            <section class="article__section" id="revisions" aria-labelledby="revisions-heading">
-              <div class="stack stack--tight">
-                <p class="eyebrow">03 Small changes increased clarity</p>
-                <h2 id="revisions-heading" class="text-h2 measure">Final design revisions</h2>
-              </div>
-              <figure class="figure">
-                <!-- TODO(Alissa): placeholder for 015-home-redlines.png -->
-                <div class="card__media card__media--placeholder" aria-hidden="true"></div>
-                <figcaption class="figure__caption">
-                  <strong>Home page areas modified in red,</strong> numbered to
-                  match the list below
-                </figcaption>
-              </figure>
-              <ol class="columns columns--3">
-                <li class="columns__item">
-                  <h3 class="columns__title">1. Status column</h3>
-                  <p>
-                    Changed the “New Activity” column to “Status,” which shows
-                    new activity plus processing or queued info.
-                  </p>
-                </li>
-                <li class="columns__item">
-                  <h3 class="columns__title">2. Queue icons</h3>
-                  <p>Added queue icons so users can see status at a glance.</p>
-                </li>
-                <li class="columns__item">
-                  <h3 class="columns__title">3. One clear path</h3>
-                  <p>
-                    Removed old nav links for Profile and Watch channels,
-                    leaving one clear path to every record.
-                  </p>
-                </li>
-              </ol>
-              <figure class="figure">
-                <!-- TODO(Alissa): placeholder for 017-modified-home.png -->
-                <div class="card__media card__media--placeholder" aria-hidden="true"></div>
-                <figcaption class="figure__caption">
-                  <strong>Modified home page</strong>
-                </figcaption>
-              </figure>
-              <div class="bento">
-                <figure class="figure col-span-6">
-                  <!-- TODO(Alissa): placeholder for 016-empty-states.png -->
-                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+              <!-- Full-page screen: text above, screen at full width -->
+              <div class="stack">
+                <ul class="columns columns--1 measure">
+                  <li class="columns__item">
+                    <h3 class="columns__title">Empty states</h3>
+                    <p>Supportive empty states help new users know what to do first.</p>
+                  </li>
+                </ul>
+                <figure class="figure">
+                  <div class="card__media card__media--fit">
+                    <img
+                      class="card__image"
+                      src="assets/images/trenderai/013-empty-state.png"
+                      alt="The empty home table for a new user: an illustration and a welcome message explaining what appears here, a link to get the Chrome extension and a link to book a meeting."
+                      width="2500"
+                      height="1575"
+                      loading="lazy"
+                    />
+                  </div>
                   <figcaption class="figure__caption">
                     <strong>Supportive empty states</strong> help new users
                     know what to do first
                   </figcaption>
                 </figure>
-                <figure class="figure col-span-6">
-                  <!-- TODO(Alissa): placeholder for 018-search-clear.png -->
-                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
-                  <figcaption class="figure__caption">
-                    <strong>Usability update:</strong> an X to clear the search
-                    field
-                  </figcaption>
-                </figure>
               </div>
             </section>
 
-            <!-- Process -->
-            <section class="article__section section-band" id="process" aria-labelledby="process-heading">
+            <!-- Final shipped design: the key screen, in a band with extra room -->
+            <section class="article__section section-band section-band--feature" id="final-design" aria-labelledby="final-design-heading">
+              <h2 id="final-design-heading" class="eyebrow">Final shipped design</h2>
+              <figure class="figure">
+                <div class="card__media card__media--fit">
+                  <img
+                    class="card__image"
+                    src="assets/images/trenderai/007-crm-solution.gif"
+                    alt="Animation of the shipped home table: searching, sorting and filtering records, with Watch and Profile tags and status for each row."
+                    width="1786"
+                    height="886"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption class="figure__caption">
+                  <strong>Shipped:</strong> search, sort and filter every record in
+                  one table
+                </figcaption>
+              </figure>
+            </section>
+
+            <!-- Process: four short steps, 2 x 2 -->
+            <section class="article__section" id="process" aria-labelledby="process-heading">
               <div class="stack stack--tight">
                 <p class="eyebrow">Process</p>
                 <h2 id="process-heading" class="text-h2 measure">From sketch to handoff in 1 week</h2>
@@ -580,57 +628,21 @@
               <ol class="columns">
                 <li class="columns__item">
                   <h3 class="columns__title">1. Sketch first</h3>
-                  <p>
-                    Quick sketches helped me organize the content and decide on
-                    column headers before opening Figma.
-                  </p>
+                  <p>Organized the content and column headers before opening Figma.</p>
                 </li>
                 <li class="columns__item">
                   <h3 class="columns__title">2. Reuse the design system</h3>
-                  <p>
-                    I moved into mid-fi designs in Figma using a table
-                    component I’d previously designed for our design system.
-                  </p>
+                  <p>Built mid-fi screens on the table component I’d designed for our design system.</p>
                 </li>
                 <li class="columns__item">
                   <h3 class="columns__title">3. Get it in front of my PM early</h3>
-                  <p>
-                    On our call, my PM pulled up HubSpot and showed me
-                    pre-formatted tab views on the table, which went straight
-                    into the requirements. Other additions were inspired by
-                    CRMs: a search bar, sorting by column, filters (date
-                    created with a date picker, record type, and activity), and
-                    color-coded tags for Watch and Profile.
-                  </p>
+                  <p>She showed me HubSpot’s tab views, which went straight into the requirements.</p>
                 </li>
                 <li class="columns__item">
                   <h3 class="columns__title">4. Onto hi-fi, fast</h3>
-                  <p>
-                    I created a high-fidelity comp in Figma, got it approved,
-                    and rapidly designed the rest of the screens, adding
-                    interaction notes for development. Then I cataloged what
-                    else in the app might need an information architecture
-                    reboot.
-                  </p>
+                  <p>Got the comp approved, designed the remaining screens and added interaction notes for handoff.</p>
                 </li>
               </ol>
-              <div class="bento">
-                <figure class="figure col-span-6">
-                  <!-- TODO(Alissa): placeholder for 013-sketches.png -->
-                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
-                  <figcaption class="figure__caption">
-                    <strong>Sketching for speed</strong> (not for beauty)
-                  </figcaption>
-                </figure>
-                <figure class="figure col-span-6">
-                  <!-- TODO(Alissa): placeholder for 014-dev-notes.png -->
-                  <div class="card__media card__media--placeholder" aria-hidden="true"></div>
-                  <figcaption class="figure__caption">
-                    <strong>Interaction notes and labeling</strong> for
-                    engineering handoff
-                  </figcaption>
-                </figure>
-              </div>
             </section>
 
             <!-- Reflection -->

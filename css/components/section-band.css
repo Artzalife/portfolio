@@ -16,6 +16,12 @@
   clip-path: inset(0 -100vmax);
 }
 
+/* Feature: the one screen that matters most (e.g. the final shipped design),
+   given extra room above and below to set it apart. */
+.section-band--feature {
+  padding-block: var(--space-4xl);
+}
+
 .section-band .eyebrow {
   color: var(--section-band-eyebrow);
 }
