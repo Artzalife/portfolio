@@ -28,3 +28,9 @@
   line-height: var(--line-height-body);
   color: var(--color-text-secondary);
 }
+
+/* Side-by-side figures in a bento row: each frame fits its own screen,
+   and both start at the top of the row. */
+.bento > .figure {
+  align-self: start;
+}

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1600" />
+    <title>SalesSignal · Data privacy controls</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../ai-recommendations/brand.css" />
+    <link rel="stylesheet" href="privacy.css" />
+    <!--
+      The new Data privacy controls page, in Integrations.
+      URL options:
+        ?tab=internal | ignore | block   which list is open (default internal)
+        &select=1,2                      rows (1-based) shown selected, Delete active
+        &modal=upload                    the Bulk upload dialog over the page
+    -->
+  </head>
+  <body>
+    <div class="app" style="position: relative">
+      <header data-shell="topbar" data-workspace="Larkspur"></header>
+      <nav data-shell="sidebar" data-active="integrations" aria-label="Main"></nav>
+
+      <main class="main">
+        <div class="crumbs">
+          <span class="crumb-bar" style="--bw:64px"></span><svg class="icon"><use href="../ai-recommendations/icons.svg#chevron-right" /></svg>
+          <span class="crumb-bar" style="--bw:86px"></span><svg class="icon"><use href="../ai-recommendations/icons.svg#chevron-right" /></svg>
+          <span class="crumb-bar crumb-bar--current" style="--bw:150px"></span>
+        </div>
+
+        <div class="page-head">
+          <div class="page-head__text">
+            <h1 class="page-title">Data privacy controls</h1>
+            <p class="page-sub">
+              Control which domains and email addresses are captured, excluded, or permanently blocked
+              from your integrations. <span class="link-u">Learn more</span>
+            </p>
+          </div>
+          <span class="split">
+            <span><svg class="icon"><use href="../ai-recommendations/icons.svg#plus" /></svg>Add domains/emails</span>
+            <span><svg class="icon"><use href="../ai-recommendations/icons.svg#chevron-down" /></svg></span>
+          </span>
+        </div>
+
+        <section class="panel">
+          <div class="ptabs" id="tabs"></div>
+          <div class="panel__body">
+            <p class="tab-help" id="help"></p>
+            <div class="tbox">
+              <div class="tbar">
+                <span class="tbar__count" id="count"></span>
+                <span class="btn btn--danger" id="delete"><svg class="icon"><use href="../ai-recommendations/icons.svg#trash" /></svg>Delete</span>
+                <span class="btn btn--outline"><svg class="icon"><use href="../ai-recommendations/icons.svg#filter" /></svg>Filters</span>
+                <span class="search"><svg class="icon"><use href="../ai-recommendations/icons.svg#search" /></svg><span id="search"></span></span>
+              </div>
+              <div class="trow trow--head">
+                <span class="checkbox" id="all"></span>
+                <span>Domain / email</span><span>Date added</span><span>Managed by</span><span style="justify-self: center">Actions</span>
+              </div>
+              <div id="rows"></div>
+              <div class="pager">
+                <span><svg class="icon"><use href="../ai-recommendations/icons.svg#chevrons-left" /></svg></span>
+                <span><svg class="icon"><use href="../ai-recommendations/icons.svg#chevron-left" /></svg></span>
+                <span class="is-current">1</span><span>2</span><span>3</span><span>4</span>
+                <span><svg class="icon"><use href="../ai-recommendations/icons.svg#chevron-right" /></svg></span>
+                <span><svg class="icon"><use href="../ai-recommendations/icons.svg#chevrons-right" /></svg></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <div class="scrim" id="upload" hidden>
+        <div class="dialog">
+          <div class="dialog__head">
+            <span class="dialog__icon"><svg class="icon"><use href="../ai-recommendations/icons.svg#file-sheet" /></svg></span>
+            <span class="dialog__title">Bulk upload</span>
+            <svg class="icon dialog__close"><use href="../ai-recommendations/icons.svg#x" /></svg>
+          </div>
+          <div class="dialog__body">
+            <div>
+              <p>Upload a CSV with 2 columns:</p>
+              <ol style="margin: 4px 0 0; padding-left: 22px">
+                <li><b style="color: var(--ss-black); font-weight: 600">Domain or email:</b> one per row</li>
+                <li><b style="color: var(--ss-black); font-weight: 600">List:</b> Internal domains, Ignore, or Block</li>
+              </ol>
+            </div>
+            <span class="link" style="gap: 8px; font-weight: 500"><svg class="icon"><use href="../ai-recommendations/icons.svg#download" /></svg>Download a template file</span>
+            <div style="display: grid; justify-items: center; gap: 10px; padding: 34px 24px; border: 1.5px dashed var(--ss-gray-300); border-radius: 12px; background: var(--ss-gray-50); text-align: center">
+              <span style="display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--ss-teal-100); color: var(--ss-teal-700)"><svg class="icon"><use href="../ai-recommendations/icons.svg#upload" /></svg></span>
+              <p style="color: var(--ss-black)">Drag and drop a file or <span class="link-u">select a file</span></p>
+              <p style="font-size: 13px; color: var(--ss-gray-600)">Accepted format: .csv</p>
+            </div>
+          </div>
+          <div class="dialog__foot">
+            <span class="btn btn--outline">Back</span>
+            <span class="btn btn--disabled">Upload list</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../ai-recommendations/shell.js"></script>
+    <script>
+      const ICON = (id) => `<svg class="icon"><use href="../ai-recommendations/icons.svg#${id}" /></svg>`;
+      const SYNC = { who: "system", by: "sync" };
+      const LISTS = {
+        internal: {
+          label: "Internal domains", noun: "internal domains", search: "Search internal domains",
+          help: "Exclude internal engagements from contact timelines and activity feeds. Add every domain your company owns.<br><b>Common additions:</b> parent company domains, subsidiary domains, and acquired company domains.",
+          rows: [
+            ["@larkspur.com", "Feb 12, 2026", SYNC],
+            ["@larkspur-labs.com", "Feb 12, 2026", { who: "AB", by: "admin" }],
+            ["@lk-consulting.com", "Feb 12, 2026", SYNC],
+            ["@larkspur.eu", "Feb 12, 2026", SYNC],
+            ["@larkspur-asia.com", "Feb 14, 2026", { who: "LC", by: "admin" }],
+            ["@lk-ventures.com", "Feb 12, 2026", SYNC],
+            ["@larkspur-support.com", "Feb 12, 2026", SYNC],
+          ],
+        },
+        ignore: {
+          label: "Ignore list", noun: "ignored entries", search: "Search ignore list",
+          help: "Engagements are excluded only when every participant is on this list. Any engagement with an unlisted participant is still synced. No data is deleted.<br><b>Common uses:</b> recruiting agencies, PR firms, vendors, seller domains.",
+          rows: [
+            ["@talentforge.com", "Feb 12, 2026", SYNC],
+            ["@clearwater-pr.com", "Feb 12, 2026", SYNC],
+            ["@hirepath.io", "Feb 13, 2026", { who: "AB", by: "admin" }],
+            ["@vendorly.com", "Feb 12, 2026", SYNC],
+            ["@sellerbase.co", "Feb 12, 2026", SYNC],
+            ["@pinemedia-pr.com", "Feb 16, 2026", { who: "LC", by: "admin" }],
+            ["@staffwise.com", "Feb 12, 2026", SYNC],
+          ],
+        },
+        block: {
+          label: "Block & deletion list", noun: "blocked entries", search: "Search block list",
+          help: "Blocked domains and addresses are never synced, and all existing data tied to them is deleted.<br><b>Common uses:</b> CEO email addresses, legal counsel, board members, law firm domains.",
+          rows: [
+            ["dana.whitfield@larkspur.com", "Feb 12, 2026", { who: "AB", by: "admin" }],
+            ["legal@larkspur.com", "Feb 12, 2026", { who: "AB", by: "admin" }],
+            ["board@larkspur.com", "Feb 12, 2026", SYNC],
+            ["@hollis-mercer.law", "Feb 13, 2026", SYNC],
+            ["@brandt-osei-legal.com", "Feb 13, 2026", { who: "LC", by: "admin" }],
+            ["m.okafor@larkspur.com", "Feb 15, 2026", { who: "LC", by: "admin" }],
+          ],
+        },
+      };
+
+      const q = new URLSearchParams(location.search);
+      const key = LISTS[q.get("tab")] ? q.get("tab") : "internal";
+      const list = LISTS[key];
+      const selected = (q.get("select") || "").split(",").filter(Boolean).map(Number);
+
+      document.getElementById("tabs").innerHTML = Object.entries(LISTS)
+        .map(([k, l]) => `<span class="ptab${k === key ? " is-active" : ""}">${l.label}<span class="ptab__count">${l.rows.length}</span></span>`)
+        .join("");
+      document.getElementById("help").innerHTML = list.help;
+      document.getElementById("search").textContent = list.search;
+      document.getElementById("count").innerHTML = selected.length
+        ? `${selected.length} selected <span>of ${list.rows.length} ${list.noun}</span>`
+        : `${list.rows.length} ${list.noun}`;
+      if (!selected.length) document.getElementById("delete").classList.add("is-disabled");
+      if (selected.length) document.getElementById("all").classList.add(selected.length === list.rows.length ? "is-checked" : "is-mixed");
+
+      document.getElementById("rows").innerHTML = list.rows
+        .map(([name, date, m], i) => {
+          const on = selected.includes(i + 1);
+          const who = m.who === "system" ? `<span class="who who--system">${ICON("logo")}</span>` : `<span class="who">${m.who}</span>`;
+          const by = m.by === "sync" ? `<span class="tag tag--sync">SalesSignal sync</span>` : `<span class="tag tag--admin">Admin</span>`;
+          return `<div class="trow${on ? " is-selected" : ""}">
+            <span class="checkbox${on ? " is-checked" : ""}"></span>
+            <span class="domain">${name}</span>
+            <span class="added">${who}${date}</span>
+            <span>${by}</span>
+            <svg class="icon more"><use href="../ai-recommendations/icons.svg#more-h" /></svg>
+          </div>`;
+        })
+        .join("");
+
+      if (q.get("modal") === "upload") document.getElementById("upload").hidden = false;
+    </script>
+  </body>
+</html>

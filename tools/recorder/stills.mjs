@@ -35,14 +35,39 @@ const STILLS = [
   ["card-guidance.png", "anim/02-guidance.html", 1200, CARD_SCREEN],
 ];
 
+// Case study 2: the privacy screens, rebuilt in SalesSignal for the Larkspur workspace.
+const SHELL_HERO = ".app { height: 860px !important; min-height: 0 !important; overflow: hidden; }";
+const FLAT_DIALOG = ".dialog { box-shadow: none !important; border: 1px solid var(--ss-border); }";
+const PRIVACY_STILLS = [
+  // Hero: the new controls page in the shell, cut off below the fold
+  ["001-privacy-hero.png", "controls.html", 1600, { crop: ".app", css: SHELL_HERO }],
+  ["005-old-privacy-page.png", "before.html", 1600, { crop: ".app" }],
+  // The controls page on the Ignore list, three rows selected, Delete active
+  ["006-ignore-list-bulk-delete.png", "controls.html?tab=ignore&select=2,3,6", 1600, { crop: ".app" }],
+  ["007-subtext-tabs.png", "tabs.html", 900, { crop: ".artboard" }],
+  // Zoomed in on the dialog, with a little of the darkened page around it
+  ["008-bulk-upload.png", "controls.html?modal=upload", 1600, { crop: ".dialog", pad: 72 }],
+  ["009-privacy-wizard.png", "wizard.html", 820, { crop: ".dialog", css: FLAT_DIALOG }],
+  ["009-privacy-wizard-confirmed.png", "wizard.html?state=confirmed", 820, { crop: ".dialog", css: FLAT_DIALOG }],
+  // 03: existing accounts, email and in-app dialog side by side
+  ["010-existing-accounts-nudge.png", "nudges.html", 1440, { crop: ".artboard" }],
+  // Homepage card: the page content only, no shell
+  ["card-controls.png", "controls.html", 1200, { crop: ".main", css: "body { width: 1200px; } .topbar, .sidebar { display: none !important; } .app { grid-template-columns: 1fr; grid-template-areas: 'main'; grid-template-rows: auto; min-height: 0; } .pager { display: none; }" }],
+];
+
+const GROUPS = [
+  { out: OUT, base: BASE, stills: STILLS },
+  { out: fileURLToPath(new URL("../../assets/images/privacy/", import.meta.url)), base: "/prototypes/privacy/", stills: PRIVACY_STILLS },
+];
+
 // Optional: pass file names to export only those, e.g. `npm run stills -- card-guidance.png`
 const ONLY = process.argv.slice(2);
 
-await mkdir(OUT, { recursive: true });
+for (const g of GROUPS) await mkdir(g.out, { recursive: true });
 const { server, origin } = await serve();
 const browser = await chromium.launch();
 try {
-  for (const [name, page, width, opts = {}] of STILLS) {
+  for (const { out: OUT, base: BASE, stills } of GROUPS) for (const [name, page, width, opts = {}] of stills) {
     if (ONLY.length && !ONLY.includes(name)) continue;
     const ctx = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 2, reducedMotion: "reduce" });
     const tab = await ctx.newPage();
@@ -51,7 +76,12 @@ try {
     await tab.evaluate(() => document.fonts.ready);
     // Animation frames: crop to the artboard so there's no empty viewport below it.
     const board = await tab.$(opts.crop ?? ".artboard");
-    if (board) await board.screenshot({ path: OUT + name, omitBackground: Boolean(opts.crop) });
+    if (board && opts.pad) {
+      // Zoomed crop: the element plus `pad` px of what's around it
+      const box = await board.boundingBox();
+      const clip = { x: box.x - opts.pad, y: box.y - opts.pad, width: box.width + opts.pad * 2, height: box.height + opts.pad * 2 };
+      await tab.screenshot({ path: OUT + name, clip });
+    } else if (board) await board.screenshot({ path: OUT + name, omitBackground: Boolean(opts.crop) });
     else await tab.screenshot({ path: OUT + name, fullPage: true });
     console.log("saved", name);
     await ctx.close();

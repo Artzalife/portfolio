@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=820" />
+    <title>SalesSignal · Privacy wizard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../ai-recommendations/brand.css" />
+    <link rel="stylesheet" href="privacy.css" />
+    <!--
+      The mandatory privacy wizard shown during integration setup.
+      ?state=review     first open: Internal domains expanded, nothing confirmed (default)
+      ?state=confirmed  every list confirmed, both boxes checked, launch enabled
+    -->
+    <style>
+      body { width: 820px; padding: 40px; background: var(--ss-page); }
+      .artboard { display: grid; }
+      .dialog { width: 740px; }
+      .dialog__body { gap: 14px; background: var(--ss-gray-50); }
+      .dialog__lede { padding: 0 24px 22px; font-size: 16px; line-height: 25px; color: var(--ss-gray-700); }
+      .dialog__head { border-bottom: 0; padding-bottom: 12px; }
+
+      .acc { background: var(--ss-white); border: 1px solid var(--ss-border); border-radius: 12px; overflow: hidden; }
+      .acc__head { display: flex; align-items: center; gap: 16px; padding: 18px 20px; }
+      .acc__text { flex: 1; display: grid; gap: 4px; }
+      .acc__title { font-size: 17px; font-weight: 600; color: var(--ss-black); }
+      .acc__meta { font-size: 14px; color: var(--ss-gray-600); }
+      .acc__chev { width: 22px; height: 22px; color: var(--ss-gray-700); }
+      .status { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 6px; font-size: 14px; font-weight: 500; white-space: nowrap; }
+      .status .icon { width: 15px; height: 15px; }
+      .status--review { background: var(--ss-tag-orange-bg); color: var(--ss-tag-orange-fg); }
+      .status--review::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+      .status--ok { background: var(--ss-tag-green-bg); color: var(--ss-tag-green-fg); }
+
+      .acc__body { display: grid; gap: 14px; padding: 16px 20px 20px; border-top: 1px solid var(--ss-border); background: var(--ss-gray-50); }
+      .picklist { border: 1px solid var(--ss-border); border-radius: 10px; background: var(--ss-white); overflow: hidden; }
+      .pick { display: flex; align-items: center; gap: 14px; height: 46px; padding: 0 16px; border-bottom: 1px solid var(--ss-border); font-size: 15px; color: var(--ss-black); }
+      .pick:last-child { border-bottom: 0; }
+      .pick--head { background: var(--ss-gray-100); font-size: 13px; font-weight: 500; color: var(--ss-gray-700); }
+      .pick--head span:last-child { margin-left: auto; font-weight: 400; color: var(--ss-gray-600); }
+      .acc__body .btn { justify-self: end; }
+
+      .ack { display: grid; gap: 14px; padding: 18px 20px; border: 1px solid #cfdcf7; border-radius: 12px; background: #f3f7fe; }
+      .ack__title { font-size: 16px; font-weight: 600; color: var(--ss-black); }
+      .ack label { display: flex; gap: 12px; font-size: 15px; line-height: 23px; color: var(--ss-black); }
+      .ack .checkbox { margin-top: 3px; }
+    </style>
+  </head>
+  <body>
+    <div class="artboard">
+      <div class="dialog">
+        <div class="dialog__head">
+          <span class="dialog__icon"><svg class="icon"><use href="../ai-recommendations/icons.svg#shield-check" /></svg></span>
+          <span class="dialog__title">Review your privacy settings</span>
+        </div>
+        <p class="dialog__lede">Data syncing starts the moment you launch. Confirm your exclusions and blocks before proceeding.</p>
+        <div class="dialog__body" id="body"></div>
+        <div class="dialog__foot">
+          <span class="btn btn--outline">Exit</span>
+          <span class="btn" id="launch">Confirm &amp; launch integration <svg class="icon"><use href="../ai-recommendations/icons.svg#arrow-right" /></svg></span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const ICON = (id, cls = "icon") => `<svg class="${cls}"><use href="../ai-recommendations/icons.svg#${id}" /></svg>`;
+      const confirmed = new URLSearchParams(location.search).get("state") === "confirmed";
+      const LISTS = [
+        ["Internal domains", "7 domains · Excluded from contact timelines and activity feeds"],
+        ["Ignore list", "7 entries · Skipped only when every participant is listed · no data deleted"],
+        ["Block & deletion list", "6 entries · Never synced · existing data permanently deleted"],
+      ];
+      const DOMAINS = ["@larkspur.com", "@larkspur-labs.com", "@lk-consulting.com", "@larkspur.eu", "@larkspur-asia.com"];
+
+      const status = confirmed
+        ? `<span class="status status--ok">${ICON("check")}Confirmed</span>`
+        : `<span class="status status--review">Needs review</span>`;
+
+      const acc = ([title, meta], i) => {
+        const open = !confirmed && i === 0;
+        const body = open
+          ? `<div class="acc__body">
+              <div class="picklist">
+                <div class="pick pick--head"><span class="checkbox is-checked"></span><span>SELECT / DESELECT ALL</span><span>7 of 7 selected</span></div>
+                ${DOMAINS.map((d) => `<div class="pick"><span class="checkbox is-checked"></span>${d}</div>`).join("")}
+              </div>
+              <span class="btn btn--primary">${ICON("check")}Confirm selection</span>
+            </div>`
+          : "";
+        return `<div class="acc">
+          <div class="acc__head">
+            <div class="acc__text"><span class="acc__title">${title}</span><span class="acc__meta">${meta}</span></div>
+            ${status}
+            ${ICON(open ? "chevron-up" : "chevron-down", "icon acc__chev")}
+          </div>${body}
+        </div>`;
+      };
+
+      const ack = confirmed
+        ? `<div class="ack"><span class="ack__title">Confirm &amp; acknowledge</span>
+            <label><span class="checkbox is-checked"></span>I understand that ignored engagements are excluded only when all participants match, and that blocked entries permanently delete all associated historical data.</label>
+            <label><span class="checkbox is-checked"></span>I understand that data starts syncing the moment I launch this integration.</label></div>`
+        : `<div class="ack"><span class="ack__title">Confirm configuration</span>
+            <label><span class="checkbox"></span>I have reviewed my privacy configuration and understand what will be ignored and blocked.</label>
+            <label><span class="checkbox"></span>I understand data ingestion begins when I save and launch the integration.</label></div>`;
+
+      document.getElementById("body").innerHTML = LISTS.map(acc).join("") + ack;
+      document.getElementById("launch").classList.add(confirmed ? "btn--primary" : "btn--disabled");
+    </script>
+  </body>
+</html>

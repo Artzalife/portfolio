@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1600" />
+    <title>SalesSignal · Before: Domains &amp; Emails</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../ai-recommendations/brand.css" />
+    <link rel="stylesheet" href="privacy.css" />
+    <!-- The old page: a limited-use list hidden in Settings › Privacy & compliance,
+         away from Integrations. One entry at a time, no bulk actions. -->
+    <style>
+      .old { width: 900px; background: var(--ss-white); border: 1px solid var(--ss-border); border-radius: 12px; overflow: hidden; }
+      .old__bar { padding: 18px 24px; background: var(--ss-teal-700); color: var(--ss-white); font-size: 17px; font-weight: 600; }
+      .old__body { display: grid; gap: 16px; padding: 20px 24px 24px; font-size: 15px; line-height: 24px; color: var(--ss-gray-700); }
+      .old__body ul { margin: 0; padding-left: 22px; }
+      .add { display: flex; align-items: center; gap: 18px; }
+      .field { flex: 1; height: 44px; display: flex; align-items: center; padding: 0 14px; border: 1px solid var(--ss-gray-300); border-radius: 8px; color: var(--ss-gray-400); }
+      .radio { display: inline-flex; align-items: center; gap: 8px; color: var(--ss-black); }
+      .radio::before { content: ""; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--ss-gray-400); box-sizing: border-box; }
+      .radio.is-on::before { border: 5px solid var(--ss-teal-700); }
+      .list { border: 1px solid var(--ss-border); border-radius: 10px; overflow: hidden; }
+      .list__bar { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: var(--ss-gray-50); border-bottom: 1px solid var(--ss-border); }
+      .count { font-size: 15px; font-weight: 600; color: var(--ss-black); }
+      .lrow { display: grid; grid-template-columns: 1fr auto auto 40px; gap: 24px; align-items: center; height: 52px; padding: 0 16px; border-bottom: 1px solid var(--ss-border); color: var(--ss-black); }
+      .lrow:last-child { border-bottom: 0; }
+      .lrow--head { height: 42px; background: var(--ss-gray-50); font-size: 13px; font-weight: 500; color: var(--ss-gray-600); grid-template-columns: 1fr 240px; }
+      .lrow .icon { width: 20px; height: 20px; color: var(--ss-gray-700); justify-self: end; }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header data-shell="topbar" data-workspace="Larkspur"></header>
+      <nav data-shell="sidebar" data-active="settings" aria-label="Main"></nav>
+
+      <main class="main">
+        <div class="crumbs">
+          <span class="crumb-bar" style="--bw:64px"></span><svg class="icon"><use href="../ai-recommendations/icons.svg#chevron-right" /></svg>
+          <span class="crumb-bar" style="--bw:140px"></span><svg class="icon"><use href="../ai-recommendations/icons.svg#chevron-right" /></svg>
+          <span class="crumb-bar crumb-bar--current" style="--bw:120px"></span>
+        </div>
+        <h1 class="page-title">Domains &amp; Emails</h1>
+
+        <section class="old">
+          <div class="old__bar">Ignored &amp; blocked domains and emails</div>
+          <div class="old__body">
+            <div>
+              <p>SalesSignal automatically captures your team’s interactions with external contacts by:</p>
+              <ul>
+                <li>Recording scheduled meetings with external participants</li>
+                <li>Syncing emails with external contacts, customers, and prospects</li>
+              </ul>
+            </div>
+            <p>Use <span class="link-u">ignore</span> or <span class="link-u">block</span> settings to control which meetings and emails are brought into the system. <span class="link-u">Learn more</span></p>
+            <div class="add">
+              <span class="field">Add domain or email</span>
+              <span class="radio is-on">Ignore</span><span class="radio">Block</span>
+              <span class="btn btn--primary">Add to list</span>
+            </div>
+            <div class="list">
+              <div class="list__bar">
+                <span class="count">12 domains/emails</span>
+                <span class="search"><svg class="icon"><use href="../ai-recommendations/icons.svg#search" /></svg>Search by domain or email</span>
+              </div>
+              <div class="lrow lrow--head"><span>Domain / email</span><span>Rule</span></div>
+              <div id="rows"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="../ai-recommendations/shell.js"></script>
+    <script>
+      document.getElementById("rows").innerHTML = ["aol.com", "distract.co.uk", "earthlink.net", "gmail.com", "hotmail.be", "hotmail.com"]
+        .map((d) => `<div class="lrow"><span>${d}</span><span class="radio is-on">Ignore</span><span class="radio">Block</span><svg class="icon"><use href="../ai-recommendations/icons.svg#trash" /></svg></div>`)
+        .join("");
+    </script>
+  </body>
+</html>
