@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="playful">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About — Alissa</title>
+    <meta
+      name="description"
+      content="About me: a designer who leads with empathy and enthusiasm. Speaking, mentoring, press and writing."
+    />
+    <link rel="icon" type="image/png" href="assets/images/brand/favicon-playful.png" />
+    <script>
+      /* Set the theme before CSS paints. Order + default match js/theme.js. */
+      (function () {
+        var themes = ["playful", "classy"];
+        var theme = themes[0];
+        try {
+          var stored = localStorage.getItem("portfolio-theme");
+          if (themes.indexOf(stored) !== -1) theme = stored;
+        } catch (e) {}
+        document.documentElement.dataset.theme = theme;
+        document
+          .querySelector('link[rel="icon"]')
+          .setAttribute("href", "assets/images/brand/favicon-" + theme + ".png");
+        document.documentElement.style.setProperty(
+          "--switcher-thumb-index",
+          String(themes.indexOf(theme))
+        );
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/tokens/primitives.css" />
+    <link rel="stylesheet" href="css/tokens/semantic.css" />
+    <link rel="stylesheet" href="css/tokens/theme-classy.css" />
+    <link rel="stylesheet" href="css/tokens/theme-playful.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components/button.css" />
+    <link rel="stylesheet" href="css/components/card.css" />
+    <link rel="stylesheet" href="css/components/tag.css" />
+    <link rel="stylesheet" href="css/components/theme-switcher.css" />
+    <link rel="stylesheet" href="css/components/brand-mark.css" />
+    <link rel="stylesheet" href="css/components/nav.css" />
+    <link rel="stylesheet" href="css/components/divider.css" />
+    <link rel="stylesheet" href="css/components/case-header.css" />
+    <link rel="stylesheet" href="css/components/section-nav.css" />
+    <link rel="stylesheet" href="css/components/figure.css" />
+    <link rel="stylesheet" href="css/components/quote.css" />
+    <link rel="stylesheet" href="css/components/callout.css" />
+    <link rel="stylesheet" href="css/components/tool-list.css" />
+    <link rel="stylesheet" href="css/components/columns.css" />
+    <link rel="stylesheet" href="css/components/case-hero.css" />
+    <link rel="stylesheet" href="css/components/icon-badge.css" />
+    <link rel="stylesheet" href="css/components/case-footer.css" />
+    <link rel="stylesheet" href="css/components/section-band.css" />
+    <link rel="stylesheet" href="css/components/screen-tabs.css" />
+    <link rel="stylesheet" href="css/components/collage.css" />
+    <link rel="stylesheet" href="css/components/timeline.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="container">
+      <nav class="site-nav" aria-label="Main">
+        <a class="site-nav__brand" href="index.html" aria-label="Alissa, home">
+          <span class="brand-mark" aria-hidden="true">
+            <span class="brand-mark__layer brand-mark__layer--ink-1"></span>
+            <span class="brand-mark__layer brand-mark__layer--ink-2"></span>
+            <span class="brand-mark__layer brand-mark__layer--ink-3"></span>
+            <span class="brand-mark__layer brand-mark__layer--ink-4"></span>
+            <span class="brand-mark__layer brand-mark__layer--letters"></span>
+          </span>
+        </a>
+        <button
+          class="site-nav__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-menu"
+          hidden
+        >
+          <span class="site-nav__toggle-icon" aria-hidden="true"></span>
+          <span class="site-nav__toggle-label">Menu</span>
+        </button>
+        <div class="site-nav__menu" id="site-menu">
+          <ul class="site-nav__links">
+            <li><a class="site-nav__link" href="index.html">Work</a></li>
+            <li><a class="site-nav__link" href="build.html">Build</a></li>
+            <li>
+              <a class="site-nav__link" href="about.html" aria-current="page"
+                >About</a
+              >
+            </li>
+            <!-- TODO(Alissa): this page doesn't exist yet -->
+            <li><a class="site-nav__link" href="contact.html">Contact</a></li>
+          </ul>
+          <fieldset class="theme-switcher theme-switcher--floating">
+            <legend class="theme-switcher__legend">I’m feelin…</legend>
+            <div class="theme-switcher__track">
+              <span class="theme-switcher__thumb" aria-hidden="true"></span>
+
+              <label class="theme-switcher__option">
+                <input type="radio" name="theme" value="playful" checked />
+                <span class="theme-switcher__label">Playful</span>
+              </label>
+
+              <label class="theme-switcher__option">
+                <input type="radio" name="theme" value="classy" />
+                <span class="theme-switcher__label">Classy</span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- Intro: who I am, beside a collage of three moments.
+           TODO(Alissa): photos still load from the live site; save them
+           into assets/images/about/ before launch. -->
+      <section class="section container">
+        <header class="case-header">
+          <div class="case-header__intro">
+            <h1 class="text-display">
+              I lead with empathy
+              <span class="emphasis">and enthusiasm</span>
+            </h1>
+            <p class="text-body-lg text-secondary measure">
+              I’m outgoing and community-minded. I love mentoring, building
+              team culture and helping teammates feel excited to experiment.
+            </p>
+          </div>
+          <div class="case-header__media">
+            <div class="collage">
+              <figure class="collage__photo">
+                <img
+                  src="https://images.squarespace-cdn.com/content/v1/5a9af9be5b409ba79feb114a/3e0f8683-d394-4e7b-8e8e-d5611aaec131/IMG_9698.JPG?format=1000w"
+                  alt="Alissa with design author Steve Krug at UXPA Boston."
+                />
+                <figcaption class="collage__caption">
+                  <strong>Sat next to design author Steve Krug at lunch, omg!</strong> UXPA Boston, 2026
+                </figcaption>
+              </figure>
+              <figure class="collage__photo">
+                <img
+                  src="https://images.squarespace-cdn.com/content/v1/5a9af9be5b409ba79feb114a/b4da8a07-12f9-400e-8041-ed4eb72be25b/IMG_0941.JPG?format=1000w"
+                  alt="A full-length outfit photo of Alissa at the Config conference in San Francisco."
+                />
+                <figcaption class="collage__caption">
+                  <strong>’Fit check.</strong> Config, San Francisco, 2024
+                </figcaption>
+              </figure>
+              <figure class="collage__photo">
+                <img
+                  src="https://images.squarespace-cdn.com/content/v1/5a9af9be5b409ba79feb114a/ccd55c80-a50d-4b9c-bed3-b5f1c006db96/IMG_0094.png?format=1000w"
+                  alt="Alissa volunteering on an eco school build in the Guatemalan jungle."
+                />
+                <figcaption class="collage__caption">
+                  <strong>Volunteered building an eco school in the jungle!</strong> Guatemala, 2023
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </header>
+      </section>
+
+      <!-- Timeline: talks, press and writing, newest first -->
+      <section class="section container" aria-labelledby="timeline-heading">
+        <div class="stack stack--loose">
+          <div class="stack stack--tight">
+            <p class="eyebrow">Speaking, press and writing</p>
+            <h2 id="timeline-heading" class="text-h2 measure">Sharing what I learn</h2>
+          </div>
+          <ol class="timeline">
+            <li class="timeline__year">
+              <h3 class="timeline__label">2026</h3>
+              <ol class="timeline__items">
+                <li class="timeline__item">
+                  <article class="card card--static timeline__card--media">
+                    <img
+                      class="timeline__thumb"
+                      src="https://images.squarespace-cdn.com/content/v1/5a9af9be5b409ba79feb114a/7f8d27f4-8b7e-4b51-9d1d-2825a4bd82a7/1788268094177.jpg?format=750w"
+                      alt="Talk poster: No, you can't have a prototype, with a photo of Alissa."
+                      loading="lazy"
+                    />
+                    <div class="timeline__text">
+                      <p class="timeline__meta">Lightning talk · September</p>
+                      <h4 class="card__title">No, you can’t have a prototype</h4>
+                      <p class="card__body">
+                        DesignxRI Design Week. Pushing back on rushed solutions to
+                        avoid solving the wrong problem.
+                      </p>
+                    </div>
+                  </article>
+                </li>
+                <li class="timeline__item">
+                  <article class="card card--static">
+                    <p class="timeline__meta">Article · June</p>
+                    <h4 class="card__title">Dear Claude Code, I’m not a quitter</h4>
+                    <p class="card__body">Learning AI coding on an enterprise design team</p>
+                    <div class="card__actions">
+                      <a class="button button--link" href="https://alissamarr.medium.com/dear-claude-code-im-not-a-quitter-8c24758ebffc">Read on Medium <span aria-hidden="true">→</span></a>
+                    </div>
+                  </article>
+                </li>
+              </ol>
+            </li>
+            <li class="timeline__year">
+              <h3 class="timeline__label">2025</h3>
+              <ol class="timeline__items">
+                <li class="timeline__item">
+                  <article class="card card--static">
+                    <p class="timeline__meta">Workshop · Spring</p>
+                    <h4 class="card__title">Agentic AI design thinking</h4>
+                    <p class="card__body">
+                      Led 30 UX designers at ZoomInfo, with the VP of Product
+                      attending
+                    </p>
+                  </article>
+                </li>
+              </ol>
+            </li>
+            <li class="timeline__year">
+              <h3 class="timeline__label">2024</h3>
+              <ol class="timeline__items">
+                <li class="timeline__item">
+                  <article class="card card--static timeline__card--media">
+                    <span class="timeline__star" role="img" aria-label="Highlight">★</span>
+                    <img
+                      class="timeline__thumb"
+                      src="https://images.squarespace-cdn.com/content/v1/5a9af9be5b409ba79feb114a/89c5cdd0-0dd5-4c24-8805-40901138cd63/Screenshot+2026-09-16+at+10.51.20%E2%80%AFAM.png?format=750w"
+                      alt="The LA Times article, with a photo of Alissa."
+                      loading="lazy"
+                    />
+                    <div class="timeline__text">
+                      <p class="timeline__meta">Press · March</p>
+                      <h4 class="card__title">LA Times: Is AI a job killer?</h4>
+                      <p class="card__body">
+                        “You need to have a human with expertise and knowledge
+                        about the customer and the business problem.”
+                      </p>
+                      <div class="card__actions">
+                        <a class="button button--link" href="https://www.latimes.com/business/story/2024-03-20/for-hard-hit-tech-workers-ai-is-a-silver-lining">Read the article <span aria-hidden="true">→</span></a>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+                <li class="timeline__item">
+                  <article class="card card--static">
+                    <p class="timeline__meta">Lightning talk · March</p>
+                    <h4 class="card__title">10 things I learned at an early-stage startup</h4>
+                    <p class="card__body">World IA Day, Providence</p>
+                  </article>
+                </li>
+              </ol>
+            </li>
+            <li class="timeline__year">
+              <h3 class="timeline__label">2023</h3>
+              <ol class="timeline__items">
+                <li class="timeline__item">
+                  <article class="card card--static timeline__card--media">
+                    <img
+                      class="timeline__thumb"
+                      src="https://images.squarespace-cdn.com/content/v1/5a9af9be5b409ba79feb114a/fbf6f152-e914-4fa0-bcde-54429692ba09/Screenshot+2024-05-15+at+10.59.59%E2%80%AFAM.png?format=750w"
+                      alt="UXtweak's Women in UX feature card for Alissa Marr, UX Designer."
+                      loading="lazy"
+                    />
+                    <div class="timeline__text">
+                      <p class="timeline__meta">Feature · October</p>
+                      <h4 class="card__title">UXtweak: Women in UX</h4>
+                      <p class="card__body">
+                        From bootcamp grad to a UX team of one. It led to my
+                        “Design Team of One” sessions on ADPList, with 25+ mentees.
+                      </p>
+                      <div class="card__actions">
+                        <a class="button button--link" href="https://blog.uxtweak.com/alissa-marr-ux-team-of-one/">Read the feature <span aria-hidden="true">→</span></a>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+              </ol>
+            </li>
+            <li class="timeline__year">
+              <h3 class="timeline__label">2021</h3>
+              <ol class="timeline__items">
+                <li class="timeline__item">
+                  <article class="card card--static">
+                    <p class="timeline__meta">Panel · June</p>
+                    <h4 class="card__title">Protecting your mental health during a job search</h4>
+                    <p class="card__body">General Assembly, virtual</p>
+                  </article>
+                </li>
+                <li class="timeline__item">
+                  <article class="card card--static">
+                    <p class="timeline__meta">Article · March</p>
+                    <h4 class="card__title">New UXers, it’s not imposter syndrome</h4>
+                    <p class="card__body">The unfair weight of being a “new” designer</p>
+                    <div class="card__actions">
+                      <a class="button button--link" href="https://medium.com/@alissamarr/dear-new-uxers-its-not-imposter-syndrome-91996013d134">Read on Medium <span aria-hidden="true">→</span></a>
+                    </div>
+                  </article>
+                </li>
+              </ol>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/theme.js"></script>
+    <script src="js/nav.js"></script>
+  </body>
+</html>

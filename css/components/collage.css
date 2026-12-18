@@ -1,0 +1,96 @@
+/* ==========================================================================
+   COLLAGE — three captioned photos, overlapping side to side like polaroids
+   Each photo sits whole, at its own proportions, on a surface-coloured
+   print with its caption written underneath. No thumb tint behind them.
+   Photos overlap only at their sides, and each caption leaves room for the
+   next photo, so every caption stays readable. Later photos sit in front.
+   Markup: .collage > figure.collage__photo × 3 > img + figcaption
+   ========================================================================== */
+
+.collage {
+  --collage-overlap: 10%;
+  display: flex;
+  align-items: flex-start;
+}
+
+.collage__photo {
+  flex: 0 0 44%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-step-8);
+  margin: 0;
+  padding: var(--space-step-8);
+  background-color: var(--color-bg-surface);
+  border-radius: var(--card-media-radius);
+  box-shadow: var(--shadow-card);
+}
+
+.collage__photo + .collage__photo {
+  margin-inline-start: calc(-1 * var(--collage-overlap));
+}
+
+.collage__photo img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.collage__caption {
+  font-size: var(--text-size-small);
+  line-height: var(--line-height-body);
+  color: var(--color-text-secondary);
+}
+
+.collage__caption strong {
+  color: var(--color-text-primary);
+}
+
+/* Keep each caption clear of the photo that overlaps it on the right */
+.collage__photo:not(:last-child) .collage__caption {
+  padding-inline-end: calc(var(--collage-overlap) / 0.44);
+}
+
+/* A loose, hand-placed feel: a little turn and a stagger */
+.collage__photo:nth-child(1) {
+  margin-block-start: var(--space-stack-loose);
+  rotate: -4deg;
+}
+
+.collage__photo:nth-child(2) {
+  rotate: 3deg;
+}
+
+.collage__photo:nth-child(3) {
+  margin-block-start: var(--space-step-48);
+  rotate: -2deg;
+}
+
+/* Narrow screens: the prints stack, staggered left and right, each big
+   enough to read its caption. They touch but don't cover each other. */
+@media (width < 48em) {
+  .collage {
+    flex-direction: column;
+    gap: var(--space-stack-default);
+  }
+
+  .collage__photo {
+    flex: none;
+    inline-size: 78%;
+  }
+
+  .collage__photo + .collage__photo {
+    margin-inline-start: 0;
+  }
+
+  .collage__photo:nth-child(n) {
+    margin-block-start: 0;
+  }
+
+  .collage__photo:nth-child(2) {
+    align-self: flex-end;
+  }
+
+  .collage__photo:not(:last-child) .collage__caption {
+    padding-inline-end: 0;
+  }
+}

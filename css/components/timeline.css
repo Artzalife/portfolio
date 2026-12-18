@@ -1,0 +1,131 @@
+/* ==========================================================================
+   TIMELINE — years down the left, small cards along a rail on the right
+   Newest first. Each item is a dot on the rail and one small card: a meta
+   line (kind · month), a title, one line, and a link when there's one.
+   A starred item gets an accent star in its top corner.
+   Markup: ol.timeline > li.timeline__year > (h3.timeline__label +
+   ol.timeline__items > li.timeline__item > .card.card--static)
+   ========================================================================== */
+
+.timeline,
+.timeline__items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline__year {
+  display: grid;
+  grid-template-columns: repeat(var(--layout-columns), minmax(0, 1fr));
+  column-gap: var(--layout-bento-column-gap);
+}
+
+.timeline__label {
+  grid-column: span 2;
+  padding-block-start: var(--space-stack-default);
+  font-family: var(--font-display);
+  font-size: var(--text-size-h2);
+  font-weight: var(--font-weight-display);
+  letter-spacing: var(--letter-spacing-display);
+  line-height: var(--line-height-heading);
+  font-variant-numeric: lining-nums;
+  color: var(--color-text-accent);
+}
+
+/* The rail: one line down the cards, unbroken between years */
+.timeline__items {
+  grid-column: 3 / span 8;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-default);
+  padding-block-end: var(--space-stack-loose);
+  padding-inline-start: var(--space-stack-loose);
+  border-inline-start: var(--border-width-1) solid var(--color-border-strong);
+}
+
+.timeline__year:last-child .timeline__items {
+  padding-block-end: 0;
+}
+
+.timeline__item {
+  position: relative;
+}
+
+/* The dot, centred on the rail, level with the card's meta line */
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(var(--card-padding-block) + var(--space-step-4));
+  inset-inline-start: calc(
+    -1 * var(--space-stack-loose) - var(--space-step-4) - var(--border-width-1) / 2
+  );
+  inline-size: var(--space-step-8);
+  block-size: var(--space-step-8);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-text-accent);
+}
+
+/* Small card: tighter gap than a default card */
+.timeline__item > .card {
+  gap: var(--space-stack-tight);
+}
+
+.timeline__meta {
+  font-size: var(--text-size-small);
+  font-weight: var(--font-weight-strong);
+  color: var(--color-text-eyebrow);
+}
+
+/* Media card: a preview image (poster, article) beside the text.
+   The image is shown whole, at its own proportions, with no tint behind. */
+.timeline__card--media {
+  display: grid;
+  grid-template-columns: 24% minmax(0, 1fr);
+  column-gap: var(--space-stack-loose);
+  align-items: center;
+}
+
+.timeline__thumb {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--card-media-radius);
+}
+
+.timeline__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-tight);
+}
+
+/* Starred: an accent star in the top corner */
+.timeline__star {
+  position: absolute;
+  inset-block-start: var(--card-padding-block);
+  inset-inline-end: var(--card-padding-inline);
+  font-size: var(--text-size-h3);
+  line-height: 1;
+  color: var(--color-text-accent);
+}
+
+/* Narrow screens: the year sits above its cards */
+@media (width < 48em) {
+  .timeline__year {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-stack-tight);
+  }
+
+  .timeline__label,
+  .timeline__items {
+    grid-column: 1 / -1;
+  }
+
+  .timeline__label {
+    padding-block-start: 0;
+  }
+}

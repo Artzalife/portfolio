@@ -23,6 +23,19 @@
   grid-column: span 5;
 }
 
+/* Media: a picture in place of the facts (e.g. the About page collage).
+   It takes half the row, so the intro gives up a column. */
+.case-header__media {
+  grid-column: span 6;
+  align-self: center;
+}
+
+@media (width >= 48em) {
+  .case-header:has(> .case-header__media) > .case-header__intro {
+    grid-column: span 6;
+  }
+}
+
 /* ---------- Breadcrumb: ← Work / Current page ----------
    Body type in sentence case. The back link leads with an arrow and is
    secondary until hovered; the current page is primary. */
@@ -111,7 +124,8 @@
   }
 
   .case-header__intro,
-  .case-header__facts {
+  .case-header__facts,
+  .case-header__media {
     grid-column: 1 / -1;
   }
 }
