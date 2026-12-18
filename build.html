@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="playful">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Build — Alissa</title>
+    <meta
+      name="description"
+      content="AI agents and tools I built, from a research synthesis agent adopted by my team to a daily Slack horoscope."
+    />
+    <link rel="icon" type="image/png" href="assets/images/brand/favicon-playful.png" />
+    <script>
+      /* Set the theme before CSS paints. Order + default match js/theme.js. */
+      (function () {
+        var themes = ["playful", "classy"];
+        var theme = themes[0];
+        try {
+          var stored = localStorage.getItem("portfolio-theme");
+          if (themes.indexOf(stored) !== -1) theme = stored;
+        } catch (e) {}
+        document.documentElement.dataset.theme = theme;
+        document
+          .querySelector('link[rel="icon"]')
+          .setAttribute("href", "assets/images/brand/favicon-" + theme + ".png");
+        document.documentElement.style.setProperty(
+          "--switcher-thumb-index",
+          String(themes.indexOf(theme))
+        );
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/tokens/primitives.css" />
+    <link rel="stylesheet" href="css/tokens/semantic.css" />
+    <link rel="stylesheet" href="css/tokens/theme-classy.css" />
+    <link rel="stylesheet" href="css/tokens/theme-playful.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components/button.css" />
+    <link rel="stylesheet" href="css/components/card.css" />
+    <link rel="stylesheet" href="css/components/tag.css" />
+    <link rel="stylesheet" href="css/components/theme-switcher.css" />
+    <link rel="stylesheet" href="css/components/brand-mark.css" />
+    <link rel="stylesheet" href="css/components/nav.css" />
+    <link rel="stylesheet" href="css/components/divider.css" />
+    <link rel="stylesheet" href="css/components/case-header.css" />
+    <link rel="stylesheet" href="css/components/section-nav.css" />
+    <link rel="stylesheet" href="css/components/figure.css" />
+    <link rel="stylesheet" href="css/components/quote.css" />
+    <link rel="stylesheet" href="css/components/callout.css" />
+    <link rel="stylesheet" href="css/components/tool-list.css" />
+    <link rel="stylesheet" href="css/components/columns.css" />
+    <link rel="stylesheet" href="css/components/case-hero.css" />
+    <link rel="stylesheet" href="css/components/icon-badge.css" />
+    <link rel="stylesheet" href="css/components/case-footer.css" />
+    <link rel="stylesheet" href="css/components/section-band.css" />
+    <link rel="stylesheet" href="css/components/screen-tabs.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="container">
+      <nav class="site-nav" aria-label="Main">
+        <a class="site-nav__brand" href="index.html" aria-label="Alissa, home">
+          <span class="brand-mark" aria-hidden="true">
+            <span class="brand-mark__layer brand-mark__layer--ink-1"></span>
+            <span class="brand-mark__layer brand-mark__layer--ink-2"></span>
+            <span class="brand-mark__layer brand-mark__layer--ink-3"></span>
+            <span class="brand-mark__layer brand-mark__layer--ink-4"></span>
+            <span class="brand-mark__layer brand-mark__layer--letters"></span>
+          </span>
+        </a>
+        <button
+          class="site-nav__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-menu"
+          hidden
+        >
+          <span class="site-nav__toggle-icon" aria-hidden="true"></span>
+          <span class="site-nav__toggle-label">Menu</span>
+        </button>
+        <div class="site-nav__menu" id="site-menu">
+          <ul class="site-nav__links">
+            <li><a class="site-nav__link" href="index.html">Work</a></li>
+            <li>
+              <a class="site-nav__link" href="build.html" aria-current="page"
+                >Build</a
+              >
+            </li>
+            <!-- TODO(Alissa): these pages don't exist yet -->
+            <li><a class="site-nav__link" href="about.html">About</a></li>
+            <li><a class="site-nav__link" href="contact.html">Contact</a></li>
+          </ul>
+          <fieldset class="theme-switcher theme-switcher--floating">
+            <legend class="theme-switcher__legend">I’m feelin…</legend>
+            <div class="theme-switcher__track">
+              <span class="theme-switcher__thumb" aria-hidden="true"></span>
+
+              <label class="theme-switcher__option">
+                <input type="radio" name="theme" value="playful" checked />
+                <span class="theme-switcher__label">Playful</span>
+              </label>
+
+              <label class="theme-switcher__option">
+                <input type="radio" name="theme" value="classy" />
+                <span class="theme-switcher__label">Classy</span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- Intro: headline, philosophy and the facts at a glance -->
+      <section class="section container">
+        <header class="case-header">
+          <div class="case-header__intro">
+            <h1 class="text-display">
+              AI agents from serious
+              <span class="emphasis">to playful</span>
+            </h1>
+            <p class="text-body-lg text-secondary measure">
+              The best tools make space for deep thinking, creativity and
+              pockets of joy. I automate the repetition and build frameworks,
+              so I can focus on meaningful work.
+            </p>
+          </div>
+          <div class="case-header__facts stack stack--tight">
+            <dl class="facts">
+              <!-- TODO(Alissa): confirm the count once the workflow agent is in -->
+              <div class="facts__row">
+                <dt class="facts__label">Agents</dt>
+                <dd class="facts__value">3, built on an enterprise UX team</dd>
+              </div>
+              <div class="facts__row">
+                <dt class="facts__label">Adopted</dt>
+                <dd class="facts__value">1 agent, UX Synthi Pal, used by other designers</dd>
+              </div>
+              <div class="facts__row">
+                <dt class="facts__label">Built with</dt>
+                <dd class="facts__value">Claude, Claude Code, GitHub, internal AI tool, Slack integration</dd>
+              </div>
+            </dl>
+          </div>
+        </header>
+      </section>
+
+      <div class="section section--flush-end container">
+        <div class="article">
+          <aside class="article__nav">
+            <nav class="section-nav" aria-label="Build sections">
+              <ul class="section-nav__list">
+                <li><a class="site-nav__link" href="#synthi-pal">01 Research agent</a></li>
+                <li><a class="site-nav__link" href="#stakeholder-updates">02 Stakeholder updates</a></li>
+                <li><a class="site-nav__link" href="#horoscope">03 Make my day</a></li>
+                <li><a class="site-nav__link" href="#personal">This website</a></li>
+              </ul>
+            </nav>
+          </aside>
+
+          <div class="article__body">
+            <!-- Agent 01: the serious one, adopted by the team -->
+            <section class="article__section" id="synthi-pal" aria-labelledby="synthi-pal-heading">
+              <div class="stack stack--tight">
+                <p class="eyebrow">01 Research agent</p>
+                <h2 id="synthi-pal-heading" class="text-h2 measure">UX Synthi Pal</h2>
+                <p class="text-body-lg text-secondary measure">
+                  Turns user interview transcripts into branded research
+                  reports
+                </p>
+              </div>
+              <div class="bento bento--stats">
+                <div class="card card--static col-span-6">
+                  <p class="card__stat">Days → minutes</p>
+                  <p class="card__body">From raw transcripts to a finished research report</p>
+                </div>
+                <div class="card card--static col-span-6">
+                  <p class="card__stat">Adopted</p>
+                  <p class="card__body">By designers on the Enterprise UX team</p>
+                </div>
+              </div>
+              <div class="stack">
+                <p class="measure">
+                  Designers were guessing which synthesis method to use with AI
+                  chat. I built an agent that runs the same method every time,
+                  with themes, sentiment, quotes and severity scores, and writes
+                  it up as a branded report for leadership.
+                </p>
+                <p class="cluster" aria-label="How it works">
+                  <span class="tag">Interview transcripts</span>
+                  <span aria-hidden="true">→</span>
+                  <span class="tag">UX Synthi Pal</span>
+                  <span aria-hidden="true">→</span>
+                  <span class="tag">Branded report</span>
+                </p>
+              </div>
+
+              <!-- The real output, large, with clear tabs (was a carousel).
+                   TODO(Alissa): images still load from the live site; move
+                   them into assets/images/build/ before launch. -->
+              <figure class="figure screen-tabs">
+                <div class="screen-tabs__list" role="tablist" aria-label="Report pages">
+                  <button class="screen-tabs__tab" type="button" role="tab" id="report-tab-1" aria-controls="report-panel-1" aria-selected="true">Cover</button>
+                  <button class="screen-tabs__tab" type="button" role="tab" id="report-tab-2" aria-controls="report-panel-2" aria-selected="false" tabindex="-1">Findings at a glance</button>
+                  <button class="screen-tabs__tab" type="button" role="tab" id="report-tab-3" aria-controls="report-panel-3" aria-selected="false" tabindex="-1">Label comprehension</button>
+                  <button class="screen-tabs__tab" type="button" role="tab" id="report-tab-4" aria-controls="report-panel-4" aria-selected="false" tabindex="-1">Pain points</button>
+                </div>
+                <div class="screen-tabs__panel" id="report-panel-1" role="tabpanel" aria-labelledby="report-tab-1">
+                  <div class="card__media card__media--fit">
+                    <img
+                      class="card__image"
+                      src="https://images.squarespace-cdn.com/content/v1/5a9af9be5b409ba79feb114a/1782243636934-NMOTHN9I7IPSTSG3LSD6/Group+1807.png?format=1500w"
+                      alt="Report cover: Navigation research synthesis."
+                      width="1000"
+                      height="659"
+                    />
+                  </div>
+                </div>
+                <div class="screen-tabs__panel" id="report-panel-2" role="tabpanel" aria-labelledby="report-tab-2" hidden>
+                  <div class="card__media card__media--fit">
+                    <img
+                      class="card__image"
+                      src="https://images.squarespace-cdn.com/content/v1/5a9af9be5b409ba79feb114a/1782243638108-TMOTS5U1ZSUDN24BQ52S/Group+1812.png?format=1500w"
+                      alt="Report page: findings at a glance, with headline percentages."
+                      width="1000"
+                      height="614"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+                <div class="screen-tabs__panel" id="report-panel-3" role="tabpanel" aria-labelledby="report-tab-3" hidden>
+                  <div class="card__media card__media--fit">
+                    <img
+                      class="card__image"
+                      src="https://images.squarespace-cdn.com/content/v1/5a9af9be5b409ba79feb114a/1782243637972-D59YQS3U8LW8VGX0SYXL/Group+1811.png?format=1500w"
+                      alt="Report page: preference and label comprehension, as bar charts."
+                      width="1000"
+                      height="648"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+                <div class="screen-tabs__panel" id="report-panel-4" role="tabpanel" aria-labelledby="report-tab-4" hidden>
+                  <div class="card__media card__media--fit">
+                    <img
+                      class="card__image"
+                      src="https://images.squarespace-cdn.com/content/v1/5a9af9be5b409ba79feb114a/1782243636988-63R2V64ME4F1WWN0H4EQ/Group+1810.png?format=1500w"
+                      alt="Report page: pain points and next steps, with quotes."
+                      width="1500"
+                      height="791"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+                <figcaption class="figure__caption">
+                  <strong>Output:</strong> a branded report, ready to share with
+                  leadership
+                </figcaption>
+              </figure>
+              <p class="text-small"><strong>Built with:</strong> Claude, an internal AI tool</p>
+            </section>
+
+            <!-- Agent 02: weekly stakeholder updates, checked by me -->
+            <section class="article__section" id="stakeholder-updates" aria-labelledby="stakeholder-updates-heading">
+              <div class="stack stack--tight">
+                <p class="eyebrow">02 Stakeholder updates</p>
+                <h2 id="stakeholder-updates-heading" class="text-h2 measure">Weekly design update</h2>
+                <p class="text-body-lg text-secondary measure">
+                  Turns a busy design channel into one weekly summary for
+                  stakeholders
+                </p>
+              </div>
+              <div class="bento bento--stats">
+                <div class="card card--static col-span-6">
+                  <p class="card__stat">1 update a week</p>
+                  <p class="card__body">For 2 stakeholders, in place of a stream of Slack messages</p>
+                </div>
+                <div class="card card--static col-span-6">
+                  <p class="card__stat">4 designers</p>
+                  <p class="card__body">Several tracks of work in one feature set, in one summary</p>
+                </div>
+              </div>
+              <div class="stack">
+                <p class="measure">
+                  Two stakeholders needed to follow several tracks of work
+                  without a flood of Slack messages, so my manager asked me to
+                  own a weekly update. I built an agent that summarizes our
+                  private design channel and sends the draft to me. I check it
+                  for accuracy before it goes out.
+                </p>
+                <p class="cluster" aria-label="How it works">
+                  <span class="tag">Private design channel</span>
+                  <span aria-hidden="true">→</span>
+                  <span class="tag">Update agent</span>
+                  <span aria-hidden="true">→</span>
+                  <span class="tag">My review</span>
+                  <span aria-hidden="true">→</span>
+                  <span class="tag">Weekly summary</span>
+                </p>
+              </div>
+              <!-- TODO(Alissa): add a redacted screenshot if you have one -->
+              <p class="text-small"><strong>Built with:</strong> An internal AI tool, Slack integration</p>
+            </section>
+
+            <!-- Agent 03: the playful one -->
+            <section class="article__section" id="horoscope" aria-labelledby="horoscope-heading">
+              <div class="stack stack--tight">
+                <p class="eyebrow">03 Make my day</p>
+                <h2 id="horoscope-heading" class="text-h2 measure">Mystical Design Horoscope</h2>
+                <p class="text-body-lg text-secondary measure">
+                  A daily, fantasy-themed horoscope in Slack, written just for
+                  me
+                </p>
+              </div>
+              <div class="bento bento--stats">
+                <div class="card card--static col-span-6">
+                  <p class="card__stat">Every morning</p>
+                  <p class="card__body">A source of joy and career affirmations</p>
+                </div>
+                <div class="card card--static col-span-6">
+                  <p class="card__stat">My first agent</p>
+                  <p class="card__body">I picked something playful to learn how to build one</p>
+                </div>
+              </div>
+              <div class="stack">
+                <p class="measure">
+                  The agent reads my performance reviews, strengths and career
+                  goals, then turns them into a horoscope that lands in Slack
+                  each day.
+                </p>
+                <p class="cluster" aria-label="How it works">
+                  <span class="tag">Reviews, strengths, goals</span>
+                  <span aria-hidden="true">→</span>
+                  <span class="tag">Horoscope agent</span>
+                  <span aria-hidden="true">→</span>
+                  <span class="tag">Daily Slack message</span>
+                </p>
+              </div>
+              <!-- TODO(Alissa): add a screenshot of a horoscope in Slack -->
+              <p class="text-small"><strong>Built with:</strong> Claude, an internal AI tool, Slack integration</p>
+            </section>
+
+            <!-- This website: something I build because it lights me up -->
+            <section class="article__section section-band" id="personal" aria-labelledby="personal-heading">
+              <div class="stack stack--tight">
+                <p class="eyebrow">This website</p>
+                <h2 id="personal-heading" class="text-h2 measure">
+                  Hand-coded with Claude Code and GitHub
+                </h2>
+              </div>
+              <ul class="columns">
+                <li class="columns__item">
+                  <h3 class="columns__title">A design system with two themes</h3>
+                  <p>
+                    Tokens and components I built myself. Switch between
+                    Playful and Classy at the bottom of the page.
+                  </p>
+                </li>
+                <li class="columns__item">
+                  <h3 class="columns__title">A recorder for case study clips</h3>
+                  <p>
+                    A small tool that steps through prototype animations frame
+                    by frame and exports them as sharp video.
+                  </p>
+                </li>
+              </ul>
+              <p class="text-small"><strong>Built with:</strong> Claude Code, GitHub, Playwright</p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="js/theme.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/article.js"></script>
+    <script src="js/screen-tabs.js"></script>
+  </body>
+</html>

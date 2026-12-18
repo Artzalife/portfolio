@@ -21,6 +21,12 @@
   padding-block: var(--space-section);
 }
 
+/* Flush end: no bottom padding, so a section band at the very end of the
+   page runs to the bottom edge (e.g. the Build page's last band). */
+.section--flush-end {
+  padding-block-end: 0;
+}
+
 /* Neighbouring sections share one --space-section gap instead of
    stacking bottom + top padding into a double gap. */
 .section + .section {
