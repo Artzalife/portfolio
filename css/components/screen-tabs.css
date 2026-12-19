@@ -6,8 +6,61 @@
    Markup: figure.figure.screen-tabs > .screen-tabs__list (role=tablist)
    + one .screen-tabs__panel (role=tabpanel) per screen, each holding
    .media > .screen-tabs__frame > img, the hint and a caption.
-   js/screen-tabs.js wires the tabs (click, arrow keys) and the hint.
+   js/screen-tabs.js wires the tabs (click, arrow keys) and the hint, and
+   adds previous/next arrow buttons in a bar with the tabs, above the
+   screen, so they hide none of it.
+   A thin outline frames the whole viewer, tabs and screen together, so it
+   reads as one thing to click through.
    ========================================================================== */
+
+.screen-tabs {
+  padding: var(--screen-tabs-padding);
+  border: var(--media-border);
+  border-radius: var(--card-radius);
+}
+
+/* Bar: the tabs, with the arrows at the end of the row */
+.screen-tabs__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-inline-default);
+}
+
+.screen-tabs__arrows {
+  display: flex;
+  gap: var(--space-inline-default);
+  margin-inline-start: auto;
+}
+
+/* Arrows: the secondary button (.button.button--secondary) as a circle.
+   Its colours and hover fill, but no lift, so it stays still. */
+.button.screen-tabs__arrow {
+  inline-size: var(--icon-button-size);
+  block-size: var(--icon-button-size);
+  padding: 0;
+  border-radius: var(--radius-scale-pill);
+  cursor: pointer;
+  transition:
+    background-color var(--screen-tabs-motion-duration) var(--screen-tabs-motion-ease),
+    color var(--screen-tabs-motion-duration) var(--screen-tabs-motion-ease);
+}
+
+.button.screen-tabs__arrow:hover,
+.button.screen-tabs__arrow:active {
+  transform: none;
+}
+
+.screen-tabs__arrow-icon {
+  inline-size: var(--icon-button-icon-size);
+  block-size: var(--icon-button-icon-size);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--border-width-2);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
 .screen-tabs__list {
   display: flex;
@@ -27,12 +80,27 @@
   font-weight: var(--font-weight-strong);
   line-height: var(--line-height-heading);
   cursor: pointer;
+  transition:
+    background-color var(--screen-tabs-motion-duration) var(--screen-tabs-motion-ease),
+    border-color var(--screen-tabs-motion-duration) var(--screen-tabs-motion-ease),
+    color var(--screen-tabs-motion-duration) var(--screen-tabs-motion-ease);
+}
+
+/* Hover follows the buttons' colours (the secondary button's hover on a
+   tab, the primary's on the open one) as a calm fade: nothing moves */
+.screen-tabs__tab:hover {
+  background-color: var(--color-action-secondary-bg-hover);
 }
 
 .screen-tabs__tab[aria-selected="true"] {
   border-color: var(--color-action-primary-bg);
   background-color: var(--color-action-primary-bg);
   color: var(--color-action-primary-text);
+}
+
+.screen-tabs__tab[aria-selected="true"]:hover {
+  border-color: var(--color-action-primary-bg-hover);
+  background-color: var(--color-action-primary-bg-hover);
 }
 
 .screen-tabs__tab:focus-visible {
@@ -61,8 +129,35 @@
   align-self: stretch;
 }
 
+/* All screens share one cell (js/screen-tabs.js wraps them), so the
+   viewer keeps the tallest screen's height and nothing below it jumps.
+   The open screen fades in over the last one. */
+.screen-tabs__panels {
+  display: grid;
+}
+
+.screen-tabs__panels > .screen-tabs__panel {
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--screen-tabs-motion-duration) var(--screen-tabs-motion-ease),
+    visibility 0s linear var(--screen-tabs-motion-duration);
+}
+
+/* Hidden screens stay in the cell, invisible and out of reach */
 .screen-tabs__panel[hidden] {
   display: none;
+}
+
+.screen-tabs__panels > .screen-tabs__panel[hidden] {
+  display: flex;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.screen-tabs__panels > .screen-tabs__panel:not([hidden]) {
+  transition:
+    opacity var(--screen-tabs-motion-duration) var(--screen-tabs-motion-ease),
+    visibility 0s;
 }
 
 /* The scrolling window. Shorter than the viewport, so the page's own

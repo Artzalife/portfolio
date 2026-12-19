@@ -122,6 +122,10 @@
   /* ---------- Screen tabs frame (theme-invariant layout) ---------- */
   --screen-frame-height: min(75svh, 45rem); /* shorter than the viewport */
   --screen-frame-fade: var(--space-step-80);
+  --screen-tabs-padding: var(--space-stack-default);  /* outline to tabs and screen */
+  /* Calm motion for the viewer: no lift, no bounce, in every theme */
+  --screen-tabs-motion-duration: var(--duration-base);
+  --screen-tabs-motion-ease: var(--ease-out-smooth);
 
   /* About collage (collage.css): how far each photo's outline sits down
      and right, how far it moves on hover/focus, and the outer photos' drop. */
@@ -159,5 +163,6 @@
     --motion-duration-theme: 0ms !important;
     --motion-duration-hover: 0ms !important;
     --motion-hover-lift: 0 !important;
+    --screen-tabs-motion-duration: 0ms !important;
   }
 }
