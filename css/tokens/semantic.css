@@ -100,6 +100,11 @@
   /* About story: the avocado sketch beside "How I got here" (Playful only) */
   --decor-avocado-size: var(--space-step-48);
 
+  /* Icon button (site footer contact icons): 48px circle, over the 44px
+     minimum tap target, with a 24px icon */
+  --icon-button-size: var(--space-step-48);
+  --icon-button-icon-size: var(--space-step-24);
+
   /* ---------- Focus (accessibility — same treatment everywhere) ---------- */
   --focus-ring-width: var(--border-width-3);
   --focus-ring-offset: 3px;

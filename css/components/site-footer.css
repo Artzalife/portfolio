@@ -1,0 +1,194 @@
+/* ==========================================================================
+   SITE FOOTER — "Let's talk!", contact icons and the résumé button
+   Added to every page by js/footer.js. Content width matches the nav, with
+   the nav's divider style above it.
+   ========================================================================== */
+
+.site-footer__inner {
+  padding-block: var(--space-step-64);
+  border-block-start: var(--divider-width) var(--divider-style) var(--divider-color);
+}
+
+/* The status line only speaks to screen readers */
+.site-footer__status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* One row, never wrapping: four 48px buttons fit a 320px phone */
+.site-footer__icons {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-stack-default);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Icon button ----------
+   Circle in the secondary button's colours, icon in the link colour.
+   Hover and focus use the theme's own hover tokens (secondary button
+   background, link hover colour) and press toward the offset shadow. */
+
+.icon-button__item {
+  position: relative;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  inline-size: var(--icon-button-size);
+  block-size: var(--icon-button-size);
+  padding: 0;
+  border: var(--button-border-width) solid var(--color-action-secondary-border);
+  border-radius: var(--radius-scale-pill);
+  background-color: var(--color-action-secondary-bg);
+  color: var(--color-text-link);
+  box-shadow: var(--icon-button-shadow-distance) var(--icon-button-shadow-distance) 0
+    var(--color-text-link);
+  cursor: pointer;
+  transition:
+    background-color var(--motion-duration-hover) var(--motion-ease-hover),
+    color var(--motion-duration-hover) var(--motion-ease-hover),
+    border-color var(--motion-duration-hover) var(--motion-ease-hover),
+    box-shadow var(--motion-duration-hover) var(--motion-ease-hover),
+    transform var(--motion-duration-hover) var(--motion-ease-hover);
+}
+
+.icon-button__icon {
+  inline-size: var(--icon-button-icon-size);
+  block-size: var(--icon-button-icon-size);
+  fill: currentColor;
+}
+
+.icon-button__stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--border-width-2);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-button:hover,
+.icon-button:focus-visible {
+  --icon-button-shadow-now: calc(var(--icon-button-shadow-distance) - var(--icon-button-press-shift));
+  background-color: var(--color-action-secondary-bg-hover);
+  color: var(--color-text-link-hover);
+  border-color: var(--color-text-link-hover);
+  box-shadow: var(--icon-button-shadow-now) var(--icon-button-shadow-now) 0
+    var(--color-text-link-hover);
+  transform: translate(var(--icon-button-press-shift), var(--icon-button-press-shift));
+}
+
+.icon-button:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Envelope and check share one spot and crossfade */
+.icon-button__swap {
+  display: grid;
+}
+
+.icon-button__swap > .icon-button__icon {
+  grid-area: 1 / 1;
+  transition: opacity var(--motion-duration-hover) var(--motion-ease-hover);
+}
+
+.icon-button__icon--done {
+  opacity: 0;
+}
+
+/* Copied: filled in the accent colour, unlike the light hover fill */
+.icon-button__item[data-state="copied"] > .icon-button {
+  background-color: var(--color-text-accent);
+  border-color: var(--color-text-accent);
+  color: var(--color-action-primary-text);
+}
+
+.icon-button__item[data-state="copied"] .icon-button__icon--default {
+  opacity: 0;
+}
+
+.icon-button__item[data-state="copied"] .icon-button__icon--done {
+  opacity: 1;
+}
+
+/* ---------- Tooltip ----------
+   Chip style (tag tokens) on an opaque surface, above the button and
+   lined up with its left edge so it never runs off a phone screen. */
+
+.icon-button__tip {
+  position: absolute;
+  inset-block-end: calc(100% + var(--space-step-8));
+  inset-inline-start: 0;
+  z-index: 3;
+  padding-block: var(--space-stack-tight);
+  padding-inline: var(--space-stack-default);
+  border: var(--tag-border);
+  border-radius: var(--radius-tag);
+  background-color: var(--color-bg-surface);
+  box-shadow: var(--shadow-card);
+  color: var(--tag-text);
+  font-family: var(--font-body);
+  font-size: var(--text-size-small);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-heading);
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(var(--space-step-4));
+  transition:
+    opacity var(--motion-duration-hover) var(--motion-ease-hover),
+    transform var(--motion-duration-hover) var(--motion-ease-hover),
+    visibility var(--motion-duration-hover);
+}
+
+.icon-button:hover + .icon-button__tip,
+.icon-button:focus-visible + .icon-button__tip,
+.icon-button__item[data-state] > .icon-button__tip {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+/* Copied and failed notes read in the primary text colour */
+.icon-button__item[data-state] > .icon-button__tip {
+  color: var(--color-text-primary);
+}
+
+/* Failed: the address on its own line, selectable */
+.icon-button__item[data-state="failed"] > .icon-button__tip {
+  pointer-events: auto;
+  user-select: text;
+}
+
+.icon-button__email {
+  display: block;
+  font-weight: var(--font-weight-body);
+  user-select: all;
+}
+
+/* Reduced motion: colour changes only, no movement or crossfades */
+@media (prefers-reduced-motion: reduce) {
+  .icon-button,
+  .icon-button__tip,
+  .icon-button__swap > .icon-button__icon {
+    transition: none;
+  }
+
+  .icon-button:hover,
+  .icon-button:focus-visible {
+    --icon-button-shadow-now: var(--icon-button-shadow-distance);
+    transform: none;
+  }
+
+  .icon-button__tip {
+    transform: none;
+  }
+}

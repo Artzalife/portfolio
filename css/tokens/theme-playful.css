@@ -216,6 +216,12 @@
   --decor-avocado-pit: var(--peach-300);
   --decor-avocado-stroke: var(--color-text-primary);
 
+  /* ======================= COMPONENT: icon button =======================
+     Footer contact icons. A smaller offset shadow than the résumé button
+     (2px vs 3px), and hover presses 1px toward it. */
+  --icon-button-shadow-distance: var(--border-width-2);
+  --icon-button-press-shift: var(--border-width-1);
+
   /* ======================= COMPONENT: case hero band ======================= */
   /* Full-bleed colour band behind the case study hero image, in the accent colour. */
   --case-hero-bg: var(--color-text-accent);
