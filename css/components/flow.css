@@ -1,0 +1,33 @@
+/* ==========================================================================
+   FLOW — a short user flow as one line of plain text, steps joined by arrows
+
+     <ol class="flow" aria-label="User flow">
+       <li class="flow__step">Log in</li>
+       <li class="flow__step">Search a name or company</li>
+       <li class="flow__step">View the profile</li>
+     </ol>
+
+   Body text that wraps like a sentence on narrow screens.
+   ========================================================================== */
+
+.flow {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-body);
+  font-size: var(--text-size-body);
+  font-weight: var(--font-weight-body);
+  line-height: var(--line-height-body);
+  color: var(--color-text-primary);
+}
+
+.flow__step {
+  display: inline;
+}
+
+/* Arrow after every step but the last; silent for screen readers. The
+   no-break space keeps it on the step's line, so a wrap comes after it. */
+.flow__step:not(:last-child)::after {
+  content: "\a0→ " / "";
+  color: var(--flow-arrow-color);
+}

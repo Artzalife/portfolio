@@ -94,6 +94,18 @@
   /* Space around full-width images: 120 on wide screens, down to 32 on phones */
   --space-section-media: clamp(var(--space-step-32), 8.33vw, var(--space-section));
 
+  /* ---------- User flow: steps joined by arrows (colours follow the theme) ---------- */
+  --flow-arrow-color: var(--color-text-secondary);
+
+  /* ---------- Before / after comparison (colours follow the theme) ---------- */
+  --compare-marker-size: var(--space-step-16);
+  --compare-rail-width: var(--border-width-2);
+  --compare-rail-gap: var(--space-step-12);   /* rail to the figure */
+  --compare-rail-color: var(--color-border-subtle);
+  --compare-before-color: var(--color-text-secondary);
+  --compare-after-color: var(--color-text-accent);
+  --compare-after-border-width: var(--border-width-2);
+
   /* ---------- Case hero band (theme-invariant shape) ---------- */
   /* Band showing above the image: 64 on wide screens, down to 16 on phones */
   --case-hero-band-top: clamp(var(--space-step-16), 4.44vw, var(--space-2xl));

@@ -1,0 +1,98 @@
+/* ==========================================================================
+   BEFORE / AFTER — titled figures, and a connected pair
+
+   A titled figure puts its caption above the image, as a title: a small
+   Before or After label, then the title in the h3 style.
+
+     <figure class="figure figure--titled figure--before">
+       <figcaption class="figure__title">
+         <span class="figure__label">Before · Dec 2023</span>
+         <span class="text-h3">Finding one prospect meant…</span>
+       </figcaption>
+       <div class="media">…</div>
+     </figure>
+
+   A pair stacks in .compare: a rail runs from the Before marker down to
+   the After marker, and the After is drawn in the accent colour (label,
+   marker and a bolder outline), so the improvement reads first.
+   ========================================================================== */
+
+/* Twice the usual caption gap between the title and the image */
+.figure--titled {
+  gap: var(--space-stack-default);
+}
+
+.figure__title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-tight);
+  max-width: var(--layout-reading-width);
+}
+
+.figure__label {
+  font-family: var(--font-eyebrow);
+  font-size: var(--text-size-eyebrow);
+  font-weight: var(--font-weight-eyebrow);
+  letter-spacing: var(--letter-spacing-eyebrow);
+  text-transform: var(--text-transform-eyebrow);
+  /* One line the marker's height, so the marker centres on it */
+  line-height: var(--compare-marker-size);
+  color: var(--compare-before-color);
+}
+
+.figure--after .figure__label {
+  color: var(--compare-after-color);
+}
+
+.figure--after > .media {
+  border-width: var(--compare-after-border-width);
+  border-color: var(--compare-after-color);
+}
+
+/* ---------- The connected pair ---------- */
+
+.compare {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-loose);
+  padding-inline-start: calc(var(--compare-marker-size) + var(--compare-rail-gap));
+}
+
+.compare > .figure {
+  position: relative;
+}
+
+/* Marker beside each label: an open ring before, filled after */
+.compare > .figure::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: calc(-1 * (var(--compare-marker-size) + var(--compare-rail-gap)));
+  inline-size: var(--compare-marker-size);
+  block-size: var(--compare-marker-size);
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: var(--compare-rail-width) solid var(--compare-before-color);
+  background: var(--color-bg-page);
+  z-index: 1;
+}
+
+.compare > .figure--after::before {
+  border-color: var(--compare-after-color);
+  background: var(--compare-after-color);
+}
+
+/* Rail: from the Before marker to the next figure's marker, shifting
+   to the accent as it reaches the After */
+.compare > .figure:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(var(--compare-marker-size) / 2);
+  inset-block-end: calc(-1 * (var(--space-stack-loose) + var(--compare-marker-size) / 2));
+  inset-inline-start: calc(
+    -1 * (var(--compare-marker-size) + var(--compare-rail-gap))
+    + (var(--compare-marker-size) - var(--compare-rail-width)) / 2
+  );
+  inline-size: var(--compare-rail-width);
+  background: linear-gradient(var(--compare-rail-color) 60%, var(--compare-after-color));
+}

@@ -61,6 +61,8 @@
     <link rel="stylesheet" href="css/components/screen-tabs.css" />
     <link rel="stylesheet" href="css/components/site-footer.css" />
     <link rel="stylesheet" href="css/components/media.css" />
+    <link rel="stylesheet" href="css/components/compare.css" />
+    <link rel="stylesheet" href="css/components/flow.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -302,7 +304,11 @@
                     </li>
                   </ul>
                 </div>
-                <figure class="figure figure--hug col-span-6">
+                <figure class="figure figure--titled figure--before figure--hug col-span-6">
+                  <figcaption class="figure__title">
+                    <span class="figure__label">Before</span>
+                    <span class="text-h3">Every prospect lived in one long scrolling menu</span>
+                  </figcaption>
                   <div class="media">
                     <img
                       class="media__image"
@@ -313,10 +319,6 @@
                       loading="lazy"
                     />
                   </div>
-                  <figcaption class="figure__caption">
-                    <strong>Before:</strong> every prospect lived in one long
-                    scrolling menu
-                  </figcaption>
                 </figure>
               </div>
             </section>
@@ -458,39 +460,41 @@
                   </p>
                 </li>
               </ul>
-              <!-- Full-page screens at full width, so the before and after can be read -->
-              <figure class="figure">
-                <div class="media">
-                  <img
-                    class="media__image"
-                    src="assets/images/trenderai/005-old-layout.png"
-                    alt="The old channel-driven home: a left menu of Saved Posts, a Search Queue of prospects and Topic Channels, beside a channel feed of posts and its search terms."
-                    width="2500"
-                    height="1589"
-                    loading="lazy"
-                  />
-                </div>
-                <figcaption class="figure__caption">
-                  <strong>Before (Dec 2023):</strong> finding one prospect meant
-                  scrolling a long menu
-                </figcaption>
-              </figure>
-              <figure class="figure">
-                <div class="media">
-                  <img
-                    class="media__image"
-                    src="assets/images/trenderai/006-new-layout.png"
-                    alt="The new home: one table of every record with tabs, filters and search, and Name, Company, Status, Type and Created columns showing new activity, running and queued records."
-                    width="2500"
-                    height="1575"
-                    loading="lazy"
-                  />
-                </div>
-                <figcaption class="figure__caption">
-                  <strong>After (Jan 2024):</strong> every prospect in one searchable
-                  table
-                </figcaption>
-              </figure>
+              <!-- Before and after as one connected pair: full width, so both can be read -->
+              <div class="compare">
+                <figure class="figure figure--titled figure--before">
+                  <figcaption class="figure__title">
+                    <span class="figure__label">Before · Dec 2023</span>
+                    <span class="text-h3">Finding one prospect meant scrolling a long menu</span>
+                  </figcaption>
+                  <div class="media">
+                    <img
+                      class="media__image"
+                      src="assets/images/trenderai/005-old-layout.png"
+                      alt="The old channel-driven home: a left menu of Saved Posts, a Search Queue of prospects and Topic Channels, beside a channel feed of posts and its search terms."
+                      width="2500"
+                      height="1589"
+                      loading="lazy"
+                    />
+                  </div>
+                </figure>
+                <figure class="figure figure--titled figure--after">
+                  <figcaption class="figure__title">
+                    <span class="figure__label">After · Jan 2024</span>
+                    <span class="text-h3">Every prospect in one searchable table</span>
+                  </figcaption>
+                  <div class="media">
+                    <img
+                      class="media__image"
+                      src="assets/images/trenderai/006-new-layout.png"
+                      alt="The new home: one table of every record with tabs, filters and search, and Name, Company, Status, Type and Created columns showing new activity, running and queued records."
+                      width="2500"
+                      height="1575"
+                      loading="lazy"
+                    />
+                  </div>
+                </figure>
+              </div>
               <div class="stack stack--tight">
                 <p><strong>The CRM-like solution lets users:</strong></p>
                 <ul class="list list--accent">
@@ -613,7 +617,18 @@
 
             <!-- Final shipped design: the key screen, in a band with extra room -->
             <section class="article__section section-band section-band--feature" id="final-design" aria-labelledby="final-design-heading">
-              <h2 id="final-design-heading" class="eyebrow">Final shipped design</h2>
+              <div class="stack stack--tight">
+                <h2 id="final-design-heading" class="eyebrow">Final shipped design</h2>
+                <p class="text-h3 measure">
+                  Sales reps can now find a prospect in seconds.
+                </p>
+              </div>
+              <!-- The flow the animation shows, so viewers know what to watch for -->
+              <ol class="flow" aria-label="User flow">
+                <li class="flow__step">Log in</li>
+                <li class="flow__step">Search a name or company</li>
+                <li class="flow__step">View the profile</li>
+              </ol>
               <figure class="figure">
                 <div class="media">
                   <img
