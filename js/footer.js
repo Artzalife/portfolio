@@ -57,8 +57,7 @@
         )}${social("https://medium.com/@alissamarr", "Medium")}
       </ul>
       <div class="cluster">
-        <!-- TODO(Alissa): add the PDF at assets/resume.pdf -->
-        <a class="button button--primary" href="assets/resume.pdf" download
+        <a class="button button--primary" href="assets/images/Alissa-Marr-Resume.pdf" download
           aria-label="Download Alissa’s résumé (PDF)">Download my résumé</a>
       </div>
       <p class="site-footer__status" aria-live="polite"></p>
