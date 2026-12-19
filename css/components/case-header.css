@@ -36,6 +36,14 @@
   }
 }
 
+/* Spaced: an empty column between the intro and a narrower facts column
+   (e.g. the Build page), so the facts read as a side note. */
+@media (width >= 48em) {
+  .case-header--spaced > .case-header__facts {
+    grid-column: 9 / span 4;
+  }
+}
+
 /* ---------- Breadcrumb: ← Work / Current page ----------
    Body type in sentence case. The back link leads with an arrow and is
    secondary until hovered; the current page is primary. */
@@ -115,6 +123,27 @@
   font-size: var(--text-size-body);
   line-height: var(--line-height-body);
   color: var(--color-text-primary);
+}
+
+/* Quiet: between the case study table and .facts--subtle. Labels keep the
+   eyebrow style; values drop to the small size in the secondary color,
+   and rows sit a little closer. */
+/* The label column is as wide as the longest label (it differs by theme),
+   so values sit one gap away from it and still line up across rows. */
+.facts--quiet {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+}
+
+.facts--quiet .facts__row {
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  padding-block: var(--space-step-12);
+}
+
+.facts--quiet .facts__value {
+  font-size: var(--text-size-small);
+  color: var(--color-text-secondary);
 }
 
 /* Subtle: a quiet byline (e.g. "Previously" beside the homepage hero).
