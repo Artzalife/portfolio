@@ -56,17 +56,6 @@
   --stack-gap: var(--space-stack-loose);
 }
 
-/* Hug: the stack is as wide as its widest heading (e.g. the homepage hero).
-   Children marked .stack__follow fill that width but never widen it. */
-.stack--hug {
-  inline-size: fit-content;
-  max-inline-size: 100%;
-}
-
-.stack--hug > .stack__follow {
-  contain: inline-size;
-}
-
 /* ---------- Cluster (inline groups that wrap) ---------- */
 
 .cluster {

@@ -64,6 +64,9 @@
      section-nav.css and tool-list.css hard-code this
      value as 48em. Change them all together. */
   --layout-breakpoint-stack: 48em;
+  /* Reference only, like the one above: hero.css hard-codes it as 64em.
+     Below it, the homepage hero stacks (phones and tablets). */
+  --layout-breakpoint-split: 64em;
   --layout-gap: var(--space-m);
   --layout-bento-gap: var(--space-s);
   --layout-bento-column-gap: var(--space-l); /* 32 — between side-by-side cards */

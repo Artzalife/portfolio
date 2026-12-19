@@ -1,0 +1,73 @@
+/* ==========================================================================
+   HOMEPAGE HERO — intro, lede and strengths on the left (8 of 12 columns),
+   a "Previously" byline on the right (3 columns, after a 1-column gap).
+   The byline's top lines up with the lede, not the headline.
+   ========================================================================== */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--space-stack-loose);
+}
+
+/* "Previously" reads in the same quiet voice as the list under it
+   (matches .facts--subtle in case-header.css). */
+.hero__label {
+  font-family: var(--font-body);
+  font-size: var(--text-size-small);
+  font-weight: var(--font-weight-body);
+  letter-spacing: normal;
+  line-height: var(--line-height-body);
+  color: var(--color-text-secondary);
+}
+
+/* A little more room under "Previously" than inside the list's pairs,
+   so it reads as a label without changing its color. */
+.hero__previously {
+  --stack-gap: var(--space-step-12);
+}
+
+/* 64em = --layout-breakpoint-split (semantic.css). Below it the hero stacks
+   in source order: eyebrow, headline, lede, Previously, Super powers. */
+@media (width >= 64em) {
+  .hero {
+    grid-template-columns: repeat(var(--layout-columns), minmax(0, 1fr));
+    column-gap: var(--layout-gap);
+  }
+
+  .hero__intro,
+  .hero__lede,
+  .hero__strengths {
+    grid-column: 1 / span 8;
+  }
+
+  .hero__intro {
+    grid-row: 1;
+  }
+
+  .hero__lede {
+    grid-row: 2;
+  }
+
+  .hero__strengths {
+    grid-row: 3;
+  }
+
+  .hero__previously {
+    grid-column: 10 / span 3;
+    grid-row: 2 / span 2;
+  }
+
+  /* The column runs from the top of the lede to the bottom of the chips.
+     Its rows share the height evenly, so the last hairline meets the chips. */
+  .hero__previously > .facts {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero__previously .facts__row {
+    flex: 1;
+    align-content: center;
+  }
+}

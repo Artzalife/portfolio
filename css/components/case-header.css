@@ -117,6 +117,41 @@
   color: var(--color-text-primary);
 }
 
+/* Subtle: a quiet byline (e.g. "Previously" beside the homepage hero).
+   Label and value share one color, weight and smaller size. Every row puts
+   the value under its label, or beside it once the whole list is wide enough. */
+.facts--subtle {
+  container-type: inline-size;
+}
+
+/* Spacing does the work bold would: company and role sit snug as a pair,
+   with more air between pairs than inside one. */
+.facts--subtle .facts__row {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0;
+  padding-block: var(--space-step-12);
+}
+
+.facts--subtle .facts__label,
+.facts--subtle .facts__value {
+  font-family: var(--font-body);
+  font-size: var(--text-size-small);
+  font-weight: var(--font-weight-body);
+  letter-spacing: normal;
+  text-transform: none;
+  line-height: var(--line-height-heading);
+  color: var(--color-text-secondary);
+}
+
+/* 24em: room for the label column plus the longest role on one line.
+   Container queries can't read custom properties, like @media. */
+@container (width >= 24em) {
+  /* 160 (2 × 80): room for "ZoomInfo, Admin Portal" on one line. */
+  .facts--subtle .facts__row {
+    grid-template-columns: calc(var(--space-step-80) * 2) minmax(0, 1fr);
+  }
+}
+
 /* Stack on narrow screens. 48em = --layout-breakpoint-stack (semantic.css). */
 @media (width < 48em) {
   .case-header {

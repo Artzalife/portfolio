@@ -46,6 +46,8 @@
     <link rel="stylesheet" href="css/components/theme-switcher.css" />
     <link rel="stylesheet" href="css/components/brand-mark.css" />
     <link rel="stylesheet" href="css/components/nav.css" />
+    <link rel="stylesheet" href="css/components/case-header.css" />
+    <link rel="stylesheet" href="css/components/hero.css" />
   </head>
   <body>
 
@@ -107,23 +109,41 @@
     <main id="main">
       <!-- ============ Hero ============ -->
       <section class="section container" aria-labelledby="hero-heading">
-        <div class="stack stack--loose stack--hug">
-          <div class="stack stack--tight">
+        <div class="hero">
+          <div class="hero__intro stack stack--tight">
             <p class="eyebrow">I’m Alissa</p>
             <h1 id="hero-heading" class="text-statement">
-              A Product Designer who
-              <span class="highlight">advocates for simplicity</span>.
+              A product designer who
+              <span class="highlight">pushes past the first answer.</span>
             </h1>
           </div>
 
-          <p class="text-body-lg text-secondary stack__follow">
-            Across 5 years in B2B SaaS startups and enterprise, my
-            <span class="text-nowrap">0-1s</span>, AI research workflows, and
-            redesigns make an impact on the product. My energy, positivity, and
+          <p class="hero__lede text-body-lg text-secondary measure">
+            With 5 years across B2B SaaS startups and enterprise, my
+            <span class="text-nowrap">0-1s</span>, redesigns, and knack for
+            building requirements make an impact on the product. My energy and
             love for turning insights into workshops make an impact on the team.
           </p>
 
-          <div class="stack stack--tight">
+          <div class="hero__previously stack stack--tight">
+            <h2 class="hero__label" id="previously-heading">Previously</h2>
+            <dl class="facts facts--subtle" aria-labelledby="previously-heading">
+              <div class="facts__row">
+                <dt class="facts__label">ZoomInfo, Admin Portal</dt>
+                <dd class="facts__value">UX/UI Designer</dd>
+              </div>
+              <div class="facts__row">
+                <dt class="facts__label">Trender AI</dt>
+                <dd class="facts__value">Sole Product Designer</dd>
+              </div>
+              <div class="facts__row">
+                <dt class="facts__label">Demand Analytics</dt>
+                <dd class="facts__value">Contract Product Designer</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="hero__strengths stack stack--tight">
             <h2 class="eyebrow" id="strengths-heading">Super powers</h2>
             <ul class="cluster" aria-labelledby="strengths-heading">
               <li class="tag">AI feature design</li>
