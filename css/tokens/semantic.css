@@ -64,8 +64,9 @@
      section-nav.css and tool-list.css hard-code this
      value as 48em. Change them all together. */
   --layout-breakpoint-stack: 48em;
-  /* Reference only, like the one above: hero.css hard-codes it as 64em.
-     Below it, the homepage hero stacks (phones and tablets). */
+  /* Reference only, like the one above: hero.css and case-header.css
+     hard-code it as 64em. Below it, the homepage hero and the About
+     collage header stack (phones and tablets). */
   --layout-breakpoint-split: 64em;
   --layout-gap: var(--space-m);
   --layout-bento-gap: var(--space-s);
@@ -89,6 +90,12 @@
   /* ---------- Screen tabs frame (theme-invariant layout) ---------- */
   --screen-frame-height: min(75svh, 45rem); /* shorter than the viewport */
   --screen-frame-fade: var(--space-step-80);
+
+  /* About collage (collage.css): how far each photo's outline sits down
+     and right, how far it moves on hover/focus, and the outer photos' drop. */
+  --collage-outline-offset: var(--space-step-12);
+  --collage-outline-offset-hover: var(--space-step-16);
+  --collage-stagger: var(--space-step-48);
 
   /* ---------- Focus (accessibility — same treatment everywhere) ---------- */
   --focus-ring-width: var(--border-width-3);

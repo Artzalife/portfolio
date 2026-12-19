@@ -1,39 +1,116 @@
 /* ==========================================================================
-   COLLAGE — three captioned photos, overlapping side to side like polaroids
-   Each photo sits whole, at its own proportions, on a surface-coloured
-   print with its caption written underneath. No thumb tint behind them.
-   Photos overlap only at their sides, and each caption leaves room for the
-   next photo, so every caption stays readable. Later photos sit in front.
-   Markup: .collage > figure.collage__photo × 3 > img + figcaption
+   COLLAGE — three straight 4:5 photos with an 80s/90s offset outline
+   Photos are the same width, overlap slightly and stagger (middle one
+   higher). Behind each photo sits an outline the same size, shifted down
+   and right, in its own accent colour. A few small shapes sit in the space
+   above the outer photos. Radius, stroke, colours and which shape set shows
+   all come from the theme (COMPONENT: About collage in theme-*.css).
+
+   Markup: .collage > figure.collage__photo × 3 > .collage__frame > img
+                                              + figcaption.collage__caption
+           .collage > .collage__shapes--curves / --angles (aria-hidden)
    ========================================================================== */
 
 .collage {
-  --collage-overlap: 10%;
+  /* Share of a photo's width that the next photo covers */
+  --collage-overlap: 0.1;
+  /* Three photos minus two overlaps fill the row */
+  --collage-photo: calc(100% / (3 - 2 * var(--collage-overlap)));
+
+  position: relative;
   display: flex;
   align-items: flex-start;
+  /* Room for the outline to move out on hover without leaving the column */
+  padding-inline-end: var(--collage-outline-offset-hover);
+  padding-block-end: var(--collage-outline-offset-hover);
 }
 
+/* ---------- Photos ---------- */
+
 .collage__photo {
-  flex: 0 0 44%;
+  --collage-outline-color: var(--collage-accent-1);
+  --collage-outline-shift: var(--collage-outline-offset);
+
+  position: relative;
+  isolation: isolate; /* keeps each outline behind its own photo */
+  flex: 0 0 var(--collage-photo);
   display: flex;
   flex-direction: column;
-  gap: var(--space-step-8);
+  gap: var(--space-step-24); /* clears the outline under the photo */
   margin: 0;
-  padding: var(--space-step-8);
-  background-color: var(--color-bg-surface);
-  border-radius: var(--card-media-radius);
-  box-shadow: var(--shadow-card);
 }
 
 .collage__photo + .collage__photo {
-  margin-inline-start: calc(-1 * var(--collage-overlap));
+  margin-inline-start: calc(-1 * var(--collage-overlap) * var(--collage-photo));
 }
 
-.collage__photo img {
+/* Stagger: outer photos sit lower, the middle one higher */
+.collage__photo:nth-child(1),
+.collage__photo:nth-child(3) {
+  margin-block-start: var(--collage-stagger);
+}
+
+/* The raised middle photo sits in front of its neighbours */
+.collage__photo:nth-child(2) {
+  --collage-outline-color: var(--collage-accent-2);
+  z-index: 1;
+}
+
+.collage__photo:nth-child(3) {
+  --collage-outline-color: var(--collage-accent-3);
+}
+
+/* The offset outline: the same size as the photo, no fill, no blur */
+.collage__photo::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: -1;
+  inline-size: 100%;
+  aspect-ratio: 4 / 5;
+  border: var(--collage-outline-width) solid var(--collage-outline-color);
+  border-radius: var(--collage-radius);
+  translate: var(--collage-outline-shift) var(--collage-outline-shift);
+  transition: translate var(--motion-duration-hover) var(--motion-ease-hover);
+}
+
+.collage__frame {
+  overflow: hidden;
+  border-radius: var(--collage-radius);
+}
+
+.collage__frame img {
   display: block;
   inline-size: 100%;
-  block-size: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
 }
+
+/* Per-photo crops keep faces in frame */
+.collage__photo:nth-child(1) img {
+  object-position: 42% 50%;
+}
+
+/* Config: zoom in a touch from the bottom to drop the slanted ceiling */
+.collage__photo:nth-child(2) img {
+  object-position: 29% 100%;
+  scale: 1.08;
+  transform-origin: 40% 100%;
+}
+
+.collage__photo:nth-child(3) img {
+  object-position: 22% 50%;
+}
+
+/* Hover/focus: the photo comes forward and its outline steps further out */
+.collage__photo:hover,
+.collage__photo:focus-visible {
+  --collage-outline-shift: var(--collage-outline-offset-hover);
+  z-index: 2;
+}
+
+/* ---------- Captions ---------- */
 
 .collage__caption {
   font-size: var(--text-size-small);
@@ -45,37 +122,116 @@
   color: var(--color-text-primary);
 }
 
-/* Keep each caption clear of the photo that overlaps it on the right */
-.collage__photo:not(:last-child) .collage__caption {
-  padding-inline-end: calc(var(--collage-overlap) / 0.44);
+/* The middle caption sits under both neighbours' overlap, so it keeps clear
+   of each side by the overlap plus the outline's furthest reach. */
+.collage__photo:nth-child(2) .collage__caption {
+  padding-inline: calc(
+    var(--collage-overlap) * 100% + var(--collage-outline-offset-hover) +
+      var(--space-step-4)
+  );
 }
 
-/* A loose, hand-placed feel: a little turn and a stagger */
-.collage__photo:nth-child(1) {
-  margin-block-start: var(--space-stack-loose);
-  rotate: -4deg;
+/* ---------- Decorative shapes ----------
+   They live in the strips above the outer photos (the stagger leaves that
+   space), so they never cover a face or a caption. */
+
+.collage__shapes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 
-.collage__photo:nth-child(2) {
-  rotate: 3deg;
+.collage__shapes--curves {
+  display: var(--collage-curves-display);
 }
 
-.collage__photo:nth-child(3) {
-  margin-block-start: var(--space-step-48);
-  rotate: -2deg;
+.collage__shapes--angles {
+  display: var(--collage-angles-display);
 }
 
-/* Narrow screens: the prints stack, staggered left and right, each big
-   enough to read its caption. They touch but don't cover each other. */
+.collage__shape {
+  position: absolute;
+  display: block;
+  overflow: visible;
+}
+
+/* Playful: curves */
+.collage__shape--dots {
+  inset-block-start: var(--space-step-8);
+  inset-inline-start: 0;
+  inline-size: var(--space-step-48);
+  color: var(--collage-accent-2);
+}
+
+.collage__shape--squiggle {
+  inset-block-start: var(--space-step-16);
+  inset-inline-start: 13%;
+  inline-size: var(--space-step-48);
+  color: var(--collage-accent-1);
+}
+
+.collage__shape--circle {
+  inset-block-start: var(--space-step-8);
+  inset-inline-start: 72%;
+  inline-size: var(--space-step-24);
+  color: var(--collage-accent-3);
+}
+
+.collage__shape--half {
+  inset-block-start: var(--space-step-16);
+  inset-inline-start: 80%;
+  inline-size: var(--space-step-32);
+  color: var(--collage-accent-1);
+}
+
+.collage__shape--blob {
+  inset-block-start: var(--space-step-4);
+  inset-inline-start: 90%;
+  inline-size: var(--space-step-24);
+  color: var(--collage-accent-4);
+}
+
+/* Classy: angles */
+.collage__shape--zigzag {
+  inset-block-start: var(--space-step-16);
+  inset-inline-start: 0;
+  inline-size: var(--space-step-64);
+  color: var(--collage-accent-1);
+}
+
+.collage__shape--triangle {
+  inset-block-start: var(--space-step-12);
+  inset-inline-start: 18%;
+  inline-size: var(--space-step-16);
+  color: var(--collage-accent-2);
+}
+
+.collage__shape--hatch {
+  inset-block-start: var(--space-step-8);
+  inset-inline-start: 84%;
+  inline-size: var(--space-step-32);
+  color: var(--collage-accent-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collage__photo::before {
+    transition: none;
+  }
+}
+
+/* Phones (48em = --layout-breakpoint-stack): a swipeable row, one photo
+   mostly in view, no overlap, no stagger, no shapes. */
 @media (width < 48em) {
   .collage {
-    flex-direction: column;
-    gap: var(--space-stack-default);
+    gap: var(--space-step-24);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
   }
 
   .collage__photo {
-    flex: none;
-    inline-size: 78%;
+    flex-basis: 72%;
+    scroll-snap-align: start;
   }
 
   .collage__photo + .collage__photo {
@@ -86,11 +242,11 @@
     margin-block-start: 0;
   }
 
-  .collage__photo:nth-child(2) {
-    align-self: flex-end;
+  .collage__photo:nth-child(2) .collage__caption {
+    padding-inline: 0;
   }
 
-  .collage__photo:not(:last-child) .collage__caption {
-    padding-inline-end: 0;
+  .collage__shapes {
+    display: none;
   }
 }

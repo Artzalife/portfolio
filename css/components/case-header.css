@@ -30,9 +30,28 @@
   align-self: center;
 }
 
-@media (width >= 48em) {
+/* Below 64em (tablets), the media moves under the intro. */
+@media (width < 64em) {
+  .case-header:has(> .case-header__media) > * {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (width >= 64em) {
   .case-header:has(> .case-header__media) > .case-header__intro {
     grid-column: span 6;
+  }
+}
+
+/* Small desktops: the media takes a column from the intro so the photos
+   and their captions keep a readable size. */
+@media (64em <= width < 80em) {
+  .case-header:has(> .case-header__media) > .case-header__intro {
+    grid-column: span 5;
+  }
+
+  .case-header:has(> .case-header__media) > .case-header__media {
+    grid-column: span 7;
   }
 }
 

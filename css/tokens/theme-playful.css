@@ -235,6 +235,17 @@
   --brand-mark-ink-4: var(--blue-800);     /* was black */
   --brand-mark-letters: var(--neutral-0);
 
+  /* ======================= COMPONENT: About collage =======================
+     Curves: rounded photos, round shapes, energetic accents. */
+  --collage-radius: var(--card-radius);
+  --collage-outline-width: var(--border-width-3);
+  --collage-accent-1: var(--pink-500);
+  --collage-accent-2: var(--blue-600);
+  --collage-accent-3: var(--sky-400);
+  --collage-accent-4: var(--lavender-300);
+  --collage-curves-display: block;
+  --collage-angles-display: none;
+
   /* ======================= COMPONENT: styleguide theme labels ======================= */
   --sg-only-classy: none;
   --sg-only-playful: inline;

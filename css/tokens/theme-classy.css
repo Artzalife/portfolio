@@ -224,6 +224,17 @@
   --brand-mark-ink-4: var(--neutral-900);  /* was black */
   --brand-mark-letters: var(--neutral-0);
 
+  /* ======================= COMPONENT: About collage =======================
+     Hard angles: square photos, angular shapes, ink plus the teal accent. */
+  --collage-radius: var(--radius-0);
+  --collage-outline-width: var(--border-width-2);
+  --collage-accent-1: var(--color-border-strong);
+  --collage-accent-2: var(--color-text-accent);
+  --collage-accent-3: var(--color-border-strong);
+  --collage-accent-4: var(--color-text-accent);
+  --collage-curves-display: none;
+  --collage-angles-display: block;
+
   /* ======================= COMPONENT: styleguide theme labels ======================= */
   --sg-only-classy: inline;
   --sg-only-playful: none;

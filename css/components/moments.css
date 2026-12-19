@@ -1,0 +1,79 @@
+/* ==========================================================================
+   MOMENTS — key speaking, press and writing moments in a .bento
+   Subtle cards. The date and type share one short line above the title, so
+   they're easy to spot without taking a column of their own. Feature cards
+   (.moment--media) show their preview image whole beside the text.
+   Markup: ul.bento.moments > li.card.card--subtle.moment(.moment--media)
+   ========================================================================== */
+
+.moments {
+  grid-auto-rows: auto;
+}
+
+.moment__meta {
+  font-size: var(--text-size-small);
+  font-weight: var(--font-weight-strong);
+  color: var(--color-text-eyebrow);
+}
+
+.moment--media {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  column-gap: var(--space-stack-loose);
+  align-items: center;
+}
+
+.moment__image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--card-media-radius);
+}
+
+.moment__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-default);
+}
+
+/* Featured (the LA Times piece): the theme's featured-card edge, a step
+   bolder than the other cards (Playful: accent outline; Classy: accent rule) */
+.moment--featured {
+  border-width: var(--card-featured-border-width);
+  border-color: var(--card-featured-border-color);
+  border-block-start: var(--card-featured-divider);
+}
+
+/* Wide: a full-row feature card keeps its image to a third of the row */
+.moment--wide {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+
+/* Tablets (48em–64em = --layout-breakpoint-stack to --layout-breakpoint-split):
+   the image cards take the full row, the short cards go two by two. */
+@media (48em <= width < 64em) {
+  .moments > .moment {
+    grid-column: span 6;
+  }
+
+  .moments > .moment--media {
+    grid-column: 1 / -1;
+  }
+
+  .moment--media {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
+/* Narrow screens (48em = --layout-breakpoint-stack): image above text */
+@media (width < 48em) {
+  .moment--media {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-stack-default);
+  }
+
+  /* Smaller previews keep the column short */
+  .moment__image {
+    max-inline-size: 60%;
+  }
+}

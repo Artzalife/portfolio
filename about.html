@@ -60,7 +60,7 @@
     <link rel="stylesheet" href="css/components/section-band.css" />
     <link rel="stylesheet" href="css/components/screen-tabs.css" />
     <link rel="stylesheet" href="css/components/collage.css" />
-    <link rel="stylesheet" href="css/components/timeline.css" />
+    <link rel="stylesheet" href="css/components/moments.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -131,182 +131,141 @@
             </h1>
             <p class="text-body-lg text-secondary measure">
               I’m outgoing and community-minded. I love mentoring, building
-              team culture and helping teammates feel excited to experiment.
+              team culture and inspiring teammates to approach problems differently.
             </p>
           </div>
           <div class="case-header__media">
             <div class="collage">
-              <figure class="collage__photo">
-                <img
-                  src="https://images.squarespace-cdn.com/content/v1/5a9af9be5b409ba79feb114a/3e0f8683-d394-4e7b-8e8e-d5611aaec131/IMG_9698.JPG?format=1000w"
-                  alt="Alissa with design author Steve Krug at UXPA Boston."
-                />
+              <figure class="collage__photo" tabindex="0">
+                <div class="collage__frame">
+                  <img
+                    src="https://images.squarespace-cdn.com/content/v1/5a9af9be5b409ba79feb114a/3e0f8683-d394-4e7b-8e8e-d5611aaec131/IMG_9698.JPG?format=1000w"
+                    alt="Alissa smiling beside design author Steve Krug, both wearing UXPA Boston conference badges."
+                  />
+                </div>
                 <figcaption class="collage__caption">
                   <strong>Sat next to design author Steve Krug at lunch, omg!</strong> UXPA Boston, 2026
                 </figcaption>
               </figure>
-              <figure class="collage__photo">
-                <img
-                  src="https://images.squarespace-cdn.com/content/v1/5a9af9be5b409ba79feb114a/b4da8a07-12f9-400e-8041-ed4eb72be25b/IMG_0941.JPG?format=1000w"
-                  alt="A full-length outfit photo of Alissa at the Config conference in San Francisco."
-                />
+              <figure class="collage__photo" tabindex="0">
+                <div class="collage__frame">
+                  <img
+                    src="https://images.squarespace-cdn.com/content/v1/5a9af9be5b409ba79feb114a/b4da8a07-12f9-400e-8041-ed4eb72be25b/IMG_0941.JPG?format=1000w"
+                    alt="Alissa posing on one foot with a green Config tote bag on a balcony above the conference hall’s stairs."
+                  />
+                </div>
                 <figcaption class="collage__caption">
                   <strong>’Fit check.</strong> Config, San Francisco, 2024
                 </figcaption>
               </figure>
-              <figure class="collage__photo">
-                <img
-                  src="https://images.squarespace-cdn.com/content/v1/5a9af9be5b409ba79feb114a/ccd55c80-a50d-4b9c-bed3-b5f1c006db96/IMG_0094.png?format=1000w"
-                  alt="Alissa volunteering on an eco school build in the Guatemalan jungle."
-                />
+              <figure class="collage__photo" tabindex="0">
+                <div class="collage__frame">
+                  <img
+                    src="https://images.squarespace-cdn.com/content/v1/5a9af9be5b409ba79feb114a/ccd55c80-a50d-4b9c-bed3-b5f1c006db96/IMG_0094.png?format=1000w"
+                    alt="Alissa smiling up at the camera beside bamboo poles and a freshly painted teal wall at the school build."
+                  />
+                </div>
                 <figcaption class="collage__caption">
                   <strong>Volunteered building an eco school in the jungle!</strong> Guatemala, 2023
                 </figcaption>
               </figure>
+              <!-- Decorative 80s/90s shapes; the theme shows one set -->
+              <div class="collage__shapes collage__shapes--curves" aria-hidden="true">
+                <svg class="collage__shape collage__shape--dots" viewBox="0 0 44 28" focusable="false"><circle cx="4" cy="4" r="2.5" fill="currentColor"/><circle cx="16" cy="4" r="2.5" fill="currentColor"/><circle cx="28" cy="4" r="2.5" fill="currentColor"/><circle cx="40" cy="4" r="2.5" fill="currentColor"/><circle cx="4" cy="14" r="2.5" fill="currentColor"/><circle cx="16" cy="14" r="2.5" fill="currentColor"/><circle cx="28" cy="14" r="2.5" fill="currentColor"/><circle cx="40" cy="14" r="2.5" fill="currentColor"/><circle cx="4" cy="24" r="2.5" fill="currentColor"/><circle cx="16" cy="24" r="2.5" fill="currentColor"/><circle cx="28" cy="24" r="2.5" fill="currentColor"/><circle cx="40" cy="24" r="2.5" fill="currentColor"/></svg>
+                <svg class="collage__shape collage__shape--squiggle" viewBox="0 0 52 16" focusable="false"><path d="M2 8 Q8 0 14 8 T26 8 T38 8 T50 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+                <svg class="collage__shape collage__shape--circle" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="11" fill="currentColor"/></svg>
+                <svg class="collage__shape collage__shape--half" viewBox="0 0 32 16" focusable="false"><path d="M0 16 A16 16 0 0 1 32 16 Z" fill="currentColor"/></svg>
+                <svg class="collage__shape collage__shape--blob" viewBox="0 0 28 28" focusable="false"><path d="M14 2C22 2 27 8 26 15S19 27 12 26 1 19 2 12 8 2 14 2Z" fill="currentColor"/></svg>
+              </div>
+              <div class="collage__shapes collage__shapes--angles" aria-hidden="true">
+                <svg class="collage__shape collage__shape--zigzag" viewBox="0 0 60 14" focusable="false"><polyline points="1 12 9 2 17 12 25 2 33 12 41 2 49 12 57 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/></svg>
+                <svg class="collage__shape collage__shape--triangle" viewBox="0 0 20 18" focusable="false"><polygon points="10 0 20 18 0 18" fill="currentColor"/></svg>
+                <svg class="collage__shape collage__shape--hatch" viewBox="0 0 28 28" focusable="false"><rect x="1" y="1" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"/><path d="M1 14 14 1M1 27 27 1M14 27 27 14" stroke="currentColor" stroke-width="2"/></svg>
+              </div>
             </div>
           </div>
         </header>
       </section>
 
-      <!-- Timeline: talks, press and writing, newest first -->
-      <section class="section container" aria-labelledby="timeline-heading">
+      <!-- Key moments: speaking, press and writing, as a bento -->
+      <section class="section container" aria-labelledby="moments-heading">
         <div class="stack stack--loose">
           <div class="stack stack--tight">
             <p class="eyebrow">Speaking, press and writing</p>
-            <h2 id="timeline-heading" class="text-h2 measure">Sharing what I learn</h2>
+            <h2 id="moments-heading" class="text-h2 measure">Sharing what I learn</h2>
           </div>
-          <ol class="timeline">
-            <li class="timeline__year">
-              <h3 class="timeline__label">2026</h3>
-              <ol class="timeline__items">
-                <li class="timeline__item">
-                  <article class="card card--static timeline__card--media">
-                    <img
-                      class="timeline__thumb"
-                      src="https://images.squarespace-cdn.com/content/v1/5a9af9be5b409ba79feb114a/7f8d27f4-8b7e-4b51-9d1d-2825a4bd82a7/1788268094177.jpg?format=750w"
-                      alt="Talk poster: No, you can't have a prototype, with a photo of Alissa."
-                      loading="lazy"
-                    />
-                    <div class="timeline__text">
-                      <p class="timeline__meta">Lightning talk · September</p>
-                      <h4 class="card__title">No, you can’t have a prototype</h4>
-                      <p class="card__body">
-                        DesignxRI Design Week. Pushing back on rushed solutions to
-                        avoid solving the wrong problem.
-                      </p>
-                    </div>
-                  </article>
-                </li>
-                <li class="timeline__item">
-                  <article class="card card--static">
-                    <p class="timeline__meta">Article · June</p>
-                    <h4 class="card__title">Dear Claude Code, I’m not a quitter</h4>
-                    <p class="card__body">Learning AI coding on an enterprise design team</p>
-                    <div class="card__actions">
-                      <a class="button button--link" href="https://alissamarr.medium.com/dear-claude-code-im-not-a-quitter-8c24758ebffc">Read on Medium <span aria-hidden="true">→</span></a>
-                    </div>
-                  </article>
-                </li>
-              </ol>
+          <!-- Newest first, read left to right -->
+          <ul class="bento moments">
+            <li class="card card--static card--subtle col-span-7 moment moment--media">
+              <img
+                class="moment__image"
+                src="https://images.squarespace-cdn.com/content/v1/5a9af9be5b409ba79feb114a/7f8d27f4-8b7e-4b51-9d1d-2825a4bd82a7/1788268094177.jpg?format=750w"
+                alt="Talk poster: No, you can't have a prototype, with a photo of Alissa."
+                loading="lazy"
+              />
+              <div class="moment__text">
+                <p class="moment__meta"><time datetime="2026-09">Sep 2026</time> · Talk</p>
+                <h3 class="card__title">No, you can’t have a prototype</h3>
+                <p class="card__body">
+                  DesignxRI Design Week. Pushing back on rushed solutions to
+                  avoid solving the wrong problem.
+                </p>
+              </div>
             </li>
-            <li class="timeline__year">
-              <h3 class="timeline__label">2025</h3>
-              <ol class="timeline__items">
-                <li class="timeline__item">
-                  <article class="card card--static">
-                    <p class="timeline__meta">Workshop · Spring</p>
-                    <h4 class="card__title">Agentic AI design thinking</h4>
-                    <p class="card__body">
-                      Led 30 UX designers at ZoomInfo, with the VP of Product
-                      attending
-                    </p>
-                  </article>
-                </li>
-              </ol>
+            <li class="card card--static card--subtle col-span-5 moment">
+              <p class="moment__meta"><time datetime="2026-06">Jun 2026</time> · Article</p>
+              <h3 class="card__title">Dear Claude Code, I’m not a quitter</h3>
+              <p class="card__body">Learning AI coding on an enterprise design team</p>
+              <div class="card__actions">
+                <a class="button button--link" href="https://alissamarr.medium.com/dear-claude-code-im-not-a-quitter-8c24758ebffc">Read on Medium <span aria-hidden="true">→</span></a>
+              </div>
             </li>
-            <li class="timeline__year">
-              <h3 class="timeline__label">2024</h3>
-              <ol class="timeline__items">
-                <li class="timeline__item">
-                  <article class="card card--static timeline__card--media">
-                    <span class="timeline__star" role="img" aria-label="Highlight">★</span>
-                    <img
-                      class="timeline__thumb"
-                      src="https://images.squarespace-cdn.com/content/v1/5a9af9be5b409ba79feb114a/89c5cdd0-0dd5-4c24-8805-40901138cd63/Screenshot+2026-09-16+at+10.51.20%E2%80%AFAM.png?format=750w"
-                      alt="The LA Times article, with a photo of Alissa."
-                      loading="lazy"
-                    />
-                    <div class="timeline__text">
-                      <p class="timeline__meta">Press · March</p>
-                      <h4 class="card__title">LA Times: Is AI a job killer?</h4>
-                      <p class="card__body">
-                        “You need to have a human with expertise and knowledge
-                        about the customer and the business problem.”
-                      </p>
-                      <div class="card__actions">
-                        <a class="button button--link" href="https://www.latimes.com/business/story/2024-03-20/for-hard-hit-tech-workers-ai-is-a-silver-lining">Read the article <span aria-hidden="true">→</span></a>
-                      </div>
-                    </div>
-                  </article>
-                </li>
-                <li class="timeline__item">
-                  <article class="card card--static">
-                    <p class="timeline__meta">Lightning talk · March</p>
-                    <h4 class="card__title">10 things I learned at an early-stage startup</h4>
-                    <p class="card__body">World IA Day, Providence</p>
-                  </article>
-                </li>
-              </ol>
+            <li class="card card--static card--subtle col-span-5 moment">
+              <p class="moment__meta"><time datetime="2025">2025</time> · Workshop</p>
+              <h3 class="card__title">Agentic AI design thinking</h3>
+              <p class="card__body">
+                Led 30 UX designers at ZoomInfo, with the VP of Product attending
+              </p>
             </li>
-            <li class="timeline__year">
-              <h3 class="timeline__label">2023</h3>
-              <ol class="timeline__items">
-                <li class="timeline__item">
-                  <article class="card card--static timeline__card--media">
-                    <img
-                      class="timeline__thumb"
-                      src="https://images.squarespace-cdn.com/content/v1/5a9af9be5b409ba79feb114a/fbf6f152-e914-4fa0-bcde-54429692ba09/Screenshot+2024-05-15+at+10.59.59%E2%80%AFAM.png?format=750w"
-                      alt="UXtweak's Women in UX feature card for Alissa Marr, UX Designer."
-                      loading="lazy"
-                    />
-                    <div class="timeline__text">
-                      <p class="timeline__meta">Feature · October</p>
-                      <h4 class="card__title">UXtweak: Women in UX</h4>
-                      <p class="card__body">
-                        From bootcamp grad to a UX team of one. It led to my
-                        “Design Team of One” sessions on ADPList, with 25+ mentees.
-                      </p>
-                      <div class="card__actions">
-                        <a class="button button--link" href="https://blog.uxtweak.com/alissa-marr-ux-team-of-one/">Read the feature <span aria-hidden="true">→</span></a>
-                      </div>
-                    </div>
-                  </article>
-                </li>
-              </ol>
+            <li class="card card--static card--subtle col-span-7 moment moment--media moment--featured">
+              <img
+                class="moment__image"
+                src="https://images.squarespace-cdn.com/content/v1/5a9af9be5b409ba79feb114a/89c5cdd0-0dd5-4c24-8805-40901138cd63/Screenshot+2026-09-16+at+10.51.20%E2%80%AFAM.png?format=750w"
+                alt="The LA Times article, with a photo of Alissa."
+                loading="lazy"
+              />
+              <div class="moment__text">
+                <p class="moment__meta"><time datetime="2024-03">Mar 2024</time> · Press</p>
+                <h3 class="card__title">LA Times: Is AI a job killer?</h3>
+                <p class="card__body">
+                  “You need to have a human with expertise and knowledge about
+                  the customer and the business problem.”
+                </p>
+                <div class="card__actions">
+                  <a class="button button--link" href="https://www.latimes.com/business/story/2024-03-20/for-hard-hit-tech-workers-ai-is-a-silver-lining">Read the article <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
             </li>
-            <li class="timeline__year">
-              <h3 class="timeline__label">2021</h3>
-              <ol class="timeline__items">
-                <li class="timeline__item">
-                  <article class="card card--static">
-                    <p class="timeline__meta">Panel · June</p>
-                    <h4 class="card__title">Protecting your mental health during a job search</h4>
-                    <p class="card__body">General Assembly, virtual</p>
-                  </article>
-                </li>
-                <li class="timeline__item">
-                  <article class="card card--static">
-                    <p class="timeline__meta">Article · March</p>
-                    <h4 class="card__title">New UXers, it’s not imposter syndrome</h4>
-                    <p class="card__body">The unfair weight of being a “new” designer</p>
-                    <div class="card__actions">
-                      <a class="button button--link" href="https://medium.com/@alissamarr/dear-new-uxers-its-not-imposter-syndrome-91996013d134">Read on Medium <span aria-hidden="true">→</span></a>
-                    </div>
-                  </article>
-                </li>
-              </ol>
+            <li class="card card--static card--subtle col-span-12 moment moment--media moment--wide">
+              <img
+                class="moment__image"
+                src="https://images.squarespace-cdn.com/content/v1/5a9af9be5b409ba79feb114a/fbf6f152-e914-4fa0-bcde-54429692ba09/Screenshot+2024-05-15+at+10.59.59%E2%80%AFAM.png?format=750w"
+                alt="UXtweak's Women in UX feature card for Alissa Marr, UX Designer."
+                loading="lazy"
+              />
+              <div class="moment__text">
+                <p class="moment__meta"><time datetime="2023-10">Oct 2023</time> · Feature</p>
+                <h3 class="card__title">UXtweak: Women in UX</h3>
+                <p class="card__body">
+                  From bootcamp grad to a UX team of one. It led to my “Design
+                  Team of One” sessions on ADPList, with 25+ mentees.
+                </p>
+                <div class="card__actions">
+                  <a class="button button--link" href="https://blog.uxtweak.com/alissa-marr-ux-team-of-one/">Read the feature <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
             </li>
-          </ol>
+          </ul>
         </div>
       </section>
     </main>
