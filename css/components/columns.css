@@ -92,3 +92,14 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Two-tone (homepage "How I work"): the paragraph in the primary text
+   colour, with a closing sentence (.process-ai) inline in the secondary
+   colour. */
+.columns--two-tone > .columns__item > p {
+  color: var(--color-text-primary);
+}
+
+.columns--two-tone .process-ai {
+  color: var(--color-text-secondary);
+}
