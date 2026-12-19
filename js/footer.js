@@ -1,5 +1,5 @@
 /**
- * Site footer: "Let's talk!" with contact icons and the résumé button.
+ * Site footer: "Let's talk!" with contact icons and the resume button.
  *
  * One source of truth for every page. The site has no build step, so this
  * script holds the footer markup and adds it after <main>. To change the
@@ -58,7 +58,7 @@
       </ul>
       <div class="cluster">
         <a class="button button--primary" href="assets/images/Alissa-Marr-Resume.pdf" download
-          aria-label="Download Alissa’s résumé (PDF)">Download my résumé</a>
+          aria-label="Download Alissa’s resume (PDF)">Download my resume</a>
       </div>
       <p class="site-footer__status" aria-live="polite"></p>
     </div>`;

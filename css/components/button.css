@@ -47,9 +47,12 @@
   color: var(--color-action-primary-text);
 }
 
+/* Text colour is restated on hover so a link styled as a button keeps it
+   (base.css's a:hover would otherwise turn it the link hover colour) */
 .button--primary:hover {
   background-color: var(--color-action-primary-bg-hover);
   border-color: var(--color-action-primary-bg-hover);
+  color: var(--color-action-primary-text);
   transform: translateY(var(--motion-hover-lift));
 }
 
@@ -68,6 +71,7 @@
 
 .button--secondary:hover {
   background-color: var(--color-action-secondary-bg-hover);
+  color: var(--color-action-secondary-text);
   transform: translateY(var(--motion-hover-lift));
 }
 
