@@ -199,6 +199,10 @@
   --decor-cloud-height-b: var(--space-l);
   --decor-cloud-blur-a: var(--space-s);
   --decor-cloud-blur-b: var(--space-xs);
+  --decor-avocado-skin: transparent;
+  --decor-avocado-flesh: transparent;
+  --decor-avocado-pit: transparent;
+  --decor-avocado-stroke: transparent;
 
   /* ======================= COMPONENT: case hero band ======================= */
   /* Full-bleed colour band behind the case study hero image, in the accent colour. */

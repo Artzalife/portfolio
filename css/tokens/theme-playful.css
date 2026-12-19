@@ -210,6 +210,11 @@
   --decor-cloud-height-b: var(--space-l);
   --decor-cloud-blur-a: var(--space-s);
   --decor-cloud-blur-b: var(--space-xs);
+  /* Avocado sketch (About, "How I got here"): pastel fills, ink outline */
+  --decor-avocado-skin: var(--mint-300);
+  --decor-avocado-flesh: var(--yellow-100);
+  --decor-avocado-pit: var(--peach-300);
+  --decor-avocado-stroke: var(--color-text-primary);
 
   /* ======================= COMPONENT: case hero band ======================= */
   /* Full-bleed colour band behind the case study hero image, in the accent colour. */

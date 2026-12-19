@@ -56,7 +56,8 @@
     grid-column: span 6;
   }
 
-  .moments > .moment--media {
+  .moments > .moment--media,
+  .moments > .col-span-12 {
     grid-column: 1 / -1;
   }
 

@@ -1,0 +1,39 @@
+/* ==========================================================================
+   STORY — a short "how I got here" passage at reading width (About page)
+   The label can carry a small decorative sketch beside it. Sketches use
+   the decorations switch, so they show in Playful and hide in Classy.
+   ========================================================================== */
+
+.story__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-stack-default);
+}
+
+.story__decor {
+  display: var(--decor-display);
+  flex: none;
+  inline-size: var(--decor-avocado-size);
+  block-size: var(--decor-avocado-size);
+  opacity: var(--decor-opacity);
+}
+
+.decor-avocado__skin {
+  fill: var(--decor-avocado-skin);
+}
+
+.decor-avocado__flesh {
+  fill: var(--decor-avocado-flesh);
+}
+
+.decor-avocado__pit {
+  fill: var(--decor-avocado-pit);
+}
+
+.decor-avocado__skin,
+.decor-avocado__flesh,
+.decor-avocado__pit {
+  stroke: var(--decor-avocado-stroke);
+  stroke-width: var(--border-width-2);
+  stroke-linejoin: round;
+}

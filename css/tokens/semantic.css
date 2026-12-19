@@ -97,6 +97,9 @@
   --collage-outline-offset-hover: var(--space-step-16);
   --collage-stagger: var(--space-step-48);
 
+  /* About story: the avocado sketch beside "How I got here" (Playful only) */
+  --decor-avocado-size: var(--space-step-48);
+
   /* ---------- Focus (accessibility — same treatment everywhere) ---------- */
   --focus-ring-width: var(--border-width-3);
   --focus-ring-offset: 3px;
