@@ -60,6 +60,7 @@
     <link rel="stylesheet" href="css/components/section-band.css" />
     <link rel="stylesheet" href="css/components/screen-tabs.css" />
     <link rel="stylesheet" href="css/components/site-footer.css" />
+    <link rel="stylesheet" href="css/components/media.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -170,9 +171,9 @@
       <div class="container">
         <figure class="figure">
           <div class="case-hero__stage">
-          <div class="card__media card__media--fit">
+          <div class="media media--hero">
             <img
-              class="card__image"
+              class="media__image"
               src="assets/images/privacy/001-privacy-hero.png"
               alt="The new Data privacy controls page in the SalesSignal app, under Settings › Integrations: tabs for Internal domains, Ignore list and Block &amp; deletion list, with seven Larkspur domains in a table showing date added and whether SalesSignal sync or an admin manages each one."
               width="3200"
@@ -232,15 +233,15 @@
               <h2 id="tools-heading" class="eyebrow">Tools</h2>
               <ul class="tool-list">
                 <li class="tool">
-                  <img class="tool__logo tool__logo--fill" src="assets/images/tool-logos/claude.png" alt="" loading="lazy" decoding="async" />
+                  <img class="tool__logo tool__logo--fill" src="assets/images/tool-logos/claude.png" alt="" width="792" height="396" loading="lazy" decoding="async" />
                   <span><span class="tool__name">Claude</span><span class="tool__use">Original ideation, rebranded UI</span></span>
                 </li>
                 <li class="tool">
-                  <img class="tool__logo tool__logo--fill" src="assets/images/tool-logos/claude-code.png" alt="" loading="lazy" decoding="async" />
+                  <img class="tool__logo tool__logo--fill" src="assets/images/tool-logos/claude-code.png" alt="" width="866" height="433" loading="lazy" decoding="async" />
                   <span><span class="tool__name">Claude Code</span><span class="tool__use">Prototyping, edge cases</span></span>
                 </li>
                 <li class="tool">
-                  <img class="tool__logo tool__logo--surface" src="assets/images/tool-logos/figma.png" alt="" loading="lazy" decoding="async" />
+                  <img class="tool__logo tool__logo--surface" src="assets/images/tool-logos/figma.png" alt="" width="256" height="384" loading="lazy" decoding="async" />
                   <span><span class="tool__name">Figma</span><span class="tool__use">High-fidelity design, developer handoff</span></span>
                 </li>
               </ul>
@@ -259,9 +260,9 @@
                 were buried.
               </p>
               <figure class="figure">
-                <div class="card__media card__media--fit">
+                <div class="media">
                   <img
-                    class="card__image"
+                    class="media__image"
                     src="assets/images/privacy/005-old-privacy-page.png"
                     alt="The old Domains &amp; Emails page under Settings › Privacy &amp; compliance: one field to add a single domain or email, an Ignore or Block choice, and a plain list of domains with a rule and a delete icon on each row."
                     width="3200"
@@ -345,9 +346,9 @@
                 </li>
               </ul>
               <figure class="figure">
-                <div class="card__media card__media--fit">
+                <div class="media">
                   <img
-                    class="card__image"
+                    class="media__image"
                     src="assets/images/privacy/006-ignore-list-bulk-delete.png"
                     alt="The Ignore list tab of Data privacy controls with three rows selected, the Delete button active, and the tab’s own help text about when engagements are excluded."
                     width="3200"
@@ -375,9 +376,9 @@
               </ul>
               <div class="bento">
                 <figure class="figure col-span-6">
-                  <div class="card__media card__media--fit">
+                  <div class="media">
                     <img
-                      class="card__image"
+                      class="media__image"
                       src="assets/images/privacy/007-subtext-tabs.png"
                       alt="The three list tabs stacked, each with its own help text: what Internal domains, the Ignore list and the Block &amp; deletion list do, and common examples for each."
                       width="1640"
@@ -391,9 +392,9 @@
                   </figcaption>
                 </figure>
                 <figure class="figure col-span-6">
-                  <div class="card__media card__media--fit">
+                  <div class="media">
                     <img
-                      class="card__image"
+                      class="media__image"
                       src="assets/images/privacy/008-bulk-upload.png"
                       alt="The Bulk upload dialog over the Data privacy controls page: instructions for a two-column CSV, a link to download a template, and a drop zone for the file."
                       width="1568"
@@ -453,9 +454,9 @@
                 </div>
               <div class="bento">
                 <figure class="figure col-span-6">
-                  <div class="card__media card__media--fit">
+                  <div class="media">
                     <img
-                      class="card__image"
+                      class="media__image"
                       src="assets/images/privacy/009-privacy-wizard.png"
                       alt="The Review your privacy settings wizard on first open: Internal domains expanded with all seven domains checked and a Confirm selection button, the Ignore list and Block &amp; deletion list marked Needs review, two unchecked confirmation boxes, and the launch button disabled."
                       width="1480"
@@ -469,9 +470,9 @@
                   </figcaption>
                 </figure>
                 <figure class="figure col-span-6">
-                  <div class="card__media card__media--fit">
+                  <div class="media">
                     <img
-                      class="card__image"
+                      class="media__image"
                       src="assets/images/privacy/009-privacy-wizard-confirmed.png"
                       alt="The same wizard once reviewed: all three lists marked Confirmed, both acknowledgement boxes checked, and Confirm &amp; launch integration enabled."
                       width="1480"
@@ -528,9 +529,9 @@
                 flow to engage them and get them to complete the privacy step.
               </p>
               <figure class="figure">
-                <div class="card__media card__media--fit">
+                <div class="media">
                   <img
-                    class="card__image"
+                    class="media__image"
                     src="assets/images/privacy/010-existing-accounts-nudge.png"
                     alt="Two ways back into the privacy step for existing accounts. Left: an email from SalesSignal titled Action required: Review new privacy controls, explaining what’s changing and linking to Review privacy settings. Right: an in-app dialog, New privacy controls are ready, with Review settings and Remind me later; choosing Remind me later shows a follow-up saying it will ask again the next time the user logs in."
                     width="2880"
@@ -608,6 +609,7 @@
     <script src="js/theme.js"></script>
     <script src="js/nav.js"></script>
     <script src="js/footer.js"></script>
+    <script src="js/lightbox.js"></script>
     <script src="js/article.js"></script>
     <script src="js/screen-tabs.js"></script>
   </body>

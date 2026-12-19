@@ -74,9 +74,29 @@
   --layout-bento-row-height: minmax(12rem, auto);
   --layout-article-column-gap: var(--space-2xl); /* 64 — air between section nav and article body */
 
+  /* ---------- Media: screenshots and other images (theme-invariant shape) ----------
+     Colours, outline, shadow and radius are set per theme (MEDIA in the theme files). */
+  /* Screen bezel frame: 16 on desktop, about 8 on tablets, 4 on phones */
+  --media-bezel-padding: clamp(var(--space-step-4), 1.5vw, var(--space-step-16));
+  /* Homepage thumbnails: the featured card's image area, and the shorter
+     lower cards */
+  --media-aspect-thumb-featured: 4 / 3;
+  --media-aspect-thumb-secondary: 16 / 9;
+  /* Case study header: wide and short on desktop, taller on phones so more
+     of the screen shows */
+  --media-aspect-hero: 21 / 9;
+  --media-aspect-hero-mobile: 4 / 3;
+  /* Thumbnails start zoomed in from the focal point (a "peek") */
+  --media-thumb-zoom: 1.2;
+  /* Where a cropped image is anchored. Override per image with --media-focus
+     (any object-position value, e.g. style="--media-focus: 30% top") */
+  --media-focus-default: left top;
+  /* Space around full-width images: 120 on wide screens, down to 32 on phones */
+  --space-section-media: clamp(var(--space-step-32), 8.33vw, var(--space-section));
+
   /* ---------- Case hero band (theme-invariant shape) ---------- */
-  --case-hero-band-top: var(--space-2xl);  /* 64 — band showing above the image */
-  --case-hero-crop: var(--space-4xl);  /* 120 — image bottom cut off at the band's edge */
+  /* Band showing above the image: 64 on wide screens, down to 16 on phones */
+  --case-hero-band-top: clamp(var(--space-step-16), 4.44vw, var(--space-2xl));
 
   /* ---------- Section band (theme-invariant shape) ---------- */
   --section-band-padding-block: var(--space-2xl); /* 64 — inside the band, above + below */
@@ -111,6 +131,14 @@
 
   /* ---------- Z roles ---------- */
   --z-nav: var(--z-sticky);
+}
+
+/* Phones (48em = --layout-breakpoint-stack): a smaller zoom, so the peek
+   still shows enough of the screen in a narrow card */
+@media (width < 48em) {
+  :root {
+    --media-thumb-zoom: 1.1;
+  }
 }
 
 /* Respect reduced motion in every theme */

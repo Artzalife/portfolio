@@ -1,27 +1,20 @@
 /* ==========================================================================
-   CASE HERO — a full-bleed colour band behind the case study's hero image
-   The band starts above the image, and the image is cut off flat where the
-   band ends (the bottom --case-hero-crop of the frame is hidden), like a
-   screen sitting on the band's edge. Wrap only the media in .case-hero__stage.
-   Colour: --case-hero-bg (the accent colour in each theme).
+   CASE HERO — a full-bleed colour band behind the case study's header image
+   The band starts above the image, and the image sits on the band's bottom
+   edge, cropped short (.media--hero, css/components/media.css) like a
+   screen resting on it. Wrap only the media in .case-hero__stage.
+   Colour: --case-hero-bg (the accent colour in each theme). The space above
+   the image (--case-hero-band-top) shrinks on smaller screens.
    ========================================================================== */
 
 .case-hero {
-  overflow-x: clip; /* the band reaches the viewport edges */
+  overflow-x: clip; /* the band and a full-bleed image reach the viewport edges */
   padding-block-start: var(--case-hero-band-top);
 }
 
 .case-hero__stage {
   position: relative;
   isolation: isolate;
-  display: flow-root; /* keeps the media's negative margin inside, so the stage is shorter */
-  /* Clip only the bottom edge: the band still reaches up and out */
-  clip-path: inset(calc(var(--case-hero-band-top) * -1) -100vmax 0 -100vmax);
-}
-
-/* Pull the stage's bottom up by the crop amount; the rest is clipped */
-.case-hero__stage > .card__media {
-  margin-block-end: calc(var(--case-hero-crop) * -1);
 }
 
 .case-hero__stage::before {
@@ -35,17 +28,17 @@
   background-color: var(--case-hero-bg);
 }
 
-/* Bare variant: the screen alone, no bg-thumb frame, top corners slightly
-   rounded. The frame's shape is set per page with --case-hero-bare-aspect,
-   and the screen is cut flat at the bottom to fit it (it starts at the top). */
-.case-hero__stage > .card__media--bare {
-  margin-block-end: 0;
-  aspect-ratio: var(--case-hero-bare-aspect, auto);
-  background-color: transparent;
-  border-radius: var(--radius-12) var(--radius-12) 0 0;
+/* The header text above and the first section below sit closer to the
+   image on smaller screens */
+.section:has(+ .case-hero) {
+  padding-block-end: var(--space-section-media);
+}
+
+.case-hero + .section {
+  padding-block-start: var(--space-section-media);
 }
 
 /* Empty frame until the hero screen exists: wide screen shape */
 .case-hero__stage > .card__media--placeholder {
-  aspect-ratio: var(--card-media-aspect-subtle);
+  aspect-ratio: var(--media-aspect-hero);
 }

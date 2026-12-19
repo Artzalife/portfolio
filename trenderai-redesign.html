@@ -60,6 +60,7 @@
     <link rel="stylesheet" href="css/components/section-band.css" />
     <link rel="stylesheet" href="css/components/screen-tabs.css" />
     <link rel="stylesheet" href="css/components/site-footer.css" />
+    <link rel="stylesheet" href="css/components/media.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -167,10 +168,10 @@
       <div class="container">
         <figure class="figure">
           <div class="case-hero__stage">
-          <!-- 20% taller than the image's cut-off at the band before (1902 / 658) -->
-          <div class="card__media card__media--bare" style="--case-hero-bare-aspect: 1902 / 658">
+          <!-- A shorter crop than the default 21 / 9 on desktop: this screen is extra wide -->
+          <div class="media media--hero" style="--media-aspect-hero: 1902 / 658">
             <img
-              class="card__image"
+              class="media__image"
               src="assets/images/trenderai/001-hero.png"
               alt="The redesigned trender.ai home: tabs for All, Profiles, Watches, Contacts and Queue, filters and a name or company search above one table, with five rows selected and bulk actions to delete or convert them to a Profile or Watch."
               width="1902"
@@ -233,7 +234,7 @@
               <h2 id="tools-heading" class="eyebrow">Tools</h2>
               <ul class="tool-list">
                 <li class="tool">
-                  <img class="tool__logo tool__logo--surface" src="assets/images/tool-logos/figma.png" alt="" loading="lazy" decoding="async" />
+                  <img class="tool__logo tool__logo--surface" src="assets/images/tool-logos/figma.png" alt="" width="256" height="384" loading="lazy" decoding="async" />
                   <span><span class="tool__name">Figma</span><span class="tool__use">High-fidelity design, the design system’s table component, interaction notes for handoff</span></span>
                 </li>
               </ul>
@@ -302,9 +303,9 @@
                   </ul>
                 </div>
                 <figure class="figure figure--hug col-span-6">
-                  <div class="card__media card__media--fit">
+                  <div class="media">
                     <img
-                      class="card__image"
+                      class="media__image"
                       src="assets/images/trenderai/002-old-menu.png"
                       alt="The old trender.ai left menu: a long Profiles list of 24 names, most with a pending clock icon, that users scrolled through to find one person."
                       width="655"
@@ -392,9 +393,9 @@
                 </div>
                 <div class="stack col-span-8">
                   <figure class="figure">
-                    <div class="card__media card__media--fit">
+                    <div class="media">
                       <img
-                        class="card__image"
+                        class="media__image"
                         src="assets/images/trenderai/003-outreach.png"
                         alt="Outreach’s Opportunities table: stage counts across the top, search and filters, and rows with health, stage, email activity and owner."
                         width="1500"
@@ -407,9 +408,9 @@
                     </figcaption>
                   </figure>
                   <figure class="figure">
-                    <div class="card__media card__media--fit">
+                    <div class="media">
                       <img
-                        class="card__image"
+                        class="media__image"
                         src="assets/images/trenderai/004-hubspot.png"
                         alt="HubSpot’s Workflows table: saved view tabs, filter dropdowns, a search field and sortable columns with a checkbox on every row."
                         width="1500"
@@ -459,9 +460,9 @@
               </ul>
               <!-- Full-page screens at full width, so the before and after can be read -->
               <figure class="figure">
-                <div class="card__media card__media--fit">
+                <div class="media">
                   <img
-                    class="card__image"
+                    class="media__image"
                     src="assets/images/trenderai/005-old-layout.png"
                     alt="The old channel-driven home: a left menu of Saved Posts, a Search Queue of prospects and Topic Channels, beside a channel feed of posts and its search terms."
                     width="2500"
@@ -475,9 +476,9 @@
                 </figcaption>
               </figure>
               <figure class="figure">
-                <div class="card__media card__media--fit">
+                <div class="media">
                   <img
-                    class="card__image"
+                    class="media__image"
                     src="assets/images/trenderai/006-new-layout.png"
                     alt="The new home: one table of every record with tabs, filters and search, and Name, Company, Status, Type and Created columns showing new activity, running and queued records."
                     width="2500"
@@ -516,9 +517,9 @@
                   </li>
                 </ul>
                 <figure class="figure col-span-7">
-                  <div class="card__media card__media--fit">
+                  <div class="media">
                     <img
-                      class="card__image"
+                      class="media__image"
                       src="assets/images/trenderai/008-searchable.png"
                       alt="Typing “Ben D” in the table’s search field narrows the list to two matching prospects."
                       width="1500"
@@ -539,9 +540,9 @@
                   </li>
                 </ul>
                 <figure class="figure col-span-7">
-                  <div class="card__media card__media--fit">
+                  <div class="media">
                     <img
-                      class="card__image"
+                      class="media__image"
                       src="assets/images/trenderai/009-bulk-actions.png"
                       alt="Two rows selected, with Delete, Convert to Profile and Convert to Watch actions above the table."
                       width="1500"
@@ -567,9 +568,9 @@
                   </li>
                 </ul>
                 <figure class="figure col-span-7">
-                  <div class="card__media card__media--fit">
+                  <div class="media">
                     <img
-                      class="card__image"
+                      class="media__image"
                       src="assets/images/trenderai/010-status.png"
                       alt="The Status and Type columns: New Activity with a date, Done and Running, beside Profile and Watch tags."
                       width="1314"
@@ -592,9 +593,9 @@
                   </li>
                 </ul>
                 <figure class="figure">
-                  <div class="card__media card__media--fit">
+                  <div class="media">
                     <img
-                      class="card__image"
+                      class="media__image"
                       src="assets/images/trenderai/013-empty-state.png"
                       alt="The empty home table for a new user: an illustration and a welcome message explaining what appears here, a link to get the Chrome extension and a link to book a meeting."
                       width="2500"
@@ -614,9 +615,9 @@
             <section class="article__section section-band section-band--feature" id="final-design" aria-labelledby="final-design-heading">
               <h2 id="final-design-heading" class="eyebrow">Final shipped design</h2>
               <figure class="figure">
-                <div class="card__media card__media--fit">
+                <div class="media">
                   <img
-                    class="card__image"
+                    class="media__image"
                     src="assets/images/trenderai/007-crm-solution.gif"
                     alt="Animation of the shipped home table: searching, sorting and filtering records, with Watch and Profile tags and status for each row."
                     width="1786"
@@ -707,6 +708,7 @@
     <script src="js/theme.js"></script>
     <script src="js/nav.js"></script>
     <script src="js/footer.js"></script>
+    <script src="js/lightbox.js"></script>
     <script src="js/article.js"></script>
     <script src="js/screen-tabs.js"></script>
   </body>

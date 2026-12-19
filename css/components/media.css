@@ -1,0 +1,275 @@
+/* ==========================================================================
+   MEDIA — screenshots and other images, site-wide
+   Tokens: --media-* (semantic.css for shapes, theme files for looks).
+
+   .media                 Outline (default): the image fills the frame, edge to
+                          edge, with a thin outline, soft lift and rounded corners.
+   .media--bezel          Opt-in "computer screen" frame: grey padding that thins
+                          on smaller screens; outer corners stay parallel.
+   .media--hero           Case study header: a short crop on desktop, taller on
+                          phones, full bleed on phones.
+   .media--bleed-mobile   Opt-in: full bleed to the screen edges on phones.
+   .media-peek            Homepage thumbnail window: the screen is zoomed in
+                          from the top left and runs off the card's right and
+                          bottom edges. Modifiers --featured and --secondary set
+                          the window's shape.
+
+   Focal point: crops anchor at --media-focus-default (top left). Override
+   one image with style="--media-focus: 30% top" on the image or its frame.
+
+   Markup:
+     <div class="media">
+       <img class="media__image" src="…" alt="…" width="…" height="…" loading="lazy" />
+     </div>
+
+   A tighter phone crop for a detailed screen (add later as needed):
+     <div class="media">
+       <picture>
+         <source media="(width < 48em)" srcset="…/screen-mobile.png"
+                 width="1200" height="1500" />
+         <img class="media__image" src="…/screen.png" alt="…"
+              width="3200" height="1720" loading="lazy" />
+       </picture>
+     </div>
+   The lightbox always opens the <img> src (the full screen).
+   ========================================================================== */
+
+/* ---------- Outline (default) ---------- */
+
+.media {
+  position: relative;
+  overflow: hidden;
+  border: var(--media-border);
+  border-radius: var(--media-radius);
+  background-color: var(--color-bg-surface);
+  box-shadow: var(--media-shadow);
+}
+
+/* Always the full width of the frame, its own height (no letterboxing) */
+.media__image,
+.media > picture {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+/* ---------- Screen bezel (opt-in) ---------- */
+
+.media--bezel {
+  padding: var(--media-bezel-padding);
+  border: 0;
+  background-color: var(--media-bezel-bg);
+  box-shadow: none;
+  /* Outer radius = inner radius + bezel, so the corners stay parallel */
+  border-radius: calc(var(--media-radius) + var(--media-bezel-padding));
+}
+
+.media--bezel .media__image {
+  border-radius: var(--media-radius);
+}
+
+/* ---------- Cropped images (header, thumbnails) ---------- */
+
+.media--hero .media__image,
+.media--peek .media__image {
+  block-size: 100%;
+  object-fit: cover;
+  object-position: var(--media-focus, var(--media-focus-default));
+}
+
+/* ---------- Case study header ---------- */
+
+.media--hero {
+  aspect-ratio: var(--media-aspect-hero);
+  /* Its bottom is a crop line on the band's edge: square, not rounded */
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+/* ---------- Homepage thumbnail "peek" ----------
+   The window is the card's image area. The screen's frame starts inset at
+   its top left and runs past the window's right and bottom edges, which
+   cut it off: only the top-left corner is rounded and outlined. */
+
+.media-peek {
+  display: flex;
+  min-inline-size: 0;
+  overflow: hidden;
+}
+
+.media-peek--featured {
+  aspect-ratio: var(--media-aspect-thumb-featured);
+}
+
+.media-peek--secondary {
+  aspect-ratio: var(--media-aspect-thumb-secondary);
+}
+
+.media--peek {
+  flex: 1;
+  min-inline-size: 0;
+  border-inline-end: 0;
+  border-block-end: 0;
+  border-radius: var(--media-radius) 0 0 0;
+}
+
+.media--peek .media__image {
+  transform: scale(calc(var(--media-thumb-zoom) * var(--media-hover-zoom, 1)));
+  transform-origin: var(--media-focus, var(--media-focus-default));
+  transition: transform var(--card-media-zoom-duration) var(--motion-ease-hover);
+}
+
+/* Featured card (image right of the text): the window runs to the card's
+   right and bottom edges */
+.card--case-a > .media-peek {
+  grid-area: media;
+  align-self: end;
+  margin-inline-end: calc(var(--space-stack-loose) * -1);
+  margin-block-end: calc(var(--space-stack-loose) * -1);
+}
+
+/* Lower cards (image on top): the window spans the card's top; the screen
+   starts in line with the text below it */
+.card--case-b > .media-peek {
+  padding-block-start: var(--card-padding-block);
+  padding-inline-start: var(--card-padding-inline);
+}
+
+/* Hovering a case card zooms a touch further (Classy only, by its tokens) */
+.card--case-a:hover .media-peek,
+.card--case-b:hover .media-peek {
+  --media-hover-zoom: var(--card-media-zoom-hover);
+}
+
+/* ---------- Phones (48em = --layout-breakpoint-stack) ---------- */
+
+@media (width < 48em) {
+  /* Featured card stacks: the window spans the card's top like the lower
+     cards, so the screen gets the full card width */
+  .card--case-a > .media-peek {
+    align-self: stretch;
+    margin-block: calc(var(--space-stack-loose) * -1) 0;
+    margin-inline: calc(var(--space-stack-loose) * -1);
+    padding-block-start: var(--space-stack-loose);
+    padding-inline-start: var(--space-stack-loose);
+  }
+
+  /* Header: taller crop, edge to edge, outlined top and bottom only */
+  .media--hero {
+    aspect-ratio: var(--media-aspect-hero-mobile);
+  }
+
+  .media--hero,
+  .media--bleed-mobile {
+    margin-inline: calc(50% - 50vw);
+    border-inline: 0;
+    border-radius: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media--peek .media__image {
+    transition: none;
+  }
+
+  .card--case-a:hover .media-peek,
+  .card--case-b:hover .media-peek {
+    --media-hover-zoom: 1;
+  }
+}
+
+/* ---------- Tap to zoom (js/lightbox.js) ----------
+   The script wraps each case study image in a button that opens it full
+   screen. The frame shows the focus ring. */
+
+.media__zoom {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.media__zoom:focus-visible {
+  outline: none;
+}
+
+.media:has(.media__zoom:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Full-screen viewer: the whole image as large as the screen allows, on
+   the page colour. Close with the X, Escape or a tap outside the image. */
+.lightbox {
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: var(--space-gutter);
+  border: 0;
+  background-color: var(--media-lightbox-backdrop);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.lightbox::backdrop {
+  background-color: var(--media-lightbox-backdrop);
+}
+
+.lightbox__figure {
+  display: grid;
+  place-items: center;
+  min-block-size: 100%;
+  margin: 0;
+  /* Room for the close button above the image */
+  padding-block-start: calc(var(--icon-button-size) + var(--space-stack-default));
+}
+
+/* The whole image fits the screen, below the close button's row */
+.lightbox__image {
+  display: block;
+  inline-size: auto;
+  max-inline-size: 100%;
+  block-size: auto;
+  max-block-size: calc(
+    100dvh - var(--space-gutter) * 2 - var(--icon-button-size) - var(--space-stack-default)
+  );
+  border: var(--media-border);
+  border-radius: var(--media-radius);
+  box-shadow: var(--media-shadow);
+  background-color: var(--color-bg-surface);
+  cursor: zoom-out;
+  animation: lightbox-in var(--motion-duration-hover) var(--motion-ease-hover);
+}
+
+.lightbox__close {
+  position: fixed;
+  inset-block-start: var(--space-gutter);
+  inset-inline-end: var(--space-gutter);
+  z-index: 1;
+}
+
+/* The close icon is two strokes (see js/lightbox.js) */
+.lightbox__close .icon-button__icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--border-width-2);
+  stroke-linecap: round;
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox__image {
+    animation: none;
+  }
+}

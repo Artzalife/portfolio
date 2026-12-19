@@ -204,6 +204,15 @@
   --decor-avocado-pit: transparent;
   --decor-avocado-stroke: transparent;
 
+  /* ======================= COMPONENT: media =======================
+     Screenshots and other images (css/components/media.css). Near-square
+     corners and a crisp grey outline, no shadow. */
+  --media-border: var(--border-width-1) solid var(--neutral-300);
+  --media-shadow: var(--shadow-none);
+  --media-radius: var(--radius-2);
+  --media-bezel-bg: var(--color-bg-thumb);
+  --media-lightbox-backdrop: color-mix(in srgb, var(--color-bg-page) 94%, transparent);
+
   /* ======================= COMPONENT: icon button =======================
      Footer contact icons. Classy controls have no offset shadow, so there
      is nothing to press toward: hover is a colour change only. */
