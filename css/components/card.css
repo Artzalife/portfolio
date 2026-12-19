@@ -315,9 +315,12 @@ ul.bento {
 
 /* ---------- Clickable case cards ----------
    The card's one link stretches over the whole card, so anywhere on the
-   card opens the case study. Still one link for screen readers. */
+   card opens the case study. Still one link for screen readers.
+   .card--link gives any other card with one link the same behaviour
+   (e.g. the About page moments). */
 .card--case-a .button--link::after,
-.card--case-b .button--link::after {
+.card--case-b .button--link::after,
+.card--link .button--link::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -326,21 +329,24 @@ ul.bento {
 }
 
 .card--case-a,
-.card--case-b {
+.card--case-b,
+.card--link {
   cursor: pointer;
 }
 
 /* Classy hover: the top rule thickens in black, the screen zooms in a
    touch. Playful's tokens leave both off; its cards lift instead. */
 .card--case-a:hover,
-.card--case-b:hover {
+.card--case-b:hover,
+.card--link:hover {
   border-block-start-color: var(--card-divider-hover-color);
   box-shadow: var(--card-case-shadow-hover);
 }
 
 /* The thicker rule: a line laid over the top border, grown on hover */
 .card--case-a::before,
-.card--case-b::before {
+.card--case-b::before,
+.card--link::before {
   content: "";
   position: absolute;
   inset-inline: 0;
@@ -355,41 +361,48 @@ ul.bento {
 }
 
 .card--case-a:hover::before,
-.card--case-b:hover::before {
+.card--case-b:hover::before,
+.card--link:hover::before {
   transform: scaleY(1);
 }
 
 .card--case-a .card__image,
-.card--case-b .card__image {
+.card--case-b .card__image,
+.card--link .card__image {
   transition: transform var(--card-media-zoom-duration) var(--motion-ease-hover);
 }
 
 .card--case-a:hover .card__image,
-.card--case-b:hover .card__image {
+.card--case-b:hover .card__image,
+.card--link:hover .card__image {
   transform: scale(var(--card-media-zoom-hover));
 }
 
 @media (prefers-reduced-motion: reduce) {
   .card--case-a:hover .card__image,
-  .card--case-b:hover .card__image {
+  .card--case-b:hover .card__image,
+.card--link:hover .card__image {
     transform: none;
   }
 }
 
 /* Hovering anywhere on the card also lights up its link */
 .card--case-a:hover .button--link,
-.card--case-b:hover .button--link {
+.card--case-b:hover .button--link,
+.card--link:hover .button--link {
   color: var(--color-text-link-hover);
 }
 
 /* Keyboard focus outlines the whole card, not just the link text */
 .card--case-a .button--link:focus-visible,
-.card--case-b .button--link:focus-visible {
+.card--case-b .button--link:focus-visible,
+.card--link .button--link:focus-visible {
   outline: none;
 }
 
 .card--case-a:has(.button--link:focus-visible),
-.card--case-b:has(.button--link:focus-visible) {
+.card--case-b:has(.button--link:focus-visible),
+.card--link:has(.button--link:focus-visible) {
   outline: var(--focus-ring-width) solid var(--color-focus-ring);
   outline-offset: var(--focus-ring-offset);
 }
