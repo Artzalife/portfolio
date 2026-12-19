@@ -16,6 +16,9 @@
 
    Focal point: crops anchor at --media-focus-default (top left). Override
    one image with style="--media-focus: 30% top" on the image or its frame.
+   Crop zoom: a thumbnail whose screen has more around it than its
+   neighbours (a sidebar, a top bar) can zoom in further with
+   style="--media-crop-zoom: 1.2" on its frame (default 1, a multiplier).
 
    Markup:
      <div class="media">
@@ -114,7 +117,9 @@
 }
 
 .media--peek .media__image {
-  transform: scale(calc(var(--media-thumb-zoom) * var(--media-hover-zoom, 1)));
+  transform: scale(
+    calc(var(--media-thumb-zoom) * var(--media-crop-zoom, 1) * var(--media-hover-zoom, 1))
+  );
   transform-origin: var(--media-focus, var(--media-focus-default));
   transition: transform var(--card-media-zoom-duration) var(--motion-ease-hover);
 }
