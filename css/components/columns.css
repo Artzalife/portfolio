@@ -94,12 +94,13 @@
 }
 
 /* Two-tone (homepage "How I work"): the paragraph in the primary text
-   colour, with a closing sentence (.process-ai) inline in the secondary
-   colour. */
+   colour, with a closing sentence (.process-ai) on its own line in the
+   secondary colour, with no extra space above it. */
 .columns--two-tone > .columns__item > p {
   color: var(--color-text-primary);
 }
 
 .columns--two-tone .process-ai {
+  display: block;
   color: var(--color-text-secondary);
 }
